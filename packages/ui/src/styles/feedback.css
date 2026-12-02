@@ -1,0 +1,49 @@
+/* Feedback: notices, empty and loading states, live indicator, toasts, banners. Words carry meaning; color and glyph support. */
+.notice{display:flex;gap:var(--space-3);align-items:flex-start;padding:var(--space-3) var(--space-4);border-left:3px solid var(--color-ink);background:var(--color-chart);font-size:var(--text-ui)}
+.notice .icon{margin-top:3px;color:var(--color-ink-2)}
+.notice .grow{flex:1;min-width:0}
+.notice.warn{background:var(--color-hold-tint);border-left-color:var(--color-hold)}.notice.warn .icon{color:var(--color-hold)}
+.notice.err{background:var(--color-fault-tint);border-left-color:var(--color-fault)}.notice.err .icon{color:var(--color-fault)}
+.notice.ok{background:var(--color-ok-tint);border-left-color:var(--color-ok)}.notice.ok .icon{color:var(--color-ok)}
+.notice.info{background:var(--color-chart);border-left-color:var(--color-ink)}.notice.info .icon{color:var(--color-ink)}
+.notice strong{font-weight:650}
+.actions{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-2)}
+
+.empty{display:grid;justify-items:start;gap:var(--space-3);padding:var(--space-7) var(--space-5);max-width:34rem}
+.empty h3{font-size:1.25rem}
+.empty p{color:var(--color-ink-2)}
+
+/* skeleton: appears after 200 ms (component), stays still: no shimmer, no pulse */
+.skel{display:block;border-radius:var(--radius-none);background:var(--color-chart);min-height:1rem}
+.skel-row{height:var(--row-height);margin:var(--space-2) var(--space-4)}
+
+/* live indicator: a word and a glyph; it never animates */
+.live{flex:none;display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 8px;border:1px solid var(--color-edge);border-radius:var(--radius-full);font-size:var(--text-caption);background:var(--color-paper);min-height:1.75rem;cursor:default;white-space:nowrap}
+.live[data-live="live"] .icon{color:var(--color-ok)}
+.live[data-live="reconnecting"] .icon,.live[data-live="polling"] .icon,.live[data-live="stale"] .icon{color:var(--color-hold)}
+.live[data-live="offline"] .icon{color:var(--color-fault)}
+.live[data-live="paused"] .icon{color:var(--color-ink-3)}
+.live[data-live="demo"] .icon{color:var(--color-ink)}
+
+.toast-region{position:fixed;left:50%;bottom:var(--space-5);transform:translateX(-50%);z-index:var(--z-toast);max-width:calc(100vw - 2rem)}
+.toast-live{background:var(--color-ink);color:var(--color-on-ink);padding:var(--space-3) var(--space-4);border-radius:var(--radius-overlay);box-shadow:var(--shadow-overlay);font-size:var(--text-caption);animation:fadein var(--duration-popover-in) var(--ease-out)}
+@keyframes fadein{from{opacity:0}}
+
+.role-banner{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:var(--radius-control);background:var(--color-hold-tint);color:var(--color-hold);border:1px solid var(--color-hold);font-size:var(--text-caption);font-weight:var(--wght-ui)}
+.pill-demo{display:inline-flex;gap:6px;align-items:center;font-size:var(--text-caption);font-weight:var(--wght-ui);border:1px solid var(--color-ink);color:var(--color-ink);border-radius:var(--radius-full);padding:1px 8px}
+.demo-banner{border-left:3px solid var(--color-hold);background:var(--color-hold-tint);padding:var(--space-3) var(--space-4);display:flex;gap:var(--space-3);align-items:flex-start}
+.demo-banner .pill-demo{flex:none}
+
+/* Reveal and hero entrances are retired (no fade-up on sections). Kept as no-ops until the pages are rebuilt. */
+.reveal,.reveal.in,.hero-in>*{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  dialog[open],.tbl tr.upd td,.toast-live,.btn[data-pending="true"] .spin{animation:none!important}
+  *{scroll-behavior:auto!important}
+}
+html[data-rm="1"] dialog[open],html[data-rm="1"] .tbl tr.upd td,html[data-rm="1"] .toast-live,html[data-rm="1"] .btn[data-pending="true"] .spin{animation:none!important}
+@media (forced-colors:active){
+  .status,.chip,.live,.badge,.masked,.notice{border:1px solid CanvasText}
+  :focus-visible{outline:2px solid Highlight}
+}
+@media print{.top,.side{display:none}}

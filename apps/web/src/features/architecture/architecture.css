@@ -1,0 +1,138 @@
+/* /architecture (brief 6.2): Cross-section. Tokens only. */
+.arch-page { padding-block: var(--space-7) var(--space-9); }
+.arch-open { display: grid; gap: var(--space-4); max-inline-size: 60rem; margin-block-end: var(--space-7); }
+.arch-h1 { font-stretch: var(--wdth-display); font-weight: var(--wght-display); font-size: var(--text-display); line-height: var(--leading-display); letter-spacing: -0.02em; text-wrap: balance; }
+.arch-sec { margin-block-start: var(--space-9); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.arch-sec > .h2 { padding-block-start: var(--space-4); border-block-start: 2px solid var(--color-ink); }
+.arch-lead { color: var(--color-ink-2); max-inline-size: var(--measure); }
+.arch-sub { margin-block-start: var(--space-5); }
+
+/* A-07: the flat cross-section. Rows: browser; Next.js beside API clients; coordinator across; PostgreSQL beside workers. */
+.xs { margin: 0; display: grid; gap: var(--space-5); }
+.xs-cap { font-size: var(--text-caption); font-weight: 600; color: var(--color-ink-2); }
+.xs-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-6);
+  grid-template-areas: "browser ." "b1 ." "next api" "b2 b2c" "coord coord" "bdb bw" "pg workers"; }
+.xs-grid > [data-layer="browser"] { grid-area: browser; }
+.xs-grid > [data-joins="browser-next"] { grid-area: b1; }
+.xs-grid > [data-layer="next"] { grid-area: next; }
+.xs-grid > [data-layer="api-clients"] { grid-area: api; }
+.xs-grid > [data-joins="next-rest"] { grid-area: b2; }
+.xs-grid > [data-joins="client-rest"] { grid-area: b2c; }
+.xs-grid > [data-layer="coordinator"] { grid-area: coord; }
+.xs-grid > [data-joins="coord-db"] { grid-area: bdb; }
+.xs-grid > [data-layer="postgres"] { grid-area: pg; }
+.xs-grid > [data-joins="worker-grpc"] { grid-area: bw; }
+.xs-grid > [data-layer="workers"] { grid-area: workers; }
+.xs-l { border: 1px solid var(--color-ink); padding: var(--space-4) var(--space-5); display: grid; grid-template-columns: 2rem minmax(0, 1fr); column-gap: var(--space-3); row-gap: var(--space-1); background: var(--color-paper); }
+.xs-l > :not(.xs-n) { grid-column: 2; }
+.xs-l[data-layer="postgres"] { border-width: 2px; }
+.xs-api { border-style: solid; border-color: var(--color-edge); }
+.xs-api .xs-name, .xs-api .xs-role { grid-column: 1 / -1; }
+.xs-n { font-family: var(--font-mono); font-stretch: var(--wdth-code); font-size: var(--text-caption); color: var(--color-ink-2); grid-row: 1; }
+.xs-name { font-stretch: var(--wdth-h3); font-weight: var(--wght-h3); font-size: 1.125rem; }
+.xs-role { max-inline-size: var(--measure); }
+.xs-trust { font-size: var(--text-caption); font-weight: 600; }
+.xs-ev { font-size: var(--text-caption); color: var(--color-ok); font-weight: 500; }
+/* A boundary: a wire from the layer above, and what crosses it. */
+.xs-b { position: relative; padding: var(--space-3) var(--space-4) var(--space-3) calc(var(--space-5) + 2rem); min-block-size: 4.5rem; }
+.xs-wire { position: absolute; inset-block: 0; inset-inline-start: calc(var(--space-5) + 0.5rem); border-inline-start: 2px solid var(--color-ink); }
+.xs-wire::after { content: ""; position: absolute; inset-block-end: -1px; inset-inline-start: -7px; border: 6px solid transparent; border-block-start: 8px solid var(--color-ink); border-block-end: 0; }
+.xs-b-t { font-size: var(--text-ui); }
+.xs-b-k { font-weight: 650; }
+.xs-b-s { font-size: var(--text-caption); color: var(--color-ink-2); margin-block-start: 2px; }
+/* Wide: the workers sit below the coordinator, so their wire points up to it. */
+@media (min-width: 768px) { .xs-b[data-joins="worker-grpc"] .xs-wire::after { inset-block: -1px auto; border-block-start: 0; border-block-end: 8px solid var(--color-ink); } }
+/* A chosen flow: its hops thicken and read in ink; the others step back (a cut, no motion). */
+.xs[data-flow] [data-hop]:not([data-on]) { color: var(--color-ink-3); }
+.xs[data-flow] [data-hop]:not([data-on]) .xs-wire { border-inline-start-color: var(--color-rule); }
+.xs [data-hop][data-on] .xs-wire { border-inline-start-width: 5px; inset-inline-start: calc(var(--space-5) + 0.5rem - 1.5px); }
+.xs [data-hop][data-on] .xs-b-t { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.xs-choose { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); align-items: center; }
+.xs-choose legend { font-weight: 650; float: left; margin-inline-end: var(--space-4); }
+.xs-choose label, .lc-choose label { display: inline-flex; gap: var(--space-2); align-items: center; min-block-size: var(--target-touch); cursor: pointer; }
+.xs-choose input, .lc-choose input { accent-color: var(--color-ink); inline-size: 18px; block-size: 18px; }
+.xs-flows { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--space-4) var(--space-6); margin: 0; }
+.xs-flows > div { border-block-start: 1px solid var(--color-rule); padding-block-start: var(--space-3); }
+.xs-flows > div[data-on] { border-block-start: 2px solid var(--color-ink); }
+.xs-flows dt { font-weight: 650; }
+.xs-flows dd { margin: var(--space-2) 0 0; }
+.xs-flows ol { margin: 0; padding-inline-start: 1.25rem; display: grid; gap: var(--space-1); font-size: var(--text-ui); }
+
+/* A-09 lifecycle */
+.lc-fig { display: grid; gap: var(--space-5); }
+.lc { inline-size: 100%; block-size: auto; overflow: visible; font-family: var(--font-mono); }
+.lc-tall { max-inline-size: 300px; }
+.lc .lc-edge { stroke: var(--color-ink-2); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.lc .lc-ah { fill: var(--color-ink-2); }
+.lc .lc-admit { fill: var(--color-ink); }
+.lc .lc-node rect { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.lc .lc-node[data-terminal] rect { stroke-width: 3; }
+.lc text { fill: var(--color-ink); font-stretch: 87%; }
+.lc-fig[data-sel] .lc-edge:not([data-on]) { stroke: var(--color-rule); }
+.lc-fig[data-sel] .lc-edge[data-on] { stroke: var(--color-ink); stroke-width: 3.5; }
+.lc-fig .lc-node[data-on] rect { fill: var(--color-chart); stroke-width: 3; }
+.lc-fig[data-sel] tr[data-from]:not([data-on]) { color: var(--color-ink-3); }
+.lc-fig tr[data-on] td { font-weight: 600; }
+.lc-choose fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
+.lc-choose legend { font-weight: 650; float: left; margin-inline-end: var(--space-4); }
+.lc-next { min-block-size: 1.5em; margin-block-start: var(--space-2); }
+
+/* Path */
+.arch-path { margin: 0; padding-inline-start: 1.5rem; display: grid; gap: var(--space-3); max-inline-size: var(--measure); }
+.arch-stills { display: grid; gap: var(--space-7); margin-block-start: var(--space-5); }
+.arch-still { display: grid; grid-template-columns: minmax(12rem, 3fr) minmax(0, 9fr); gap: var(--space-2) var(--space-6); align-items: start; border-block-start: 1px solid var(--color-rule); padding-block-start: var(--space-4); }
+.arch-still > p { grid-column: 1; color: var(--color-ink-2); }
+.arch-still > .trace-fig { grid-column: 2; grid-row: 1 / span 2; }
+
+/* Trade-offs: each gain with its own cost */
+.pairs { list-style: none; margin: 0; padding: 0; display: grid; }
+.pairs li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); padding-block: var(--space-4); border-block-end: 1px solid var(--color-rule); }
+.pair-k { display: block; font-size: var(--text-caption); font-weight: 650; color: var(--color-ink-2); margin-block-end: var(--space-1); }
+.arch-limits .lim-list { margin: 0; padding-inline-start: 1.25rem; display: grid; gap: var(--space-2); max-inline-size: var(--measure); font-size: var(--text-lead); }
+.src-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.src-list a { text-decoration-color: var(--color-rule); overflow-wrap: anywhere; }
+.src-list .icon { display: inline-block; vertical-align: -0.15em; }
+
+/* The 880-unit still needs its full width to keep text at 13 px: text above it until there is room beside it. */
+@media (max-width: 1279px) {
+  .arch-still { grid-template-columns: minmax(0, 1fr); }
+  .arch-still > p, .arch-still > .trace-fig { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 767px) {
+  .xs-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; }
+  .xs-grid > * { grid-area: auto !important; }
+  .pairs li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+}
+
+/* P1 S2: "Separate the layers" (Open) and the flow marker. Transforms and opacity only; text stays selectable. Rows part by
+   --part each, so every boundary becomes a gap of that size on both sides; the tilt stays within 6 degrees. Phones,
+   tablets and reduced motion (system or app) keep the flat view, where the button is not offered. */
+.xs-controls { display: grid; gap: var(--space-3); justify-items: start; }
+.xs-open { display: none; }
+.xs-grid > [data-layer="browser"] { --row: 0; } .xs-grid > [data-joins="browser-next"] { --row: 1; }
+.xs-grid > [data-layer="next"], .xs-grid > [data-layer="api-clients"] { --row: 2; }
+.xs-grid > [data-joins="next-rest"], .xs-grid > [data-joins="client-rest"] { --row: 3; }
+.xs-grid > [data-layer="coordinator"] { --row: 4; }
+.xs-grid > [data-joins="coord-db"], .xs-grid > [data-joins="worker-grpc"] { --row: 5; }
+.xs-grid > [data-layer="postgres"], .xs-grid > [data-layer="workers"] { --row: 6; }
+.xs-wire::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: -4px; inline-size: 6px; background: var(--color-ink); opacity: 0; transform: scaleY(0); transform-origin: top; }
+.xs [data-up] .xs-wire::before { transform-origin: bottom; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-rm="1"]) .xs[data-run] [data-on] .xs-wire::before { animation: xs-marker 480ms cubic-bezier(0.2, 0, 0, 1) calc(var(--hop-i) * 480ms) 1 both; }
+}
+@keyframes xs-marker { 0% { opacity: 1; transform: scaleY(0); } 80% { opacity: 1; transform: scaleY(1); } 100% { opacity: 0; transform: scaleY(1); } }
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  html:not([data-rm="1"]) .xs-open { display: inline-flex; }
+  html:not([data-rm="1"]) .xs { --part: 0px; }
+  html:not([data-rm="1"]) .xs[data-open] { --part: 22px; }
+  html:not([data-rm="1"]) .xs-grid { perspective: 1800px; padding-block-end: calc(var(--part) * 6); }
+  html:not([data-rm="1"]) .xs-grid > * { transform: translateY(calc(var(--row) * var(--part))); transition: transform 360ms cubic-bezier(0.2, 0, 0, 1); }
+  /* Only a plane behind each layer tilts; its text stays upright and crisp. */
+  html:not([data-rm="1"]) .xs-l { position: relative; isolation: isolate; }
+  html:not([data-rm="1"]) .xs-l::before { content: ""; position: absolute; inset: -1px; z-index: -1; border: inherit; background: var(--color-paper); transform-origin: 50% 100%; transition: transform 360ms cubic-bezier(0.2, 0, 0, 1); }
+  html:not([data-rm="1"]) .xs[data-open] .xs-l { border-color: transparent; background: none; }
+  html:not([data-rm="1"]) .xs[data-open] .xs-l::before { border-color: var(--color-ink); transform: rotateX(6deg); box-shadow: 0 6px 0 -5px var(--color-rule); }
+  html:not([data-rm="1"]) .xs[data-open] .xs-wire { inset-block: calc(-1 * var(--part)); }
+  html:not([data-rm="1"]) .xs[data-moving] .xs-wire { opacity: 0; }
+  html:not([data-rm="1"]) .xs-wire { transition: opacity 120ms; }
+}

@@ -1,0 +1,169 @@
+/* Trace stage (S1) and trace marks. Tokens only. Ported from the approved G1 prototype (V1). */
+/* Stage */
+.stage { position: relative; --beat: 600ms; }
+.stage-plot { position: relative; inline-size: min(100%, 1600px); margin-inline: auto; overflow: visible clip; }
+/* Tall lanes run off the top edge and stop at the bottom of the stage, never down the page. */
+.stage[data-o="tall"] .stage-plot { overflow: visible; clip-path: inset(-4rem -100vw 0 -100vw); }
+.trace { display: block; inline-size: 100%; block-size: auto; overflow: visible; font-family: var(--font-sans); }
+.trace .cam { transform-box: view-box; transform-origin: 0 0; transition: transform var(--beat) var(--ease-out); }
+
+.trace .lane { stroke: var(--color-edge); stroke-width: 1; }
+.trace .notch { stroke: var(--color-ink); stroke-width: 2; }
+.trace .link { stroke: var(--color-ink-3); stroke-width: 1; }
+.trace .call { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 1.5; }
+.trace .lease { stroke: var(--trace-lease); stroke-width: 6; stroke-linecap: butt; }
+.trace .band { fill: var(--trace-band); }
+.trace .hb { stroke: var(--color-ink-2); stroke-width: 1.5; }
+.trace .unfenced { stroke: var(--color-ink); stroke-width: 1.5; stroke-dasharray: 7 5; }
+.trace .backoff { stroke: var(--color-ink); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 0.1 6; }
+.trace .cut { stroke: var(--color-ink); stroke-width: 2.5; }
+.trace .cap-ok { fill: var(--color-ok); }
+.trace .report { stroke: var(--color-fault); stroke-width: 2; }
+.trace .fence { stroke: var(--color-fault); stroke-width: 3; }
+.trace .hatch { stroke: var(--color-fault); stroke-width: 1; }
+.trace .now { stroke: var(--color-ink); stroke-width: 1; }
+.trace .now[data-off] { visibility: hidden; }
+.trace text { fill: var(--color-ink-2); font-stretch: 85%; font-weight: 450; }
+.trace text.mono { font-family: var(--font-mono); font-stretch: 87%; }
+.trace text.ver { fill: var(--color-ink); }
+.trace text.code { fill: var(--color-fault); font-weight: 500; }
+.trace text.cap-l { fill: var(--color-ink); }
+.trace [data-future] { visibility: hidden; }
+
+.lane-names { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; pointer-events: none; }
+.lane-names li { position: absolute; font-size: 0.8125rem; font-weight: 600; font-stretch: 100%; line-height: 1; }
+/* Wide lane names follow the camera by transform only (never top): the plot is a size container, so 100cqh is its height. */
+.stage .stage-plot { container-type: size; }
+/* Not before the opening is done: the first layout settles the plot size and must not slide the names. */
+.stage[data-o="wide"][data-open="done"] .lane-names li { transition: transform var(--beat) var(--ease-out); }
+.stage[data-o="wide"] .lane-names li { top: 0; inset-inline-start: var(--gutter); transform: translateY(calc(var(--ly) * 100cqh - 100% - 7px)); background: var(--color-paper); padding-inline-end: 6px; }
+.stage[data-o="tall"] .lane-names li { top: 0; transform: translateX(-50%); text-align: center; max-inline-size: 84px; }
+
+.cut { position: absolute; min-block-size: 40px; padding: 0 14px; border: 0; border-radius: 4px; background: var(--color-ink); color: var(--color-paper); font: 600 0.9375rem/1.15 var(--font-sans); font-stretch: 98%; cursor: pointer; inset-block-start: 0; inset-inline-start: 0; transform: translate(calc(var(--cx) * 100cqw), calc(var(--cy) * 100cqh)); transition: background-color 140ms; }
+/* The cut button follows the camera by transform only, once the opening is done (as the lane names do). */
+.stage[data-open="done"] .cut { transition: transform var(--beat) var(--ease-out), background-color 140ms; }
+.cut:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; box-shadow: inset 0 0 0 2px var(--color-paper); }
+.cut[aria-disabled] { background: var(--color-paper); color: var(--color-ink-3); border: 1px solid var(--color-rule); cursor: not-allowed; }
+.stage[data-o="tall"] .cut { min-block-size: 48px; padding: 4px 8px; text-align: start; }
+
+.verdict { position: absolute; inset-inline-end: var(--gutter); top: 0; margin: 0; font-family: var(--font-mono); font-stretch: 87%; font-weight: 500; line-height: 1.05; color: var(--color-fault); font-size: calc(var(--hl) * 1.22); letter-spacing: -0.02em; visibility: hidden; }
+.verdict[data-on] { visibility: visible; }
+.verdict-tall { position: static; font-stretch: 75%; font-size: min(calc(var(--hl) * 1.22), 13vw); padding-inline: var(--gutter); min-block-size: 1.05em; margin-block-start: 3px; } /* a gap below the lanes' clipped ends */
+
+.stage-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px var(--gutter) 0; inline-size: min(100%, 1600px); margin-inline: auto; }
+.sbtn { min-block-size: 36px; min-inline-size: 64px; padding: 0 12px; border: 1px solid var(--color-edge); border-radius: 4px; background: var(--color-paper); color: var(--color-ink); font: 500 0.9375rem var(--font-sans); font-stretch: 98%; cursor: pointer; }
+.sbtn[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
+.sbtn:active { transform: translateY(1px); }
+.stage-count { font-family: var(--font-mono); font-stretch: 87%; font-size: 0.8125rem; margin-inline-start: 6px; }
+.stage-label { font-size: 0.8125rem; color: var(--color-ink-2); margin-inline-start: auto; }
+.stage-cap { inline-size: min(100%, 1600px); margin: 8px auto 0; padding-inline: var(--gutter); font-size: 0.9375rem; color: var(--color-ink-2); min-block-size: 3em; max-inline-size: 90ch; margin-inline-start: max(0px, calc((100% - 1600px) / 2)); }
+.stage-cap b { color: var(--color-ink); }
+
+/* Opening frame set before first paint, only when script runs and motion is allowed. Falls back to the whole trace after 3 s. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  html:not([data-rm="1"]) .stage[data-open="pending"] [data-pre] { visibility: hidden; animation: trace-fallback 0s 3s forwards; }
+  html:not([data-rm="1"]) .stage[data-open="pending"] .stage-plot:not(:has(.trace-tall)) .nowclip { width: var(--open-clip); animation: trace-fallback-w 0s 3s forwards; }
+  html:not([data-rm="1"]) .stage[data-open="pending"] .trace-tall .nowclip { height: var(--open-clip); animation: trace-fallback-w 0s 3s forwards; }
+}
+@keyframes trace-fallback { to { visibility: visible; } }
+@keyframes trace-fallback-w { to { width: 12000px; height: 12000px; } }
+
+
+.trace .lane-text text { fill: var(--color-ink); font-weight: 600; font-stretch: 100%; }
+@media (prefers-reduced-motion: reduce) { .stage *, .stage *::before { transition-duration: 0ms !important; } }
+html[data-rm="1"] .stage * { transition-duration: 0ms !important; }
+.stage[data-o="wide"] .lane-names li { min-inline-size: 7.5rem; padding-block: 4px 2px; }
+.stage[data-o="tall"] .lane-names li { white-space: nowrap; }
+/* D-08: during a push-in the gutter becomes a solid column behind the names, so trace labels pass under it, never under name text.
+   It starts below the verdict band (124 of 462 units), which may sit under the page copy above the stage (D-22). */
+.stage[data-o="wide"] .lane-names[data-cam]::before { content: ""; position: absolute; inset-block: calc(124 / 462 * 100%) 0; inset-inline-start: 0; inline-size: calc(var(--gutter) + 7.5rem + 8px); background: var(--color-paper); }
+/* D-09: the tall stage keeps the page gutter; the 358-unit trace then renders at 1:1 on a 390 px phone. */
+.stage[data-o="tall"] .stage-plot { inline-size: auto; max-inline-size: 358px; margin-inline: var(--gutter); }
+@media (min-width: 420px) { .stage[data-o="tall"] .stage-plot { margin-inline: auto; } }
+/* The eight steps (read-through). */
+.steps8 { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-7); }
+.step8 { scroll-margin-top: calc(var(--header-height) + var(--space-4)); max-inline-size: var(--measure); }
+.step8-h { font-stretch: var(--wdth-h3); font-weight: var(--wght-h3); font-size: var(--text-h3); display: flex; gap: var(--space-3); align-items: baseline; }
+.step8-n { font-family: var(--font-mono); font-stretch: var(--wdth-code); font-size: var(--text-caption); color: var(--color-ink-2); }
+.step8-cap { margin-block: var(--space-2) var(--space-3); }
+.step8-dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-4); margin: 0; font-size: var(--text-ui); }
+.step8-dl dt { color: var(--color-ink-2); font-weight: var(--wght-ui); }
+.step8-dl dd { margin: 0; }
+.step8-link { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: baseline; font-size: var(--text-caption); margin-block-start: var(--space-2); }
+.step8-link a { color: var(--color-ink-2); text-underline-offset: 3px; }
+.step8-link a:hover { color: var(--color-ink); }
+.step8-link-msg { color: var(--color-ink-2); }
+/* Job trace (S3, console): only API facts; no motion on load or refresh. */
+.jtrace { inline-size: 100%; block-size: auto; overflow: visible; }
+.jtrace .lname { fill: var(--color-ink); font-weight: 600; font-stretch: 100%; }
+.jtrace .span { stroke: var(--color-ink); stroke-width: 3; }
+.jtrace .span.unknown, .jtrace .notch.unknown { stroke: var(--color-ink-3); stroke-dasharray: 2 3; }
+.jtrace .jt-fence { stroke: var(--color-fault); stroke-width: 2; fill: none; }
+.jtrace .jt-fence-code { fill: var(--color-fault); }
+.jtrace .cap-x, .jtrace .cap-o { stroke: var(--color-fault); stroke-width: 2; fill: none; }
+.jtrace .cap-o { stroke: var(--color-ink-3); }
+.jtrace .asof { stroke: var(--color-ink); stroke-width: 1; stroke-dasharray: 2 2; }
+.jtrace .jt-break rect { fill: var(--color-paper); }
+.jtrace .jt-break text { fill: var(--color-ink-2); font-stretch: 85%; }
+.jtrace .jt-item { outline: none; cursor: default; }
+.jtrace .jt-item:focus-visible line, .jtrace .jt-item[data-hl] line { stroke-width: 5; }
+.jtrace .jt-item:focus-visible text, .jtrace .jt-item[data-hl] text { font-weight: 700; }
+.jtrace .jt-item:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+@media (forced-colors: active) { .trace line, .trace path { stroke: CanvasText; } .trace .lease { stroke: Highlight; } .trace text { fill: CanvasText; } .trace .band { fill: Canvas; stroke: CanvasText; } }
+/* Orientation switch: the wide trace from 768 px, the compact vertical one below. */
+@media (min-width: 768px) { .only-tall { display: none !important; } }
+@media (max-width: 767px) { .only-wide { display: none !important; } }
+/* Without script the whole still trace stays; controls that cannot work are not shown. */
+@media (scripting: none) { .stage-bar .sbtn, .stage-count, .stage .cut, .stage-cap { display: none; } }
+/* Size switches for figures whose text must render at 13 px or more (brief section 9, figure text). */
+@media (max-width: 1279px) { .only-xl { display: none !important; } }
+@media (min-width: 1280px), (max-width: 767px) { .only-md { display: none !important; } }
+@media (max-width: 1023px) { .from-lg { display: none !important; } }
+@media (min-width: 1024px) { .below-lg { display: none !important; } }
+/* Tall stages: 358 units from 390 px, 320 units below (drawn at 1:1, using the full width of a 320 px window). */
+@media (max-width: 389px), (min-width: 768px) { .tall-std { display: none !important; } }
+@media (min-width: 390px) { .tall-narrow, .still-tall[data-narrow] { display: none !important; } }
+@media (max-width: 389px) { .tall-wide-enough { display: none !important; } }
+.tall-narrow .stage[data-o="tall"] .stage-plot { max-inline-size: 320px; margin-inline: auto; }
+/* Narrow names sit in two staggered rows; the first and last align to the stage edges. */
+.tall-narrow .lane-names li:nth-child(even), .still-tall[data-narrow] .lane-names li:nth-child(even) { top: 1.05rem; }
+.tall-narrow .lane-names li:last-child, .still-tall[data-narrow] .lane-names li:last-child { transform: translateX(calc(-100% + 14px)); }
+/* Strokes keep their width under the camera; the still source is only referenced, never shown. */
+.trace line, .trace path, .trace circle, .trace polyline { vector-effect: non-scaling-stroke; }
+.still-src { position: absolute; inline-size: 0; block-size: 0; overflow: hidden; }
+/* Outcomes besides success and expiry, and a lane that is down. */
+.trace .cap-x { stroke: var(--color-fault); stroke-width: 2.5; }
+.trace .cap-o { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 2; }
+.trace .cap-os { stroke: var(--color-ink); stroke-width: 2; }
+.trace .gap { fill: var(--color-paper); }
+/* Tall stills (figures): lane names as HTML above the lanes; lanes stop at the figure bottom. */
+.still-tall { position: relative; max-inline-size: 358px; padding-block-start: 4px; clip-path: inset(-2rem -2rem 0 -2rem); } /* lanes run off the bottom edge only */
+.still-tall .lane-names li { position: absolute; top: 0; transform: translateX(-50%); font-size: var(--text-caption); font-weight: 600; white-space: nowrap; line-height: 1; }
+.still-tall[data-narrow] { max-inline-size: 320px; margin-inline: max(-1 * var(--gutter), (100% - 320px) / 2); }
+.trace-fig { margin: 0; }
+.trace-fig .trace { inline-size: 100%; }
+.trace-fig figcaption { margin-block-start: var(--space-2); color: var(--color-ink-2); }
+.trace-fig .from-lg { clip-path: inset(-40px 0 -40px 0); }
+/* Move the late report (home) and its docs still version (concepts#fencing). */
+/* Without script: all five answers with their stills, in order. With script: choices beside the chosen still. */
+.late-stills { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-8); }
+.late-text { margin-block-end: var(--space-3); }
+.late-body[data-js] { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); grid-template-areas: "choices out" "choices still"; column-gap: var(--space-6); align-items: start; }
+.late-body[data-js] .late-choices { grid-area: choices; }
+.late-body[data-js] .late-out { grid-area: out; }
+.late-body[data-js] .late-stills { grid-area: still; margin-block-start: var(--space-4); }
+.late-body[data-js] .late-text, .late-body[data-js] .late-still:not([data-on]) { display: none; }
+/* Below 1360 px the still takes the full width so its 880-unit trace renders at 1:1 or more (text 13 px or more). */
+@media (max-width: 1359px) { .late-body[data-js] { grid-template-columns: minmax(0, 1fr); grid-template-areas: "choices" "out" "still"; } .late-choices { max-inline-size: 40rem; margin-block-end: var(--space-5); } }
+.late-choices { border: 0; margin: 0; padding: 0; display: grid; gap: 4px; align-content: start; }
+.late-choices legend { font-stretch: var(--wdth-h3); font-weight: var(--wght-h3); font-size: var(--text-h3); margin-block-end: 12px; }
+.late-choices label { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-block-start: 1px solid var(--color-rule); cursor: pointer; line-height: 1.4; min-block-size: var(--target-touch); }
+.late-choices input { accent-color: var(--color-ink); inline-size: 20px; block-size: 20px; margin: 1px 0 0; flex: none; }
+.late-verdict, .late-code { font-family: var(--font-mono); font-stretch: var(--wdth-verdict); font-weight: var(--wght-verdict); line-height: var(--leading-verdict); color: var(--color-fault); letter-spacing: -0.02em; }
+.late-verdict { font-size: calc(var(--hl) * 0.9); }
+.late-code { font-size: 1.75rem; margin-block: var(--space-2); }
+.late-verdict[data-ok], .late-code[data-ok] { color: var(--color-ok); }
+.late-mean { margin-block-start: 10px; font-size: var(--text-lead); max-inline-size: 56ch; }
+.late-fig { margin: 0; }
+.late-fig .trace { inline-size: 100%; }
+.late-fig figcaption { margin-block-start: var(--space-2); color: var(--color-ink-2); }

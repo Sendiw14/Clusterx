@@ -5,13 +5,12 @@ import { expect, test, type Page } from "@playwright/test";
 import { bff, chooseIdentity, openConsole, signIn, waitJobStatus } from "./console";
 
 /**
- * M6 evidence (docs/design/screenshots/m6) and the real console capture used on `/` (public/images/console-jobs.png).
+ * M6 evidence (docs/design/screenshots/m6) (the old home capture is retired; see e2e/capture-a11.spec.ts).
  * Opt-in: `CAPTURE_M6=1 pnpm exec playwright test e2e/screenshots-m6.spec.ts`. Data is real: it comes from the live E2E
  * stack (own PostgreSQL, real control plane and worker). Secrets in dialogs are masked in the image.
  */
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const OUT = resolve(ROOT, "docs/design/screenshots/m6");
-const PUBLIC = resolve(ROOT, "apps/web/public/images");
 test.skip(!process.env.CAPTURE_M6, "set CAPTURE_M6=1 to regenerate the M6 screenshots and the home capture");
 test.use({ reducedMotion: "reduce" });
 test.describe.configure({ mode: "serial" });
@@ -51,8 +50,9 @@ test("console capture for the home page", async ({ page }) => {
   await settle(page);
   const changed = page.getByRole("button", { name: "Refresh list" });
   if (await changed.isVisible().catch(() => false)) { await changed.click(); await settle(page); }
-  mkdirSync(PUBLIC, { recursive: true });
-  await page.locator("section[aria-labelledby=jl-h]").screenshot({ path: resolve(PUBLIC, "console-jobs.png") });
+  // M9: the old home capture (public/images/console-jobs.png) is retired; the home page uses A-11 (e2e/capture-a11.spec.ts).
+  mkdirSync(OUT, { recursive: true });
+  await page.locator("section[aria-labelledby=jl-h]").screenshot({ path: resolve(OUT, "console-jobs.png") });
 });
 
 test("console routes on live data", async ({ page }) => {

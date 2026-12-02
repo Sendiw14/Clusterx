@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { startTransition, useEffect, useMemo, useState, ViewTransition } from "react";
 import { ForceUtcContext, Icon, Notice, Segmented } from "@clusterx/ui";
 import { DataProviderContext } from "@/data/context";
 import { FixtureProvider, type FixtureView } from "@/data/fixture-provider";
@@ -41,8 +41,10 @@ export function DemoTour() {
   return (
     <ForceUtcContext value>
     <DataProviderContext provider={provider}>
-      <div className="toolbar" style={{ justifyContent: "space-between" }}>
-        <Segmented label="Demo screen" value={screen} onChange={(v) => { setScreen(v as Screen); setJobId(null); }} options={[
+      <div className="demo-frame">
+      <div className="demo-rail">
+        <p className="demo-rail-k" aria-hidden="true">Screens</p>
+        <Segmented label="Demo screen" value={screen} onChange={(v) => startTransition(() => { setScreen(v as Screen); setJobId(null); })} options={[
           { value: "overview", label: "Overview" }, { value: "jobs", label: "Jobs" }, { value: "workers", label: "Workers" }, { value: "recovery", label: "Recovery replay" }, { value: "config", label: "Config" },
         ]} />
         <fieldset className="seg-fieldset" style={{ border: 0, padding: 0, margin: 0 }}>
@@ -55,11 +57,15 @@ export function DemoTour() {
             ))}
           </span>
         </fieldset>
+        <p className="demo-rail-note">Times are UTC. Nothing here changes anything.</p>
       </div>
+      <div className="demo-stage">
       {view === "viewer" ? (
         <Notice variant="warning" icon="i-lock" lead="Viewing as a read-only viewer." role="status">Payloads, results, error text and log tails are removed from the data, not just hidden. This is what the console shows a viewer.</Notice>
       ) : null}
 
+      {/* P1: a screen change is a short crossfade inside the stage (a cut under reduced motion). */}
+      <ViewTransition key={screen} enter="demo-screen" exit="demo-screen" default="none">
       <section aria-labelledby="demo-screen-h" style={{ display: "grid", gap: "var(--space-4)", gridTemplateColumns: "minmax(0, 1fr)" }}>
         {screen === "overview" ? (
           <>
@@ -101,6 +107,9 @@ export function DemoTour() {
           </>
         ) : null}
       </section>
+      </ViewTransition>
+      </div>
+      </div>
     </DataProviderContext>
     </ForceUtcContext>
   );

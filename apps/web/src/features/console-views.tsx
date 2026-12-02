@@ -1,7 +1,9 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { parseWindow, windowParams } from "./jobs-window";
+import { FenceFigure } from "./state-figures";
+import { useCallback, useEffect, useMemo, useState, ViewTransition } from "react";
 import { Card, DefinitionList, Select, Timestamp, browserZone, setPrefs, usePrefs, useToast } from "@clusterx/ui";
 import type { JobSort, JobStatus, JobSummary, UnschedulableReason, Worker } from "@/data/provider";
 import { ActivityView } from "./activity";
@@ -19,7 +21,8 @@ const REASON_KEYS: string[] = REASONS.map((r) => r.value);
 const SORT_KEYS: string[] = SORTS.map((r) => r.value);
 const STATUSES = ["scheduled", "queued", "running", "retry_wait", "succeeded", "failed", "canceled"];
 
-const jobLink = (j: JobSummary) => <Link className="id mono" href={`/app/jobs/${j.id}`}>{j.id.slice(-8)}</Link>;
+// P1 carry: the row's short ID becomes the job page heading's ID (the page renders it at once from the route).
+const jobLink = (j: JobSummary) => <Link className="id mono" href={`/app/jobs/${j.id}`}><ViewTransition name={`job-${j.id}`} share="morph" default="none"><span>{j.id.slice(-8)}</span></ViewTransition></Link>;
 const workerLink = (w: Worker) => <Link className="id" href={`/app/workers/${w.id}`}>{w.name}</Link>;
 
 export function OverviewConsole() {
@@ -41,6 +44,7 @@ export function JobsConsole() {
       priorityMin: raw !== null && Number.isInteger(p) && p >= 0 && p <= 9 ? p : undefined,
       reason: REASON_KEYS.includes(sp.get("reason") ?? "") ? (sp.get("reason") as UnschedulableReason) : undefined,
       sort: SORT_KEYS.includes(sp.get("sort") ?? "") ? (sp.get("sort") as JobSort) : undefined,
+      window: (() => { const w = parseWindow((k) => sp.get(k)); return w.preset === "7d" ? undefined : w; })(),
     };
   }, [sp]);
   const onFilters = useCallback((f: JobFilters) => {
@@ -50,6 +54,7 @@ export function JobsConsole() {
     if (f.priorityMin !== undefined) q.set("priority_min", String(f.priorityMin));
     if (f.reason) q.set("reason", f.reason);
     if (f.sort) q.set("sort", f.sort);
+    if (f.window) for (const [k, v] of windowParams(f.window)) q.set(k, v);
     const qs = q.toString();
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   }, [router, pathname]);
@@ -57,7 +62,7 @@ export function JobsConsole() {
 }
 
 export function JobDetailConsole({ id }: { id: string }) { return <JobDetailView id={id} workerLink={(wid) => <Link className="id mono" href={`/app/workers/${wid}`}>{wid.slice(-8)}</Link>} jobLink={(j) => <Link className="id mono" href={`/app/jobs/${j.id}`}>{j.id.slice(-8)}</Link>} />; }
-export function WorkersConsole() { return <WorkersListView workerLink={workerLink} />; }
+export function WorkersConsole() { return <WorkersListView workerLink={workerLink} openHref={(id) => `/app/workers/${id}`} />; }
 export function WorkerDetailConsole({ id }: { id: string }) { return <WorkerDetailView id={id} jobLink={(jid) => <Link className="id mono" href={`/app/jobs/${jid}`}>{jid.slice(-8)}</Link>} />; }
 export function SettingsConsole() { return <ConfigView />; }
 export function NewJobConsole() { return <JobNewView />; }
@@ -97,6 +102,8 @@ export function PreferencesConsole() {
   const effective = prefs.timezone === "browser" ? browserZone() : prefs.timezone;
   return (
     <div style={{ display: "grid", gap: "var(--space-4)", maxWidth: "40rem" }}>
+      {/* The plate: what is in effect now, in one sentence. */}
+      <p className="prefs-effect" data-testid="prefs-effect">Times show in {effective}. {prefs.reduceMotion === "always" ? "Motion is always reduced." : "Motion follows your system."}</p>
       <Card>
         <div className="card-h"><h2>Time</h2></div>
         <div className="card-pad">
@@ -128,6 +135,7 @@ export function PreferencesConsole() {
 export function Forbidden({ role }: { role: string }) {
   return (
     <div className="empty" data-testid="forbidden-state">
+      <FenceFigure />
       <h2>You do not have access to this page</h2>
       <p>This page needs the <strong>{role}</strong> role. Your role is read-only.</p>
       <Link className="btn btn-primary" href="/app">Back to Overview</Link>

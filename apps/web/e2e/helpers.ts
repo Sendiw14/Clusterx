@@ -57,6 +57,9 @@ export async function noHorizontalOverflow(page: Page) {
 export const clipboardContext = (browser: Browser) =>
   browser.newContext({ viewport: { width: 1440, height: 900 }, ...(test.info().project.name === "chromium" ? { permissions: ["clipboard-read", "clipboard-write"] } : {}) });
 
+/** Tab that reaches links and buttons: Safari (WebKit) leaves them out of the plain Tab order unless Option is held (platform default). */
+export const tabKey = () => (test.info().project.name === "webkit" ? "Alt+Tab" : "Tab");
+
 /** What the page just copied. Chromium reads it back through the API; elsewhere the text is pasted into a scratch textarea with the keyboard (a real paste). */
 export async function readClipboard(page: Page): Promise<string> {
   if (test.info().project.name === "chromium") return page.evaluate(() => navigator.clipboard.readText());

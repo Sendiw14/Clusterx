@@ -14,7 +14,7 @@ export interface Column<T> {
  * Native table with caption and `th scope=col`. Below 640 px it becomes labelled stacked cards (same fields, same
  * order, nothing hidden) through `data-label` attributes (styles.css).
  */
-export function DataTable<T>({ caption, columns, rows, rowKey, busy, className }: { caption: ReactNode; columns: Column<T>[]; rows: T[]; rowKey: (r: T) => string; busy?: boolean; className?: string }) {
+export function DataTable<T>({ caption, columns, rows, rowKey, busy, className, rowProps }: { caption: ReactNode; columns: Column<T>[]; rows: T[]; rowKey: (r: T) => string; busy?: boolean; className?: string; /** Extra data attributes per row (for example the shared selection on Workers). */ rowProps?: (r: T) => Record<`data-${string}`, string | true | undefined> }) {
   const capId = useId();
   return (
     <div className="tbl-wrap" role="region" tabIndex={0} aria-labelledby={capId} aria-busy={busy || undefined} style={busy ? { opacity: 0.6 } : undefined}>
@@ -29,7 +29,7 @@ export function DataTable<T>({ caption, columns, rows, rowKey, busy, className }
         </thead>
         <tbody>
           {rows.map((r) => (
-            <tr key={rowKey(r)}>
+            <tr key={rowKey(r)} {...(rowProps ? rowProps(r) : {})}>
               {columns.map((c) => (
                 <td key={c.key} className={c.numeric ? "num" : undefined} data-label={c.primary ? "" : c.header} data-primary={c.primary ? "" : undefined}>
                   {c.render(r)}

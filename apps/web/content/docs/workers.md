@@ -85,6 +85,8 @@ A payload that does not decode into your type, a result that cannot be encoded, 
 
 ## Timeouts, cancellation and lease loss
 
+While a handler runs, the SDK renews its lease every half lease TTL (15 s with the default 30 s lease; the control plane sends the interval when the worker registers) and sends a heartbeat every 10 s by default. The two never mix: a heartbeat never extends a lease.
+
 The context passed to your handler is canceled when any of these happens, and `context.Cause(ctx)` tells you which:
 
 | Cause | Meaning |

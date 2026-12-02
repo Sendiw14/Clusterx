@@ -157,15 +157,15 @@ test("topology and workers table with 100 registered workers", async ({ page }) 
     await page.locator('nav[aria-label=Console] a[href="/app"]').first().click();
     topo.push(await page.evaluate((s) => new Promise<number>((res, rej) => {
       const tick = () => {
-        if (document.querySelector("section[aria-labelledby=topology-h] ul[aria-label=Workers] li") && !document.querySelector("section[aria-labelledby=topology-h] [data-testid=skeleton]")) return res(performance.now() - s);
+        if (document.querySelector("figure.fleet-graph [data-node]:not([data-node=coordinator])") && !document.querySelector("[data-testid=skeleton]")) return res(performance.now() - s);
         if (performance.now() - s > 20_000) return rej(new Error("topology timeout"));
         requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
     }), t0));
-    // Interaction: open a worker from the topology list.
+    // Interaction: open a worker from the overview's worker lanes (M6 markup: the fleet graph plus a lanes table).
     t0 = await page.evaluate(() => performance.now());
-    await page.locator("section[aria-labelledby=topology-h] ul[aria-label=Workers] li a").first().click();
+    await page.locator("main table.tbl tbody tr a[href^='/app/workers/']").first().click();
     toDetail.push(await page.evaluate((s) => new Promise<number>((res, rej) => {
       const tick = () => {
         if (location.pathname.startsWith("/app/workers/") && document.querySelector("main h1") && !document.querySelector("[data-testid=skeleton]")) return res(performance.now() - s);

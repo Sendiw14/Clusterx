@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { Icon } from "./icon";
 import { cx } from "./util";
+import { WORDMARK } from "./wordmark-data";
 
 export function SkipLink({ href = "#main" }: { href?: string }) {
   return <a className="skip" href={href}>Skip to content</a>;
@@ -11,7 +12,11 @@ export function Wordmark({ href = "/", inDrawer }: { href?: string; inDrawer?: b
   return (
     <Link className="wordmark" href={href} aria-label={inDrawer ? undefined : "CLUSTERX home"}>
       <Icon name="mark" />
-      CLUSTERX
+      {/* Asset A-02: the name set in Archivo and converted to a path; the text stays for assistive technology. */}
+      <svg className="wordmark-type" viewBox={`0 0 ${WORDMARK.width} ${WORDMARK.height}`} aria-hidden="true" focusable="false">
+        <path d={WORDMARK.d} fill="currentColor" />
+      </svg>
+      <span className="sr-only">CLUSTERX</span>
     </Link>
   );
 }
@@ -24,7 +29,7 @@ export function Card({ children, className, pad }: { children: ReactNode; classN
   return <div className={cx("card", pad && "card-pad", className)}>{children}</div>;
 }
 
-export function PageHeader({ title, lead, actions }: { title: string; lead?: ReactNode; actions?: ReactNode }) {
+export function PageHeader({ title, lead, actions }: { title: ReactNode; lead?: ReactNode; actions?: ReactNode }) {
   return (
     <div className="page-h">
       <div>
