@@ -10,5 +10,10 @@
   },
   "devDependencies": {
     "@redocly/cli": "2.80.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "cross-spawn@>=7.0.0 <7.1.0": "^7.1.2"
+    }
   }
 }
