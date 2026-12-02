@@ -12,10 +12,9 @@ an operator console and a documentation site.</p>
 </p>
 
 <p align="center">
-  <img src="docs/design/screenshots/m6/overview-1440.png" alt="CLUSTERX console overview on live data: queue and worker counts and the last-hour throughput chart" width="49%">
-  <img src="docs/design/screenshots/m6/job-failed-1440.png" alt="Job detail for a failed job showing attempts, events timeline and retry lineage" width="49%">
+  <img src="apps/web/public/images/console/job-dossier-16x10.webp" alt="CLUSTERX job page for a fail_n_times job that failed on attempt 1 with planned_failure (retryable) and succeeded on attempt 2: state sentence, a to-scale trace of the record and both attempts, attempt details with the worker's log line, payload and result" width="100%">
 </p>
-<p align="center"><sub>Console on a local stack with mock OAuth (<code>docs/design/screenshots/m6/</code>, captured 2026-11-19 and 2026-11-20).</sub></p>
+<p align="center"><sub>Real capture of <code>/app/jobs/[id]</code> on a local stack with mock OAuth, 2 December 2026, taken from the redesign work on top of commit <code>ce58972</code>. Provenance: <code>apps/web/src/content/console-capture.ts</code>.</sub></p>
 
 ## What it is
 
@@ -27,6 +26,18 @@ what the database says — queue age, workers, attempts, leases, events — and 
 **Status: pre-1.0, not released.** It is built against the contract in [`docs/product/MASTER_PROMPT.md`](docs/product/MASTER_PROMPT.md).
 What is implemented, tested and still open is tracked in [`docs/product/traceability.md`](docs/product/traceability.md)
 and [`docs/testing/release-gates.md`](docs/testing/release-gates.md).
+
+## The web app
+
+One figure runs through the whole interface: the **trace**, a job's life drawn as lanes over time.
+
+- **Public site and docs:** the home page replays a scripted run in which worker A is cut off, worker B finishes the job
+  and A's late report is refused. The architecture and docs pages use the same figure. Scripted figures say so.
+- **Console:** each job page draws only what the API returned (events, attempts, recorded rejections for operators),
+  next to jobs, workers, overview, submit, observability, activity and settings.
+- **Demo:** a read-only tour on fixture data with a step-by-step recovery replay.
+
+Design rules and how to change them safely: [`docs/design/README.md`](docs/design/README.md).
 
 ## How it works
 
@@ -115,10 +126,13 @@ OAuth server, **not yet against real GitHub**. To try the console locally withou
 | Verified (local dev host / Colima VM; CI on GitHub) | Not verified |
 |---|---|
 | Go race tests across all modules, including real `kill -9` and database-outage tests | Real GitHub OAuth sign-in, first-operator setup |
-| Live end-to-end tests in Chromium, Firefox and WebKit against the real stack (mock OAuth) | An amd64 reference host with a real domain and TLS |
-| Backup/restore and migration drills, alert drills, local production example with TLS | Manual screen-reader, keyboard-only and zoom checks |
-| Vulnerability, secret and SBOM scans; GitHub `ci` and `security` workflows green on `ad645cd` | Field performance data; frozen SLO / RPO / RTO targets |
+| Redesigned web app, run locally against the real stack (mock OAuth): 290 end-to-end tests pass in Chromium and in WebKit; Firefox passes 289 and **fails 1** | An amd64 reference host with a real domain and TLS |
+| Automated accessibility scans (no findings in the scans that finished) and size budgets for the redesign | Manual screen-reader, keyboard-only and zoom checks; real phones; Lighthouse for the redesign |
+| Backup/restore and migration drills, alert drills, local production example with TLS | Field performance data; frozen SLO / RPO / RTO targets |
+| Vulnerability, secret and SBOM scans; GitHub `ci` and `security` workflows green on `ad645cd` (before the redesign) | GitHub CI on the redesign; Go vulnerability and OSV scans since the redesign |
 
+The Firefox failure is an accessibility scan that crashes the browser tab on the job page; the cause is not proven. Full
+status of the redesign: [`verification.md`](docs/design/evidence/redesign/verification.md).
 One earlier `web` end-to-end run on GitHub failed once and was not reproduced; its cause is unknown.
 Benchmarks ([`docs/testing/benchmarks.md`](docs/testing/benchmarks.md)) come from a 4-vCPU Colima VM and are not a capacity claim.
 
@@ -149,9 +163,10 @@ Toolchain: Go 1.27.4, PostgreSQL 18.7, Node 26, pnpm 9.15.9 — exact versions i
 
 ## Documentation
 
-- Architecture and decisions: [`docs/architecture/`](docs/architecture/) (state machine, ADR-0001…0006)
+- Architecture and decisions: [`docs/architecture/`](docs/architecture/) (state machine, ADR-0001…0007)
 - Security: [`docs/security/`](docs/security/) (threat model, permissions, ASVS mapping) · reporting: [`SECURITY.md`](SECURITY.md)
 - Operations: [`docs/operations/`](docs/operations/) · tests: [`docs/testing/test-matrix.md`](docs/testing/test-matrix.md)
+- Web design: [`docs/design/`](docs/design/) (design README, trace specification, motion matrix, redesign evidence)
 
 ## License
 
