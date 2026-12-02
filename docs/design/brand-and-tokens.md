@@ -24,7 +24,7 @@ Rules that keep it original and uncluttered:
 - Corners are small (6 px default). Pills are reserved for status chips and the live indicator.
 - The wordmark is the text CLUSTERX in 600 weight with 0.14 em tracking beside a mark: a 2 by 2 grid of squares whose fourth square is detached and dashed, meaning "the unit that moved". The mark is original geometry (`docs/design/assets/mark.svg`).
 
-Originality check: no layout, illustration, wording or motion is taken from another product. The Execution Atlas grammar (`execution-atlas.md`) is original; the fenced plate, tick rule and mono labels are drawn from general editorial and engineering-drawing conventions, not from a specific site. The icon set is built from primitive shapes in this repository (section 8 of `motion-and-assets.md`).
+Originality check: no layout, illustration, wording or motion is taken from another product. The trace grammar (`trace-spec.md`, which replaced the Execution Atlas) is original; the fenced plate, tick rule and mono labels are drawn from general editorial and engineering-drawing conventions, not from a specific site. The icon set is built from primitive shapes in this repository (section 8 of `motion-and-assets.md`).
 
 ## 2. Color tokens
 
@@ -69,91 +69,73 @@ Method: WCAG 2.2 relative luminance (sRGB, 0.04045 threshold), ratio `(L1+0.05)/
 
 | Kind | Foreground token | Hex | Background token | Hex | Ratio | Required | Result | Use |
 |---|---|---|---|---|---|---|---|---|
-| text | `color-ink` | #111827 | `color-white` | #FFFFFF | 17.74 | 4.5:1 | PASS | primary text |
-| text | `color-ink` | #111827 | `color-canvas` | #F7F9FC | 16.82 | 4.5:1 | PASS | primary text |
-| text | `color-ink` | #111827 | `color-panel` | #EEF2F7 | 15.78 | 4.5:1 | PASS | primary text |
-| text | `color-ink-2` | #475569 | `color-white` | #FFFFFF | 7.58 | 4.5:1 | PASS | secondary text |
-| text | `color-ink-2` | #475569 | `color-canvas` | #F7F9FC | 7.18 | 4.5:1 | PASS | secondary text |
-| text | `color-ink-2` | #475569 | `color-panel` | #EEF2F7 | 6.74 | 4.5:1 | PASS | secondary text |
-| text | `color-ink-3` | #5B6678 | `color-white` | #FFFFFF | 5.81 | 4.5:1 | PASS | tertiary/meta text |
-| text | `color-ink-3` | #5B6678 | `color-canvas` | #F7F9FC | 5.51 | 4.5:1 | PASS | tertiary/meta text |
-| text | `color-ink-3` | #5B6678 | `color-panel` | #EEF2F7 | 5.16 | 4.5:1 | PASS | tertiary/meta text |
-| text | `color-accent` | #2457E7 | `color-white` | #FFFFFF | 5.85 | 4.5:1 | PASS | links, accent text |
-| text | `color-accent` | #2457E7 | `color-canvas` | #F7F9FC | 5.54 | 4.5:1 | PASS | links, accent text |
-| text | `color-accent` | #2457E7 | `color-panel` | #EEF2F7 | 5.20 | 4.5:1 | PASS | links, accent text |
-| text | `color-accent` | #2457E7 | `color-accent-tint` | #E8EEFD | 5.03 | 4.5:1 | PASS | links, accent text |
-| text | `color-accent-ink` | #1B46C2 | `color-white` | #FFFFFF | 7.77 | 4.5:1 | PASS | hover/active links, chips |
-| text | `color-accent-ink` | #1B46C2 | `color-canvas` | #F7F9FC | 7.37 | 4.5:1 | PASS | hover/active links, chips |
-| text | `color-accent-ink` | #1B46C2 | `color-panel` | #EEF2F7 | 6.91 | 4.5:1 | PASS | hover/active links, chips |
-| text | `color-accent-ink` | #1B46C2 | `color-accent-tint` | #E8EEFD | 6.69 | 4.5:1 | PASS | hover/active links, chips |
-| text | `color-success-ink` | #0A7050 | `color-white` | #FFFFFF | 6.09 | 4.5:1 | PASS | success text, chips |
-| text | `color-success-ink` | #0A7050 | `color-canvas` | #F7F9FC | 5.78 | 4.5:1 | PASS | success text, chips |
-| text | `color-success-ink` | #0A7050 | `color-panel` | #EEF2F7 | 5.42 | 4.5:1 | PASS | success text, chips |
-| text | `color-success-ink` | #0A7050 | `color-success-tint` | #E5F4EE | 5.37 | 4.5:1 | PASS | success text, chips |
-| text | `color-warning-ink` | #8A5806 | `color-white` | #FFFFFF | 6.04 | 4.5:1 | PASS | warning text, chips |
-| text | `color-warning-ink` | #8A5806 | `color-canvas` | #F7F9FC | 5.72 | 4.5:1 | PASS | warning text, chips |
-| text | `color-warning-ink` | #8A5806 | `color-panel` | #EEF2F7 | 5.37 | 4.5:1 | PASS | warning text, chips |
-| text | `color-warning-ink` | #8A5806 | `color-warning-tint` | #FBF0DC | 5.35 | 4.5:1 | PASS | warning text, chips |
-| text | `color-danger-ink` | #A82A39 | `color-white` | #FFFFFF | 6.87 | 4.5:1 | PASS | danger text, chips |
-| text | `color-danger-ink` | #A82A39 | `color-canvas` | #F7F9FC | 6.52 | 4.5:1 | PASS | danger text, chips |
-| text | `color-danger-ink` | #A82A39 | `color-panel` | #EEF2F7 | 6.11 | 4.5:1 | PASS | danger text, chips |
-| text | `color-danger-ink` | #A82A39 | `color-danger-tint` | #FBE8EA | 5.84 | 4.5:1 | PASS | danger text, chips |
-| text | `color-danger` | #C33444 | `color-white` | #FFFFFF | 5.39 | 4.5:1 | PASS | danger as text only where listed (white, canvas, tint) |
-| text | `color-danger` | #C33444 | `color-canvas` | #F7F9FC | 5.11 | 4.5:1 | PASS | danger as text only where listed (white, canvas, tint) |
-| text | `color-danger` | #C33444 | `color-danger-tint` | #FBE8EA | 4.58 | 4.5:1 | PASS | danger as text only where listed (white, canvas, tint) |
-| text | `color-ink` | #111827 | `color-accent-tint` | #E8EEFD | 15.27 | 4.5:1 | PASS | body text on tints |
-| text | `color-ink` | #111827 | `color-success-tint` | #E5F4EE | 15.63 | 4.5:1 | PASS | body text on tints |
-| text | `color-ink` | #111827 | `color-warning-tint` | #FBF0DC | 15.71 | 4.5:1 | PASS | body text on tints |
-| text | `color-ink` | #111827 | `color-danger-tint` | #FBE8EA | 15.06 | 4.5:1 | PASS | body text on tints |
-| text | `color-ink-2` | #475569 | `color-accent-tint` | #E8EEFD | 6.52 | 4.5:1 | PASS | secondary text on tints |
-| text | `color-ink-2` | #475569 | `color-success-tint` | #E5F4EE | 6.68 | 4.5:1 | PASS | secondary text on tints |
-| text | `color-ink-2` | #475569 | `color-warning-tint` | #FBF0DC | 6.71 | 4.5:1 | PASS | secondary text on tints |
-| text | `color-ink-2` | #475569 | `color-danger-tint` | #FBE8EA | 6.43 | 4.5:1 | PASS | secondary text on tints |
-| text | `color-white` | #FFFFFF | `color-accent` | #2457E7 | 5.85 | 4.5:1 | PASS | text on filled buttons |
-| text | `color-white` | #FFFFFF | `color-accent-ink` | #1B46C2 | 7.77 | 4.5:1 | PASS | text on filled buttons |
-| text | `color-white` | #FFFFFF | `color-danger` | #C33444 | 5.39 | 4.5:1 | PASS | text on filled buttons |
-| text | `color-white` | #FFFFFF | `color-ink` | #111827 | 17.74 | 4.5:1 | PASS | text on filled buttons |
-| text | `color-code-ink` | #E2E8F0 | `color-code-bg` | #0F172A | 14.48 | 4.5:1 | PASS | code block syntax |
-| text | `color-code-mute` | #94A3B8 | `color-code-bg` | #0F172A | 6.96 | 4.5:1 | PASS | code block syntax |
-| text | `color-code-key` | #9DB7FF | `color-code-bg` | #0F172A | 9.05 | 4.5:1 | PASS | code block syntax |
-| text | `color-code-str` | #7FD6B0 | `color-code-bg` | #0F172A | 10.33 | 4.5:1 | PASS | code block syntax |
-| text | `color-code-num` | #F2C57C | `color-code-bg` | #0F172A | 11.10 | 4.5:1 | PASS | code block syntax |
-| text | `color-code-err` | #FF9AA5 | `color-code-bg` | #0F172A | 8.86 | 4.5:1 | PASS | code block syntax |
-| non-text | `color-line-strong` | #7C8A9E | `color-white` | #FFFFFF | 3.51 | 3:1 | PASS | control boundary |
-| non-text | `color-line-strong` | #7C8A9E | `color-canvas` | #F7F9FC | 3.33 | 3:1 | PASS | control boundary |
-| non-text | `color-line-strong` | #7C8A9E | `color-panel` | #EEF2F7 | 3.12 | 3:1 | PASS | control boundary |
-| non-text | `color-focus` | #2457E7 | `color-white` | #FFFFFF | 5.85 | 3:1 | PASS | focus ring |
-| non-text | `color-focus` | #2457E7 | `color-canvas` | #F7F9FC | 5.54 | 3:1 | PASS | focus ring |
-| non-text | `color-focus` | #2457E7 | `color-panel` | #EEF2F7 | 5.20 | 3:1 | PASS | focus ring |
-| non-text | `color-focus-on-dark` | #9DB7FF | `color-code-bg` | #0F172A | 9.05 | 3:1 | PASS | focus ring on code block |
-| non-text | `color-success` | #0C8A63 | `color-white` | #FFFFFF | 4.35 | 3:1 | PASS | status glyph / chart line |
-| non-text | `color-success` | #0C8A63 | `color-canvas` | #F7F9FC | 4.12 | 3:1 | PASS | status glyph / chart line |
-| non-text | `color-warning` | #A96B08 | `color-white` | #FFFFFF | 4.38 | 3:1 | PASS | status glyph / chart line |
-| non-text | `color-warning` | #A96B08 | `color-canvas` | #F7F9FC | 4.15 | 3:1 | PASS | status glyph / chart line |
-| non-text | `color-danger` | #C33444 | `color-white` | #FFFFFF | 5.39 | 3:1 | PASS | status glyph / chart line |
-| non-text | `color-danger` | #C33444 | `color-canvas` | #F7F9FC | 5.11 | 3:1 | PASS | status glyph / chart line |
-| non-text | `color-neutral` | #64748B | `color-white` | #FFFFFF | 4.76 | 3:1 | PASS | status glyph / chart line |
-| non-text | `color-neutral` | #64748B | `color-canvas` | #F7F9FC | 4.51 | 3:1 | PASS | status glyph / chart line |
-| non-text | `color-accent` | #2457E7 | `color-white` | #FFFFFF | 5.85 | 3:1 | PASS | status glyph / chart line |
-| non-text | `color-accent` | #2457E7 | `color-canvas` | #F7F9FC | 5.54 | 3:1 | PASS | status glyph / chart line |
-| non-text | `color-success` | #0C8A63 | `color-success-tint` | #E5F4EE | 3.83 | 3:1 | PASS | glyph on its tint |
-| non-text | `color-warning` | #A96B08 | `color-warning-tint` | #FBF0DC | 3.88 | 3:1 | PASS | glyph on its tint |
-| non-text | `color-danger` | #C33444 | `color-danger-tint` | #FBE8EA | 4.58 | 3:1 | PASS | glyph on its tint |
-| non-text | `color-neutral` | #64748B | `color-panel` | #EEF2F7 | 4.23 | 3:1 | PASS | glyph on panel |
-| non-text | `color-accent` | #2457E7 | `color-accent-tint` | #E8EEFD | 5.03 | 3:1 | PASS | glyph on its tint |
-| non-text | `color-ink-2` | #475569 | `color-white` | #FFFFFF | 7.58 | 3:1 | PASS | chart axis / tick |
+| text | `color-ink` | #0E1113 | `color-paper` | #FFFFFF | 18.95 | 4.5:1 | PASS | primary text, also on every tint (status pills, notices, lease band) |
+| text | `color-ink` | #0E1113 | `color-chart` | #F3F5F6 | 17.33 | 4.5:1 | PASS | primary text, also on every tint (status pills, notices, lease band) |
+| text | `color-ink` | #0E1113 | `color-signal-tint` | #FFF0E8 | 17.04 | 4.5:1 | PASS | primary text, also on every tint (status pills, notices, lease band) |
+| text | `color-ink` | #0E1113 | `color-ok-tint` | #E3F3EE | 16.53 | 4.5:1 | PASS | primary text, also on every tint (status pills, notices, lease band) |
+| text | `color-ink` | #0E1113 | `color-hold-tint` | #FAF0CC | 16.60 | 4.5:1 | PASS | primary text, also on every tint (status pills, notices, lease band) |
+| text | `color-ink` | #0E1113 | `color-fault-tint` | #FCE8EE | 16.17 | 4.5:1 | PASS | primary text, also on every tint (status pills, notices, lease band) |
+| text | `color-ink` | #0E1113 | `color-idle-tint` | #ECEFF1 | 16.41 | 4.5:1 | PASS | primary text, also on every tint (status pills, notices, lease band) |
+| text | `color-ink-2` | #434A50 | `color-paper` | #FFFFFF | 9.00 | 4.5:1 | PASS | secondary text |
+| text | `color-ink-2` | #434A50 | `color-chart` | #F3F5F6 | 8.23 | 4.5:1 | PASS | secondary text |
+| text | `color-ink-2` | #434A50 | `color-signal-tint` | #FFF0E8 | 8.09 | 4.5:1 | PASS | secondary text |
+| text | `color-ink-2` | #434A50 | `color-ok-tint` | #E3F3EE | 7.85 | 4.5:1 | PASS | secondary text |
+| text | `color-ink-2` | #434A50 | `color-hold-tint` | #FAF0CC | 7.88 | 4.5:1 | PASS | secondary text |
+| text | `color-ink-2` | #434A50 | `color-fault-tint` | #FCE8EE | 7.68 | 4.5:1 | PASS | secondary text |
+| text | `color-ink-2` | #434A50 | `color-idle-tint` | #ECEFF1 | 7.79 | 4.5:1 | PASS | secondary text |
+| text | `color-ink-3` | #586067 | `color-paper` | #FFFFFF | 6.39 | 4.5:1 | PASS | lightest text; idle states |
+| text | `color-ink-3` | #586067 | `color-chart` | #F3F5F6 | 5.85 | 4.5:1 | PASS | lightest text; idle states |
+| text | `color-ink-3` | #586067 | `color-idle-tint` | #ECEFF1 | 5.54 | 4.5:1 | PASS | lightest text; idle states |
+| text | `color-signal-ink` | #B23600 | `color-paper` | #FFFFFF | 6.14 | 4.5:1 | PASS | text that refers to the lease |
+| text | `color-signal-ink` | #B23600 | `color-chart` | #F3F5F6 | 5.61 | 4.5:1 | PASS | text that refers to the lease |
+| text | `color-signal-ink` | #B23600 | `color-signal-tint` | #FFF0E8 | 5.52 | 4.5:1 | PASS | text that refers to the lease |
+| text | `color-ok` | #006B52 | `color-paper` | #FFFFFF | 6.51 | 4.5:1 | PASS | succeeded, online |
+| text | `color-ok` | #006B52 | `color-chart` | #F3F5F6 | 5.95 | 4.5:1 | PASS | succeeded, online |
+| text | `color-ok` | #006B52 | `color-ok-tint` | #E3F3EE | 5.68 | 4.5:1 | PASS | succeeded, online |
+| text | `color-hold` | #745700 | `color-paper` | #FFFFFF | 6.76 | 4.5:1 | PASS | retry wait, stale, draining |
+| text | `color-hold` | #745700 | `color-chart` | #F3F5F6 | 6.18 | 4.5:1 | PASS | retry wait, stale, draining |
+| text | `color-hold` | #745700 | `color-hold-tint` | #FAF0CC | 5.92 | 4.5:1 | PASS | retry wait, stale, draining |
+| text | `color-fault` | #A80F3C | `color-paper` | #FFFFFF | 7.50 | 4.5:1 | PASS | failed, rejected, revoked; the verdict |
+| text | `color-fault` | #A80F3C | `color-chart` | #F3F5F6 | 6.86 | 4.5:1 | PASS | failed, rejected, revoked; the verdict |
+| text | `color-fault` | #A80F3C | `color-fault-tint` | #FCE8EE | 6.40 | 4.5:1 | PASS | failed, rejected, revoked; the verdict |
+| text | `color-on-ink` | #FFFFFF | `color-ink` | #0E1113 | 18.95 | 4.5:1 | PASS | text on filled buttons (primary, destructive) |
+| text | `color-on-ink` | #FFFFFF | `color-fault` | #A80F3C | 7.50 | 4.5:1 | PASS | text on filled buttons (primary, destructive) |
+| text | `color-ink` | #0E1113 | `color-signal` | #FF4F00 | 5.75 | 4.5:1 | PASS | ink on signal (only if ever needed) |
+| non-text | `color-edge` | #747D84 | `color-paper` | #FFFFFF | 4.19 | 3:1 | PASS | control borders, trace lanes |
+| non-text | `color-edge` | #747D84 | `color-chart` | #F3F5F6 | 3.83 | 3:1 | PASS | control borders, trace lanes |
+| non-text | `color-focus` | #0E1113 | `color-paper` | #FFFFFF | 18.95 | 3:1 | PASS | focus outline |
+| non-text | `color-focus` | #0E1113 | `color-chart` | #F3F5F6 | 17.33 | 3:1 | PASS | focus outline |
+| non-text | `color-focus` | #0E1113 | `color-signal-tint` | #FFF0E8 | 17.04 | 3:1 | PASS | focus outline |
+| non-text | `color-focus` | #0E1113 | `color-ok-tint` | #E3F3EE | 16.53 | 3:1 | PASS | focus outline |
+| non-text | `color-focus` | #0E1113 | `color-hold-tint` | #FAF0CC | 16.60 | 3:1 | PASS | focus outline |
+| non-text | `color-focus` | #0E1113 | `color-fault-tint` | #FCE8EE | 16.17 | 3:1 | PASS | focus outline |
+| non-text | `color-focus` | #0E1113 | `color-idle-tint` | #ECEFF1 | 16.41 | 3:1 | PASS | focus outline |
+| non-text | `color-on-ink` | #FFFFFF | `color-ink` | #0E1113 | 18.95 | 3:1 | PASS | inner focus ring on ink fills |
+| non-text | `color-signal` | #FF4F00 | `color-paper` | #FFFFFF | 3.30 | 3:1 | PASS | lease stroke, mark |
+| non-text | `color-signal` | #FF4F00 | `color-chart` | #F3F5F6 | 3.01 | 3:1 | PASS | lease stroke, mark |
+| non-text | `color-ok` | #006B52 | `color-paper` | #FFFFFF | 6.51 | 3:1 | PASS | status glyph, chart line |
+| non-text | `color-ok` | #006B52 | `color-chart` | #F3F5F6 | 5.95 | 3:1 | PASS | status glyph, chart line |
+| non-text | `color-hold` | #745700 | `color-paper` | #FFFFFF | 6.76 | 3:1 | PASS | status glyph, chart line |
+| non-text | `color-hold` | #745700 | `color-chart` | #F3F5F6 | 6.18 | 3:1 | PASS | status glyph, chart line |
+| non-text | `color-fault` | #A80F3C | `color-paper` | #FFFFFF | 7.50 | 3:1 | PASS | status glyph, chart line |
+| non-text | `color-fault` | #A80F3C | `color-chart` | #F3F5F6 | 6.86 | 3:1 | PASS | status glyph, chart line |
+| non-text | `color-ink-3` | #586067 | `color-paper` | #FFFFFF | 6.39 | 3:1 | PASS | status glyph, chart line |
+| non-text | `color-ink-3` | #586067 | `color-chart` | #F3F5F6 | 5.85 | 3:1 | PASS | status glyph, chart line |
+| non-text | `color-ok` | #006B52 | `color-ok-tint` | #E3F3EE | 5.68 | 3:1 | PASS | glyph on its tint |
+| non-text | `color-hold` | #745700 | `color-hold-tint` | #FAF0CC | 5.92 | 3:1 | PASS | glyph on its tint |
+| non-text | `color-fault` | #A80F3C | `color-fault-tint` | #FCE8EE | 6.40 | 3:1 | PASS | glyph on its tint |
+| non-text | `color-ink-3` | #586067 | `color-idle-tint` | #ECEFF1 | 5.54 | 3:1 | PASS | idle glyph on its tint |
 
 ### Measured and deliberately rejected for the stated use
 
 | Foreground | Hex | Background | Hex | Ratio | Needs | Result | Decision |
 |---|---|---|---|---|---|---|---|
-| `color-success` | #0C8A63 | `color-white` | #FFFFFF | 4.35 | 4.5:1 | FAIL | starting token fails as text; use color-success-ink for text, base only for glyphs/bars |
-| `color-warning` | #A96B08 | `color-white` | #FFFFFF | 4.38 | 4.5:1 | FAIL | starting token fails as text; use color-warning-ink for text, base only for glyphs/bars |
-| `color-neutral` | #64748B | `color-panel` | #EEF2F7 | 4.23 | 4.5:1 | FAIL | fails as text on panel; neutral state text uses color-ink-2 |
-| `color-ink-disabled` | #8A94A6 | `color-white` | #FFFFFF | 3.06 | 4.5:1 | FAIL | disabled controls only; WCAG 1.4.3 exempts inactive components, state also stated in text |
-| `color-line` | #E2E8F0 | `color-white` | #FFFFFF | 1.23 | 3:1 | FAIL | decorative divider only; never the sole boundary of an input or button |
+| `color-signal` | #FF4F00 | `color-paper` | #FFFFFF | 3.30 | 4.5:1 | FAIL | orange is graphics only; text about the lease uses color-signal-ink |
+| `color-on-ink` | #FFFFFF | `color-signal` | #FF4F00 | 3.30 | 4.5:1 | FAIL | white on orange fails; nothing sets text on signal |
+| `color-rule` | #D8DDE0 | `color-paper` | #FFFFFF | 1.37 | 3:1 | FAIL | decorative divider only; never the only edge of a control |
+| `color-signal` | #FF4F00 | `color-signal-tint` | #FFF0E8 | 2.96 | 3:1 | FAIL | orange glyph on its own tint is 2.96: the running pill sits on paper with an edge border instead |
 
-Pairs checked: 73 required (73 pass, 0 fail); 5 documented rejections.
+Pairs checked: 56 required (56 pass, 0 fail); 4 documented rejections.
 <!-- CONTRAST:END -->
 
 Reading the rejected pairs: they are not bugs, they are measured exclusions. `--color-success` and `--color-warning` are never set as text on white (4.35 and 4.38, below 4.5): a success or warning message uses the `-ink` token. `--color-neutral` is a glyph color only. `--color-line` is decorative.
@@ -270,3 +252,8 @@ Durations and easings are tokens (`--duration-*`, `--ease-*`); the full per-comp
 **Verified in M3 (TASK-M3-FE-01), Tailwind 4.3.5 with `@tailwindcss/postcss`.** A bare `:root` block does not create utilities, so the file is not a drop-in `@theme`. The fix is generated, not copied: `packages/ui/tools/gen-theme.mjs` reads `tokens.css` and writes `packages/ui/tokens/theme.generated.css` (an `@theme static` block holding only the namespaces Tailwind understands: color, font, text, leading, tracking, radius, shadow, ease, breakpoint, spacing). `tokens.css` stays the single source of truth and is still imported for the plain variables (space, grid, icon, duration, chart) and the reduced-motion block. A Vitest check (`tokens.test.ts`) fails if the generated file is stale. Result: `bg-canvas`, `bg-white` and `text-ink` compile to `var(--color-*)` utilities in the production build. Component styles (ported from the prototypes) load in `@layer components`, below Tailwind utilities. Breakpoints still cannot be read by `@media` from custom properties, so tests and docs treat them as constants.
 
 Fonts: the three OFL families are now self-hosted (see `apps/web/public/fonts/FONTS.md` for sources, licences and SHA-256). Prototype screenshots still show system faces; the M3 screenshots in `screenshots/m3/` show Plex Sans, Plex Mono and Newsreader.
+
+
+## Token aliases removed (M9)
+
+The migration aliases (old names such as `--color-accent`, `--color-success`, `--text-ui-sm` and `--radius-md` pointing at the new roles) were removed at M9. Their uses were rewritten to the roles they pointed at, and the Tailwind `@theme` file was regenerated from `tokens.css` (`node packages/ui/tools/gen-theme.mjs`; `tokens.test.ts` fails if it is stale). Tailwind now also scans `packages/ui/src` (`@source` in `globals.css`), so utility classes in shared components apply.

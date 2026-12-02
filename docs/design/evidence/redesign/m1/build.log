@@ -1,0 +1,65 @@
+
+> web@0.0.0 build ~/Documents/Clusterx/apps/web
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 13ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 614ms
+  Running TypeScript ...
+  Finished TypeScript in 1035ms ...
+  Collecting page data using 9 workers ...
+  Generating static pages using 9 workers (0/18) ...
+  Generating static pages using 9 workers (4/18) 
+  Generating static pages using 9 workers (8/18) 
+  Generating static pages using 9 workers (13/18) 
+✓ Generating static pages using 9 workers (18/18) in 356ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /[...unmatched]
+├ ƒ /app
+├ ƒ /app/activity
+├ ƒ /app/jobs
+├ ƒ /app/jobs/[id]
+├ ƒ /app/jobs/new
+├ ƒ /app/observability
+├ ƒ /app/settings
+├ ƒ /app/settings/preferences
+├ ƒ /app/settings/tokens
+├ ƒ /app/workers
+├ ƒ /app/workers/[id]
+├ ○ /architecture
+├ ƒ /auth/callback
+├ ƒ /auth/end
+├ ƒ /auth/github
+├ ƒ /bff/api/v1/[...path]
+├ ƒ /bff/logout
+├ ƒ /bff/session
+├ ƒ /bff/stream
+├ ○ /changelog
+├ ○ /demo
+├ ○ /docs
+├ ○ /docs/api
+├ ○ /docs/concepts
+├ ○ /docs/deployment
+├ ○ /docs/quickstart
+├ ○ /docs/reliability
+├ ○ /docs/search-index.json
+├ ○ /docs/security
+├ ○ /docs/workers
+├ ○ /icon.svg
+├ ƒ /login
+└   /proto/[slug]
+  └ ● /proto/v1
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

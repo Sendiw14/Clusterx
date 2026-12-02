@@ -216,7 +216,7 @@ Native `input type="datetime-local"` with an explicit timezone label beside it (
 
 ## 10. Topology graph and list mode
 
-Companion: `execution-atlas.md` (grammar), section 8 (console topology).
+Companion: `trace-spec.md` (grammar; the Atlas was retired), section 8 (console topology).
 
 **Anatomy.** Coordinator node, worker nodes (or handler clusters at 13 or more), connectors, zoom and pan buttons, selection detail line, legend, synchronized table (List mode).
 
@@ -305,4 +305,4 @@ Left icon plus bold lead sentence plus detail plus optional actions. Variants: i
 
 ## 19. Execution Atlas (marketing)
 
-Full specification in `execution-atlas.md`. Component contract: card with a "Illustrative, scripted" tag, SVG diagram (`role="img"`, `<title>`, long `<desc>`), controls (Play/Pause, Step, Reset: native buttons with `aria-pressed` on Play), a polite caption region with the current step, an always-visible ordered list of the eight steps with `aria-current="step"`, a legend. Auto-plays once on first entering the viewport (not under reduced motion), never loops, pauses when scrolled out of view or the tab is hidden. Below 480 px the diagram is hidden and the step list is the content.
+Retired by the redesign; the trace replaces it (`trace-spec.md`). Component contract: card with a "Illustrative, scripted" tag, SVG diagram (`role="img"`, `<title>`, long `<desc>`), controls (Play/Pause, Step, Reset: native buttons with `aria-pressed` on Play), a polite caption region with the current step, an always-visible ordered list of the eight steps with `aria-current="step"`, a legend. Auto-plays once on first entering the viewport (not under reduced motion), never loops, pauses when scrolled out of view or the tab is hidden. Below 480 px the diagram is hidden and the step list is the content.

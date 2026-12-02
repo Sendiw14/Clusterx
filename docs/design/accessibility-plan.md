@@ -89,7 +89,7 @@ Pairs: NVDA with Firefox and Chrome on Windows; VoiceOver with Safari on macOS a
 
 | # | Journey | Steps | Must hear |
 |---|---|---|---|
-| S1 | Home and Atlas | Load `/`; move through landmarks; reach the Atlas; activate Step four times; open an FAQ item; activate the quickstart Copy button | Skip link first; one `h1`; "Illustrative, scripted" before the diagram; the diagram announced as an image with a description; each Step announces "Step N of 8" plus the caption once (no double announcement); Play announces pressed state; Copy announces "Copied to clipboard" |
+| S1 | Home and the stage | Load `/`; move through landmarks; reach the stage; activate Step four times, then Cut off worker A; read the eight steps; use a step's Copy link; open `/#moment-fence` | Skip link first; one `h1`; "Illustrative, scripted" before the stage; the stage's description; each Step announces the step and caption once, at most every 2 s; Play announces pressed state; "Link copied."; the linked page opens at the fence with nothing playing |
 | S2 | Sign in | Load `/login?error=no_entitlement`; then default | Outcome panel announced as an alert on load and focus moved to it; button name "Sign in with GitHub"; no password field exists |
 | S3 | Jobs list | Open `/app/jobs`; change Status to Failed; remove the chip; page with Next | Table caption with count and window; headers read per cell; result count announced politely once after the change; focus stays on the changed control; chip removal announced; disabled Previous reads its reason |
 | S4 | Job detail, operator | Open a failed job; read attempts; open Retry; confirm | Status in words; each attempt as an article with heading; four log renderings distinguishable (output, none, masked, expired); dialog title and consequence read on open; focus returns to the trigger; "New job created" announced |
@@ -100,6 +100,12 @@ Pairs: NVDA with Firefox and Chrome on Windows; VoiceOver with Safari on macOS a
 | S9 | Session expiry | Let the session expire while a form is open | Non-dismissible dialog announced; focus inside; sign in returns to the same URL; draft restored |
 | S10 | Demo | Open `/demo`; toggle Operator and Viewer; run Replay | Banner announced as a region and present on every screen; toggle is a radiogroup; no element named "live"; Replay steps announced politely |
 | S11 | Command search | `Ctrl/Cmd+K`; type an ID | Dialog labelled; result count announced; Escape returns focus to the trigger |
+| S12 | Architecture | Open `/architecture`; choose each flow; press Separate the layers | The cross-section's description; each flow's words list below; the button's pressed state; nothing announced by the motion itself |
+| S13 | Observability cursor | Open `/app/observability`; Tab to a chart; Left and Right arrows; Escape | Group name explains the keys; each readout reads the bucket time and values, "no data" for gaps |
+| S14 | Replay slider | Open `/demo`, Recovery replay; move the Position slider | Slider value text "Step N of 7: <title>"; the caption announced once per change; the scripted step said to be scripted |
+| S15 | Recorded rejections (operator) | Open a job; check Show recorded rejections | Checkbox state; "Recording is rate-limited, so some refusals may be missing."; "No recorded rejections returned." or the list of attempts and reasons |
+
+**Status at M9 (2026-12-02): S1 to S15 NOT RUN.** No person has run these scripts with NVDA or VoiceOver. Automated checks (axe on every route and on the states listed in `e2e/a11y-states.spec.ts`, forced colors) passed, and they do not prove conformance.
 
 Keyboard-only walkthrough (all routes, before any screen reader): Tab order matches reading order, focus always visible, no focus loss on state change, dialogs trap and restore, graph is operable, `Esc` closes overlays, no keyboard shortcut collides with assistive technology.
 

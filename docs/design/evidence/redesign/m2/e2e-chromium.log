@@ -1,0 +1,320 @@
+
+> web@0.0.0 e2e:chromium ~/Documents/Clusterx/apps/web
+> playwright test --project=chromium
+
+[e2e] building control plane and worker (go build)
+[e2e] PostgreSQL cluster /var/folders/4j/0g_7910n5f941d6vcd91vngm0000gn/T/clusterx-e2e-pg on 55440
+[e2e] control plane
+[e2e] mock OAuth on 19300 (client e2e-client-id)
+
+Running 305 tests using 5 workers
+
+  ✓    5 [chromium] › e2e/behaviors.spec.ts:28:3 › navigation and overlays › console drawer holds everything the sidebar holds; viewer-only items follow the role (890ms)
+  ✓    3 [chromium] › e2e/behaviors.spec.ts:43:3 › navigation and overlays › Ctrl+K opens the command dialog; Esc closes and restores focus; exact-ID lookup is live (1.0s)
+  ✓    2 [chromium] › e2e/behaviors.spec.ts:69:3 › navigation and overlays › focus ring is visible on a keyboard-focused link (1.1s)
+  ✓    1 [chromium] › e2e/behaviors.spec.ts:59:3 › navigation and overlays › skip link is first in tab order and moves focus to main (1.1s)
+  ✓    6 [chromium] › e2e/behaviors.spec.ts:80:3 › home › hero states at-least-once and makes no exactly-once, HA or workflow claim (copy check) (678ms)
+  ✓    4 [chromium] › e2e/behaviors.spec.ts:6:3 › navigation and overlays › public mobile menu: opens, traps focus, Esc closes, focus returns to the button (1.8s)
+  ✓    9 [chromium] › e2e/behaviors.spec.ts:122:3 › home › home makes no request to /api or /bff (711ms)
+  ✓    8 [chromium] › e2e/behaviors.spec.ts:111:3 › home › quickstart Copy puts the exact text on the clipboard and announces it (904ms)
+  ✓    7 [chromium] › e2e/behaviors.spec.ts:91:3 › home › Atlas: labelled illustrative, no Live label, keyboard Step reaches 8 of 8 and Reset returns (1.2s)
+  ✓   14 [chromium] › e2e/behaviors.spec.ts:181:3 › console states and filters › jobs: invalid filter values in the URL are ignored (179ms)
+  ✓   15 [chromium] › e2e/behaviors.spec.ts:187:3 › console states and filters › viewer-gated routes: Submit job absent, Tokens absent from nav (153ms)
+  ✓   11 [chromium] › e2e/behaviors.spec.ts:144:3 › reduced motion › preference 'Always reduce motion' sets data-rm and persists across reload; storage failure degrades quietly (968ms)
+  ✓   12 [chromium] › e2e/behaviors.spec.ts:155:3 › reduced motion › demo fixture times are always UTC, even with a zone preference; the title carries UTC (zone preference itself: Vitest, timestamp-zone.test.tsx) (979ms)
+  ✓   16 [chromium] › e2e/behaviors.spec.ts:193:3 › console states and filters › offline: banner appears, then recovers when the connection returns (475ms)
+  ✓   13 [chromium] › e2e/behaviors.spec.ts:167:3 › console states and filters › jobs: URL is filter state, chips remove, clear all (live data) (1.1s)
+  ✓   20 [chromium] › e2e/behaviors.spec.ts:238:3 › login and BFF › BFF routes without a session answer the BFF envelope (401, 403 csrf, 426) with no-store (30ms)
+  ✓   21 [chromium] › e2e/behaviors.spec.ts:252:3 › login and BFF › security headers and CSP baseline on public and console routes (100ms)
+  ✓   18 [chromium] › e2e/behaviors.spec.ts:213:3 › login and BFF › no password input, sign-in is a plain GitHub link, no default credentials (685ms)
+  ✓   17 [chromium] › e2e/behaviors.spec.ts:201:3 › console states and filters › viewport 320 and 400 percent zoom equivalent: console jobs has no horizontal scroll and every filter is reachable (945ms)
+  ✓   22 [chromium] › e2e/behaviors.spec.ts:272:3 › login and BFF › the console exposes no data without a session: it redirects to /login and no data call is made (672ms)
+  ✓   10 [chromium] › e2e/behaviors.spec.ts:131:3 › reduced motion › with prefers-reduced-motion no animation is running after load on home or the console (2.9s)
+  ✓   19 [chromium] › e2e/behaviors.spec.ts:220:3 › login and BFF › closed outcome set: known values render copy, arbitrary values render nothing (3.3s)
+  ✓   27 [chromium] › e2e/console-a11y.spec.ts:97:1 › keyboard: the sign-out, jump and drain controls are reachable and labelled (236ms)
+  ✓   26 [chromium] › e2e/console-a11y.spec.ts:86:1 › reduced motion: no running animation on live console pages (2.3s)
+  ✓   28 [chromium] › e2e/console-auth.spec.ts:8:3 › sign-in through the real OAuth flow (mock GitHub) › operator lands on the console with the identity and the operator role (252ms)
+  ✓   30 [chromium] › e2e/console-auth.spec.ts:25:3 › sign-in through the real OAuth flow (mock GitHub) › a GitHub account that is not allowlisted gets the no-entitlement panel and no session (356ms)
+  ✓   29 [chromium] › e2e/console-auth.spec.ts:15:3 › sign-in through the real OAuth flow (mock GitHub) › viewer lands read-only and the operator-only pages are hidden and refused (523ms)
+  ✓   31 [chromium] › e2e/console-auth.spec.ts:34:3 › sign-in through the real OAuth flow (mock GitHub) › a disabled account gets its own outcome, not a retry loop (172ms)
+[WebServer] [bff] oauth exchange failed: eX code=OAUTH_RESPONSE_IS_NOT_CONFORM
+  ✓   32 [chromium] › e2e/console-auth.spec.ts:40:3 › sign-in through the real OAuth flow (mock GitHub) › GitHub denying access, and GitHub being down, map to their closed outcomes (282ms)
+  ✓   33 [chromium] › e2e/console-auth.spec.ts:50:3 › sign-in through the real OAuth flow (mock GitHub) › state is verified: a forged callback creates no session (213ms)
+  ✓   35 [chromium] › e2e/console-auth.spec.ts:67:3 › sign-in through the real OAuth flow (mock GitHub) › unauthenticated console visits go to /login and keep next (261ms)
+  ✓   34 [chromium] › e2e/console-auth.spec.ts:59:3 › sign-in through the real OAuth flow (mock GitHub) › next is clamped to same-origin /app paths (508ms)
+  ✓   36 [chromium] › e2e/console-auth.spec.ts:75:3 › session cookie and sign-out › the cookie is HttpOnly, SameSite=Lax, sealed, and unreadable from script (331ms)
+  ✓   37 [chromium] › e2e/console-auth.spec.ts:85:3 › session cookie and sign-out › sign out revokes the session in Go: the old cookie stops working (530ms)
+  ✓   25 [chromium] › e2e/console-a11y.spec.ts:52:1 › axe on the forbidden state, the command dialog, confirmation dialogs and the one-time reveal (5.7s)
+  ✓   40 [chromium] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /app: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (5ms)
+  ✓   41 [chromium] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /app/x: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (4ms)
+  ✓   42 [chromium] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /app/jobs: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (2ms)
+  ✓   43 [chromium] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /APP: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (3ms)
+  ✓   44 [chromium] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /APP/jobs: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (2ms)
+  ✓   45 [chromium] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /App/x: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (2ms)
+  ✓   46 [chromium] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /login: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (2ms)
+  ✓   47 [chromium] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /login/x: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (2ms)
+  ✓   48 [chromium] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /LOGIN: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (2ms)
+  ✓   49 [chromium] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /Login: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (4ms)
+  ✓   50 [chromium] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /auth: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (2ms)
+  ✓   51 [chromium] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /auth/x: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (2ms)
+  ✓   52 [chromium] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /AUTH/x: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (2ms)
+  ✓   53 [chromium] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /Auth/end: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (2ms)
+  ✓   54 [chromium] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /auth/end: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (2ms)
+  ✓   55 [chromium] › e2e/console-csp-coverage.spec.ts:22:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /: one static CSP (1ms)
+  ✓   56 [chromium] › e2e/console-csp-coverage.spec.ts:22:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /docs: one static CSP (1ms)
+  ✓   57 [chromium] › e2e/console-csp-coverage.spec.ts:22:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /DOCS: one static CSP (3ms)
+  ✓   58 [chromium] › e2e/console-csp-coverage.spec.ts:22:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /nope: one static CSP (2ms)
+  ✓   59 [chromium] › e2e/console-csp-coverage.spec.ts:22:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /demo: one static CSP (1ms)
+  ✓   60 [chromium] › e2e/console-csp-coverage.spec.ts:22:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /application: one static CSP (2ms)
+  ✓   61 [chromium] › e2e/console-csp-coverage.spec.ts:22:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /authors: one static CSP (2ms)
+  ✓   62 [chromium] › e2e/console-csp-coverage.spec.ts:22:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /loginx: one static CSP (1ms)
+  ✓   63 [chromium] › e2e/console-csp-coverage.spec.ts:22:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /architecture: one static CSP (1ms)
+  ✓   64 [chromium] › e2e/console-csp.spec.ts:9:3 › RV6-09: console responses carry a nonce CSP without 'unsafe-inline' in script-src › /app, /login and /auth/* use a fresh nonce with strict-dynamic; no inline-script allowance (232ms)
+  ✓   65 [chromium] › e2e/console-csp.spec.ts:28:3 › RV6-09: console responses carry a nonce CSP without 'unsafe-inline' in script-src › scripts in the console HTML carry the response nonce, and the browser reports no CSP violation (602ms)
+  ✓   66 [chromium] › e2e/console-csp.spec.ts:50:3 › RV6-09: console responses carry a nonce CSP without 'unsafe-inline' in script-src › public pages keep their static policy and still render (156ms)
+  ✓   67 [chromium] › e2e/console-doc-boundary.spec.ts:30:5 › RV6B-01: public to console or login is a full document load under the nonce CSP › 404 page Console button: new document, CSP without 'unsafe-inline', injected inline handler blocked (812ms)
+  ✓   68 [chromium] › e2e/console-doc-boundary.spec.ts:30:5 › RV6B-01: public to console or login is a full document load under the nonce CSP › header Sign in: new document, CSP without 'unsafe-inline', injected inline handler blocked (719ms)
+  ✓   69 [chromium] › e2e/console-doc-boundary.spec.ts:30:5 › RV6B-01: public to console or login is a full document load under the nonce CSP › footer Sign in: new document, CSP without 'unsafe-inline', injected inline handler blocked (708ms)
+  ✓   70 [chromium] › e2e/console-doc-boundary.spec.ts:30:5 › RV6B-01: public to console or login is a full document load under the nonce CSP › demo header Sign in: new document, CSP without 'unsafe-inline', injected inline handler blocked (701ms)
+  ✓   71 [chromium] › e2e/console-doc-boundary.spec.ts:46:3 › RV6B-01: public to console or login is a full document load under the nonce CSP › a console-internal navigation stays a client-side navigation (327ms)
+  ✓   72 [chromium] › e2e/console-doc-boundary.spec.ts:59:5 › every link from a public page into the console or /login loads a new document › / (306ms)
+  ✓   39 [chromium] › e2e/console-auth.spec.ts:113:3 › session cookie and sign-out › disabling the account ends the session: login shows user_disabled, no retry (5.6s)
+  ✓   73 [chromium] › e2e/console-doc-boundary.spec.ts:59:5 › every link from a public page into the console or /login loads a new document › /architecture (335ms)
+  ✓   74 [chromium] › e2e/console-doc-boundary.spec.ts:59:5 › every link from a public page into the console or /login loads a new document › /docs (357ms)
+  ✓   38 [chromium] › e2e/console-auth.spec.ts:100:3 › session cookie and sign-out › an expired session returns to /login with the reason and resumes at the page after sign-in (6.9s)
+  ✓   75 [chromium] › e2e/console-doc-boundary.spec.ts:59:5 › every link from a public page into the console or /login loads a new document › /docs/quickstart (731ms)
+  ✓   76 [chromium] › e2e/console-doc-boundary.spec.ts:59:5 › every link from a public page into the console or /login loads a new document › /docs/concepts (691ms)
+  ✓   79 [chromium] › e2e/console-doc-boundary.spec.ts:59:5 › every link from a public page into the console or /login loads a new document › /docs/reliability (469ms)
+  ✓   78 [chromium] › e2e/console-doc-boundary.spec.ts:59:5 › every link from a public page into the console or /login loads a new document › /docs/workers (490ms)
+  ✓   77 [chromium] › e2e/console-doc-boundary.spec.ts:59:5 › every link from a public page into the console or /login loads a new document › /docs/api (869ms)
+  ✓   80 [chromium] › e2e/console-doc-boundary.spec.ts:59:5 › every link from a public page into the console or /login loads a new document › /docs/deployment (626ms)
+  ✓   81 [chromium] › e2e/console-doc-boundary.spec.ts:59:5 › every link from a public page into the console or /login loads a new document › /docs/security (648ms)
+  ✓   82 [chromium] › e2e/console-doc-boundary.spec.ts:59:5 › every link from a public page into the console or /login loads a new document › /changelog (595ms)
+  ✓   83 [chromium] › e2e/console-doc-boundary.spec.ts:59:5 › every link from a public page into the console or /login loads a new document › /demo (624ms)
+  ✓   84 [chromium] › e2e/console-doc-boundary.spec.ts:59:5 › every link from a public page into the console or /login loads a new document › /does-not-exist (853ms)
+  ✓   85 [chromium] › e2e/console-doc-boundary.spec.ts:73:3 › every link from a public page into the console or /login loads a new document › the mobile menu drawer link too (806ms)
+  ✓   86 [chromium] › e2e/console-doc-boundary.spec.ts:86:5 › the 404 of the console namespace still hydrates under the nonce CSP › /app/does-not-exist: 404, no CSP violation, header menu works (347ms)
+  ✓   87 [chromium] › e2e/console-doc-boundary.spec.ts:86:5 › the 404 of the console namespace still hydrates under the nonce CSP › /APP/x: 404, no CSP violation, header menu works (260ms)
+  ✓   88 [chromium] › e2e/console-doc-boundary.spec.ts:86:5 › the 404 of the console namespace still hydrates under the nonce CSP › /login/x: 404, no CSP violation, header menu works (274ms)
+  ✓   90 [chromium] › e2e/console-jobs.spec.ts:32:3 › submit and run (operator) › client-side schema validation blocks a bad payload before any request, and names the field (431ms)
+  ✓   91 [chromium] › e2e/console-jobs.spec.ts:47:3 › submit and run (operator) › API outcomes pass through the BFF unchanged: 201, 200 replay, 409 conflict, 422 fields, 413 (382ms)
+  ✓   92 [chromium] › e2e/console-jobs.spec.ts:73:3 › submit and run (operator) › no live worker for a version is shown at submit time and the job reads as unschedulable-free when one exists (283ms)
+  ✓   94 [chromium] › e2e/console-jobs.spec.ts:99:3 › cancel a running job › canceling an already finished job is a 409 that carries the current state (792ms)
+  ✓   89 [chromium] › e2e/console-jobs.spec.ts:15:3 › submit and run (operator) › submit a job in the UI, a worker runs it, and the page shows succeeded without a reload (2.8s)
+  ✓   95 [chromium] › e2e/console-jobs.spec.ts:112:3 › manual retry keeps lineage › a failed job is retried as a new linked job, once (1.1s)
+  ✓   97 [chromium] › e2e/console-jobs.spec.ts:145:3 › lists, errors and retention › jobs list: server filters, dead-letter view, sort and cursor (605ms)
+  ✓   96 [chromium] › e2e/console-jobs.spec.ts:134:3 › manual retry keeps lineage › a non-failed job cannot be retried (851ms)
+  ✓   98 [chromium] › e2e/console-jobs.spec.ts:160:3 › lists, errors and retention › an unknown job is a not-found state, an expired one says retention (410) (440ms)
+  ✓   99 [chromium] › e2e/console-jobs.spec.ts:170:3 › lists, errors and retention › the activity page lists the privileged actions this suite performed (456ms)
+  ✓  101 [chromium] › e2e/console-jobs.spec.ts:203:3 › viewer: denied and masked › the activity page shows privileged events only, with details hidden (192ms)
+  ✓  102 [chromium] › e2e/console-proxy-hardening.spec.ts:24:3 › RV6-01: the proxy is a positive allowlist and encoded separators never reach Go › every encoded probe is 404 not_found_route, and the session survives (191ms)
+  ✓  103 [chromium] › e2e/console-proxy-hardening.spec.ts:39:3 › RV6-01: the proxy is a positive allowlist and encoded separators never reach Go › a path that is not an OpenAPI route the console uses is 404; the routes it does use still work (274ms)
+  ✓  100 [chromium] › e2e/console-jobs.spec.ts:180:3 › viewer: denied and masked › payload, result and logs are absent from the DOM; no controls; Go answers 403 for writes (1.2s)
+  ✓  104 [chromium] › e2e/console-proxy-hardening.spec.ts:82:3 › RV6-02: the 1 MiB body cap is enforced while reading › Content-Length over the cap is refused before anything is read (no memory growth) (460ms)
+  ✓  105 [chromium] › e2e/console-role-refresh.spec.ts:14:3 › RV6B-02: the sealed role hint follows the database role › a demotion mid-session: the 403 refreshes the cookie, later requests carry the viewer hint and write no more mismatch rows (464ms)
+  ✓  107 [chromium] › e2e/console-role-refresh.spec.ts:37:3 › RV6B-02: the sealed role hint follows the database role › a promotion mid-session: /bff/session refreshes the cookie once, then the rows stop (372ms)
+  ✓  108 [chromium] › e2e/console-role-refresh.spec.ts:55:3 › RV6B-02: the sealed role hint follows the database role › an unchanged role sets no cookie (144ms)
+  ✓  109 [chromium] › e2e/console-security.spec.ts:10:3 › CSRF on mutating BFF routes (ADR-0006 section 3) › rejects a missing Origin, a foreign Origin, a missing token and a token of another session (416ms)
+  ✓  110 [chromium] › e2e/console-security.spec.ts:31:3 › CSRF on mutating BFF routes (ADR-0006 section 3) › logout is CSRF-protected too, and GET routes cause no side effects (210ms)
+  ✓   24 [chromium] › e2e/console-a11y.spec.ts:32:3 › axe and overflow on every console route with live data (viewer) (20.6s)
+  ✓  111 [chromium] › e2e/console-security.spec.ts:38:3 › CSRF on mutating BFF routes (ADR-0006 section 3) › the proxy never exposes session operations or reaches arbitrary paths (202ms)
+  ✓  112 [chromium] › e2e/console-security.spec.ts:51:3 › secrets stay out of the client (FR-SEC) › the client bundle and served pages contain no private key material, cxs_/cxt_/cxw_ secrets or OAuth secrets (314ms)
+  ✓  113 [chromium] › e2e/console-session-hardening.spec.ts:7:3 › RV6-06: sign-in and /auth/end revoke the previous Go session › a second sign-in in the same browser revokes the first session (298ms)
+  ✓  115 [chromium] › e2e/console-states.spec.ts:8:3 › error, offline and stale states (S-ERR, S-OFFLINE) on live pages › a failing list shows the cause with a copyable request id, and Retry recovers (605ms)
+  ✓  114 [chromium] › e2e/console-session-hardening.spec.ts:17:3 › RV6-06: sign-in and /auth/end revoke the previous Go session › /auth/end?reason=signed_out revokes the session it clears (832ms)
+  ✓  117 [chromium] › e2e/console-states.spec.ts:31:3 › error, offline and stale states (S-ERR, S-OFFLINE) on live pages › offline: banner, frozen list, mutation controls say why they are unavailable (325ms)
+  ✓  116 [chromium] › e2e/console-states.spec.ts:20:3 › error, offline and stale states (S-ERR, S-OFFLINE) on live pages › 429 and 500 and a BFF upstream_unavailable each get their own plain-language state (678ms)
+  ✓  118 [chromium] › e2e/console-states.spec.ts:42:3 › error, offline and stale states (S-ERR, S-OFFLINE) on live pages › a 429 from Go reaches the UI as the rate-limit state with Retry-After, and submit surfaces it (442ms)
+  ✓  120 [chromium] › e2e/console-states.spec.ts:69:3 › error, offline and stale states (S-ERR, S-OFFLINE) on live pages › a 403 from Go refreshes the role (UI hides, Go enforces) (205ms)
+  ✓  119 [chromium] › e2e/console-states.spec.ts:52:3 › error, offline and stale states (S-ERR, S-OFFLINE) on live pages › live 429: a burst from one session hits Go's mutation limit; the proxy passes 429 and Retry-After through (2.0s)
+  ✓   23 [chromium] › e2e/console-a11y.spec.ts:32:3 › axe and overflow on every console route with live data (operator) (25.3s)
+  ✓  123 [chromium] › e2e/console-stream.spec.ts:19:3 › live channel › the indicator reaches Live and the first frame is hello (162ms)
+  ✓  122 [chromium] › e2e/console-stream-hardening.spec.ts:54:3 › RV6-03 / RV6-08: the stream relay never leaks upstream sockets and reserves its slot before dialing › eight concurrent upgrades: five open, the rest are refused by the BFF itself (429) (3.5s)
+  ✓  121 [chromium] › e2e/console-stream-hardening.spec.ts:39:3 › RV6-03 / RV6-08: the stream relay never leaks upstream sockets and reserves its slot before dialing › six aborted and six malformed upgrades, then a working socket (5.7s)
+  ✓  124 [chromium] › e2e/console-stream.spec.ts:24:3 › live channel › a running job's page updates by itself, and the jobs list offers a refresh instead of reordering (5.0s)
+  ✓  126 [chromium] › e2e/console-stream.spec.ts:72:3 › live channel › a stream that never connects falls back to polling and marks the data stale when nothing loads (2.1s)
+  ✓  128 [chromium] › e2e/console-stream.spec.ts:91:3 › session end closes the stream › logout: Go closes the relayed socket with 4401 and the open console leaves for /login (318ms)
+  ✓  127 [chromium] › e2e/console-stream.spec.ts:79:3 › live channel › auth_expiring from the stream shows the session-ends-soon notice (1.0s)
+  ✓  129 [chromium] › e2e/console-stream.spec.ts:107:3 › relay access control › no cookie is 401, a foreign Origin is 403, and the sixth socket of a session is refused (521ms)
+  ✓  130 [chromium] › e2e/console-stream.spec.ts:121:3 › relay access control › a tampered or foreign cookie cannot open a stream (271ms)
+  ✓   93 [chromium] › e2e/console-jobs.spec.ts:80:3 › cancel a running job › cancel needs confirmation, is accepted (202) while running, and ends canceled (17.3s)
+  ✓  131 [chromium] › e2e/console-tokens.spec.ts:16:3 › API tokens and worker credentials (operator) › create, reveal exactly once, use, list without the secret, revoke (1.5s)
+  ✓  133 [chromium] › e2e/console-tokens.spec.ts:79:3 › API tokens and worker credentials (operator) › worker credentials: create with one-time reveal, then revoke (1.4s)
+  ✓  134 [chromium] › e2e/console-tokens.spec.ts:99:3 › API tokens and worker credentials (operator) › an empty name is refused before any request (521ms)
+  ✓  132 [chromium] › e2e/console-tokens.spec.ts:56:3 › API tokens and worker credentials (operator) › rotation creates the replacement first, shows it once, then offers to revoke the old one (1.9s)
+  ✓  137 [chromium] › e2e/console-workers.spec.ts:43:3 › workers › an unknown worker is a not-found state (244ms)
+  ✓  136 [chromium] › e2e/console-workers.spec.ts:34:3 › workers › viewer sees workers with the hostname masked and no drain control (393ms)
+  ✓  135 [chromium] › e2e/console-workers.spec.ts:5:3 › workers › list shows live workers and their detail; drain asks first and then the worker reads Draining (962ms)
+  ✓  139 [chromium] › e2e/demo-isolation.spec.ts:49:1 › banner on every demo screen, nothing says Live, no mutation controls, synthetic IDs only (1.0s)
+  ✓  140 [chromium] › e2e/demo-isolation.spec.ts:71:1 › viewer view removes payload, result, error and log text from the DOM (DOM canary) (955ms)
+  ✓  125 [chromium] › e2e/console-stream.spec.ts:38:3 › live channel › stream drop: reconnects with backoff, shows non-live states, and reconciles with the snapshot (AC-16) (7.3s)
+  ✓  138 [chromium] › e2e/demo-isolation.spec.ts:25:1 › network trap: same-origin static only, no /api, no /bff, no sockets, no cookies, no auth header (1.4s)
+  ✓  142 [chromium] › e2e/demo-isolation.spec.ts:105:1 › demo jobs filter and dead-letter preset work client-side (904ms)
+  ✓  143 [chromium] › e2e/demo-isolation.spec.ts:119:1 › the trap has teeth: the same check flags the console's BFF calls (1.1s)
+  ✓  144 [chromium] › e2e/demo-isolation.spec.ts:127:1 › recovery replay: keyboard Step reaches the scripted late-report rejection, Reset returns, nothing network (898ms)
+  ✓  145 [chromium] › e2e/demo-isolation.spec.ts:146:1 › failed job shows its retry lineage and the link works both ways (808ms)
+  ✓  147 [chromium] › e2e/docs.spec.ts:11:5 › docs framework › /docs/concepts: sidebar current page, on-this-page, prev/next, anchors resolve (826ms)
+  ✓  146 [chromium] › e2e/docs.spec.ts:11:5 › docs framework › /docs/quickstart: sidebar current page, on-this-page, prev/next, anchors resolve (862ms)
+  ✓  148 [chromium] › e2e/docs.spec.ts:11:5 › docs framework › /docs/workers: sidebar current page, on-this-page, prev/next, anchors resolve (759ms)
+  ✓  150 [chromium] › e2e/docs.spec.ts:11:5 › docs framework › /docs/reliability: sidebar current page, on-this-page, prev/next, anchors resolve (743ms)
+  ✓  149 [chromium] › e2e/docs.spec.ts:11:5 › docs framework › /docs/api: sidebar current page, on-this-page, prev/next, anchors resolve (1.1s)
+  ✓  151 [chromium] › e2e/docs.spec.ts:11:5 › docs framework › /docs/deployment: sidebar current page, on-this-page, prev/next, anchors resolve (753ms)
+  ✓  152 [chromium] › e2e/docs.spec.ts:11:5 › docs framework › /docs/security: sidebar current page, on-this-page, prev/next, anchors resolve (741ms)
+  ✓  153 [chromium] › e2e/docs.spec.ts:24:3 › docs framework › on-this-page marks the section in view (749ms)
+  ✓  156 [chromium] › e2e/docs.spec.ts:65:3 › docs framework › search index is a same-origin static file built from the docs (21ms)
+  ✓  154 [chromium] › e2e/docs.spec.ts:31:3 › docs framework › search: finds pages and API operations, keyboard only, / focuses, Esc clears (876ms)
+  ✓  106 [chromium] › e2e/console-proxy-hardening.spec.ts:96:3 › RV6-02: the 1 MiB body cap is enforced while reading › a chunked body with no Content-Length is cut off at the cap (20.3s)
+  ✓  159 [chromium] › e2e/console-proxy-hardening.spec.ts:109:3 › RV6-02: the 1 MiB body cap is enforced while reading › a body under the cap still passes (260ms)
+  ✓  155 [chromium] › e2e/docs.spec.ts:53:3 › docs framework › search: empty result message, no results never claims a hit; axe with the popup open (1.3s)
+  ✓  157 [chromium] › e2e/docs.spec.ts:73:3 › docs framework › code blocks have a copy button that copies the exact text and announces it (931ms)
+  -  162 [chromium] › e2e/perf-console.spec.ts:61:1 › jobs table filter and sort: response time (BFF, as the browser sees it) and view update time
+  -  163 [chromium] › e2e/perf-console.spec.ts:103:1 › route transitions between console pages (client-side navigation, live data)
+  -  164 [chromium] › e2e/perf-console.spec.ts:137:1 › topology and workers table with 100 registered workers
+  -  165 [chromium] › e2e/perf-console.spec.ts:199:1 › live-update staleness: change committed to change visible
+  -  166 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 390 › public / @ 390
+  -  167 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 390 › public /architecture @ 390
+  -  168 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 390 › public /docs @ 390
+  -  169 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 390 › public /docs/quickstart @ 390
+  -  170 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 390 › public /docs/concepts @ 390
+  -  171 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 390 › public /docs/api @ 390
+  -  172 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 390 › public /docs/workers @ 390
+  -  173 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 390 › public /docs/reliability @ 390
+  -  174 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 390 › public /docs/deployment @ 390
+  -  175 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 390 › public /docs/security @ 390
+  -  176 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 390 › public /changelog @ 390
+  -  177 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 390 › public /login @ 390
+  -  178 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 390 › public /demo @ 390
+  -  179 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 390 › public /does-not-exist-redesign @ 390
+  -  180 [chromium] › e2e/redesign-capture.spec.ts:52:5 › redesign-capture @ 390 › first screen home @ 390
+  -  181 [chromium] › e2e/redesign-capture.spec.ts:60:5 › redesign-capture @ 390 › console routes @ 390
+  -  182 [chromium] › e2e/redesign-capture.spec.ts:83:5 › redesign-capture @ 390 › console viewer @ 390
+  -  183 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 1440 › public / @ 1440
+  -  184 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 1440 › public /architecture @ 1440
+  -  185 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 1440 › public /docs @ 1440
+  -  186 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 1440 › public /docs/quickstart @ 1440
+  -  187 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 1440 › public /docs/concepts @ 1440
+  -  188 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 1440 › public /docs/api @ 1440
+  -  189 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 1440 › public /docs/workers @ 1440
+  -  190 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 1440 › public /docs/reliability @ 1440
+  -  191 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 1440 › public /docs/deployment @ 1440
+  -  192 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 1440 › public /docs/security @ 1440
+  -  193 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 1440 › public /changelog @ 1440
+  -  194 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 1440 › public /login @ 1440
+  -  195 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 1440 › public /demo @ 1440
+  -  196 [chromium] › e2e/redesign-capture.spec.ts:45:7 › redesign-capture @ 1440 › public /does-not-exist-redesign @ 1440
+  -  197 [chromium] › e2e/redesign-capture.spec.ts:52:5 › redesign-capture @ 1440 › first screen home @ 1440
+  -  198 [chromium] › e2e/redesign-capture.spec.ts:60:5 › redesign-capture @ 1440 › console routes @ 1440
+  -  199 [chromium] › e2e/redesign-capture.spec.ts:83:5 › redesign-capture @ 1440 › console viewer @ 1440
+  ✓  141 [chromium] › e2e/demo-isolation.spec.ts:86:1 › axe on each demo screen, both views (5.1s)
+  ✓  158 [chromium] › e2e/docs.spec.ts:86:3 › docs framework › mobile: Docs menu drawer holds search and navigation, traps focus, Esc restores focus (873ms)
+  ✓  160 [chromium] › e2e/docs.spec.ts:108:3 › API reference (generated) › shows the spec version, every operation, served status and the draft warning (1.3s)
+  ✓  202 [chromium] › e2e/routes.spec.ts:10:7 › route shells › /docs @ 320 (1.1s)
+  ✓  200 [chromium] › e2e/routes.spec.ts:10:7 › route shells › / @ 320 (1.3s)
+  ✓  201 [chromium] › e2e/routes.spec.ts:10:7 › route shells › /architecture @ 320 (1.2s)
+  ✓  161 [chromium] › e2e/docs.spec.ts:124:1 › quickstart and deployment mark what is not verified; production is not claimed (2.1s)
+  ✓  203 [chromium] › e2e/routes.spec.ts:10:7 › route shells › /docs/quickstart @ 320 (1.4s)
+  ✓  204 [chromium] › e2e/routes.spec.ts:10:7 › route shells › /docs/concepts @ 320 (1.2s)
+  ✓  206 [chromium] › e2e/routes.spec.ts:10:7 › route shells › /docs/workers @ 320 (1.3s)
+  ✓  207 [chromium] › e2e/routes.spec.ts:10:7 › route shells › /docs/reliability @ 320 (1.1s)
+  ✓  209 [chromium] › e2e/routes.spec.ts:10:7 › route shells › /docs/security @ 320 (1.2s)
+  ✓  208 [chromium] › e2e/routes.spec.ts:10:7 › route shells › /docs/deployment @ 320 (1.2s)
+  ✓  210 [chromium] › e2e/routes.spec.ts:10:7 › route shells › /changelog @ 320 (1.1s)
+  ✓  211 [chromium] › e2e/routes.spec.ts:10:7 › route shells › /login @ 320 (1.0s)
+  ✓  205 [chromium] › e2e/routes.spec.ts:10:7 › route shells › /docs/api @ 320 (3.0s)
+  ✓  212 [chromium] › e2e/routes.spec.ts:10:7 › route shells › /demo @ 320 (1.0s)
+  ✓  214 [chromium] › e2e/routes.spec.ts:10:7 › route shells › /architecture @ 1440 (1.2s)
+  ✓  213 [chromium] › e2e/routes.spec.ts:10:7 › route shells › / @ 1440 (1.2s)
+  ✓  215 [chromium] › e2e/routes.spec.ts:10:7 › route shells › /docs @ 1440 (1.1s)
+  ✓  216 [chromium] › e2e/routes.spec.ts:10:7 › route shells › /docs/quickstart @ 1440 (1.3s)
+  ✓  217 [chromium] › e2e/routes.spec.ts:10:7 › route shells › /docs/concepts @ 1440 (1.2s)
+  ✓  219 [chromium] › e2e/routes.spec.ts:10:7 › route shells › /docs/workers @ 1440 (1.4s)
+  ✓  220 [chromium] › e2e/routes.spec.ts:10:7 › route shells › /docs/reliability @ 1440 (1.3s)
+  ✓  221 [chromium] › e2e/routes.spec.ts:10:7 › route shells › /docs/deployment @ 1440 (1.3s)
+  ✓  222 [chromium] › e2e/routes.spec.ts:10:7 › route shells › /docs/security @ 1440 (1.2s)
+  ✓  226 [chromium] › e2e/routes.spec.ts:36:3 › route shells › 1.1 gated routes answer the global 404 with the brand shell (351ms)
+  ✓  223 [chromium] › e2e/routes.spec.ts:10:7 › route shells › /changelog @ 1440 (1.2s)
+  -  228 [chromium] › e2e/screenshots-m6.spec.ts:34:1 › seed live data
+  -  229 [chromium] › e2e/screenshots-m6.spec.ts:48:1 › console capture for the home page
+  -  230 [chromium] › e2e/screenshots-m6.spec.ts:58:1 › console routes on live data
+  -  231 [chromium] › e2e/screenshots-m6.spec.ts:70:1 › dialogs, viewer, and error states
+  -  232 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › home @ 390
+  -  233 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › architecture @ 390
+  -  234 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › docs @ 390
+  -  235 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › docs-quickstart @ 390
+  -  236 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › docs-concepts @ 390
+  -  237 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › docs-api @ 390
+  -  238 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › docs-workers @ 390
+  -  239 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › docs-reliability @ 390
+  -  240 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › docs-deployment @ 390
+  -  241 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › docs-security @ 390
+  -  242 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › docs-search @ 390
+  -  243 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › changelog @ 390
+  -  244 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › demo-overview @ 390
+  -  245 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › demo-jobs @ 390
+  -  246 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › demo-job-failed @ 390
+  -  247 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › demo-job-retry @ 390
+  -  248 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › demo-workers @ 390
+  -  249 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › demo-recovery @ 390
+  -  250 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › home @ 1440
+  -  251 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › architecture @ 1440
+  -  252 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › docs @ 1440
+  -  253 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › docs-quickstart @ 1440
+  -  254 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › docs-concepts @ 1440
+  -  255 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › docs-api @ 1440
+  -  256 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › docs-workers @ 1440
+  -  257 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › docs-reliability @ 1440
+  -  258 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › docs-deployment @ 1440
+  -  259 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › docs-security @ 1440
+  -  260 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › docs-search @ 1440
+  -  261 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › changelog @ 1440
+  -  262 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › demo-overview @ 1440
+  -  263 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › demo-jobs @ 1440
+  -  264 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › demo-job-failed @ 1440
+  -  265 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › demo-job-retry @ 1440
+  -  266 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › demo-workers @ 1440
+  -  267 [chromium] › e2e/screenshots-m7.spec.ts:38:5 › demo-recovery @ 1440
+  -  268 [chromium] › e2e/screenshots.spec.ts:27:5 › home @ 390
+  -  269 [chromium] › e2e/screenshots.spec.ts:27:5 › jobs @ 390
+  -  270 [chromium] › e2e/screenshots.spec.ts:27:5 › jobs-failed-filter @ 390
+  -  271 [chromium] › e2e/screenshots.spec.ts:27:5 › demo @ 390
+  -  272 [chromium] › e2e/screenshots.spec.ts:27:5 › demo-jobs @ 390
+  -  273 [chromium] › e2e/screenshots.spec.ts:27:5 › demo-job-viewer @ 390
+  -  274 [chromium] › e2e/screenshots.spec.ts:27:5 › login @ 390
+  -  275 [chromium] › e2e/screenshots.spec.ts:27:5 › home @ 1440
+  -  276 [chromium] › e2e/screenshots.spec.ts:27:5 › jobs @ 1440
+  -  277 [chromium] › e2e/screenshots.spec.ts:27:5 › jobs-failed-filter @ 1440
+  -  278 [chromium] › e2e/screenshots.spec.ts:27:5 › demo @ 1440
+  -  279 [chromium] › e2e/screenshots.spec.ts:27:5 › demo-jobs @ 1440
+  -  280 [chromium] › e2e/screenshots.spec.ts:27:5 › demo-job-viewer @ 1440
+  -  281 [chromium] › e2e/screenshots.spec.ts:27:5 › login @ 1440
+  ✓  227 [chromium] › e2e/routes.spec.ts:45:3 › route shells › unknown URL is a 404 and names no stack trace (235ms)
+  ✓  224 [chromium] › e2e/routes.spec.ts:10:7 › route shells › /login @ 1440 (1.2s)
+  ✓  225 [chromium] › e2e/routes.spec.ts:10:7 › route shells › /demo @ 1440 (1.1s)
+  ✓  218 [chromium] › e2e/routes.spec.ts:10:7 › route shells › /docs/api @ 1440 (3.2s)
+  ✓  282 [chromium] › e2e/site.spec.ts:8:5 › public pages: no horizontal overflow at every width › overflow @ 320 (7.8s)
+  ✓  283 [chromium] › e2e/site.spec.ts:8:5 › public pages: no horizontal overflow at every width › overflow @ 390 (7.7s)
+  ✓  284 [chromium] › e2e/site.spec.ts:8:5 › public pages: no horizontal overflow at every width › overflow @ 768 (7.6s)
+  ✓  286 [chromium] › e2e/site.spec.ts:8:5 › public pages: no horizontal overflow at every width › overflow @ 1440 (7.8s)
+  ✓  285 [chromium] › e2e/site.spec.ts:8:5 › public pages: no horizontal overflow at every width › overflow @ 1024 (7.9s)
+  ✓  291 [chromium] › e2e/site.spec.ts:58:1 › home: Atlas Play toggles by keyboard, Step and Reset work, nothing autoplays under reduced motion (1.7s)
+  ✓  292 [chromium] › e2e/site.spec.ts:78:1 › home: mobile menu opens, traps focus and returns it; Atlas diagram is replaced by the step list at 390 (678ms)
+  ✓  293 [chromium] › e2e/site.spec.ts:92:5 › reduced motion on the new public pages › no running animation after load: / (967ms)
+  ✓  294 [chromium] › e2e/site.spec.ts:92:5 › reduced motion on the new public pages › no running animation after load: /architecture (967ms)
+  ✓  295 [chromium] › e2e/site.spec.ts:92:5 › reduced motion on the new public pages › no running animation after load: /docs (993ms)
+  ✓  296 [chromium] › e2e/site.spec.ts:92:5 › reduced motion on the new public pages › no running animation after load: /docs/api (1.2s)
+  ✓  287 [chromium] › e2e/site.spec.ts:8:5 › public pages: no horizontal overflow at every width › overflow @ 1920 (8.1s)
+  ✓  297 [chromium] › e2e/site.spec.ts:92:5 › reduced motion on the new public pages › no running animation after load: /changelog (981ms)
+  ✓  290 [chromium] › e2e/site.spec.ts:36:1 › link checker: every internal link on every public page resolves, and every #fragment exists on its target (8.1s)
+  ✓  298 [chromium] › e2e/site.spec.ts:92:5 › reduced motion on the new public pages › no running animation after load: /demo (1.0s)
+  ✓  299 [chromium] › e2e/site.spec.ts:103:1 › no scroll hijacking: wheel scrolls the document by the native amount (1.1s)
+  ✓  300 [chromium] › e2e/site.spec.ts:115:3 › architecture and changelog › architecture: diagram has a title, description and the same facts as text; build status is stated (689ms)
+  ✓  301 [chromium] › e2e/site.spec.ts:130:3 › architecture and changelog › changelog: only merged milestones, no invented version numbers or release dates (662ms)
+  ✓  304 [chromium] › e2e/static-public.spec.ts:10:3 › public routes are prerendered › build output lists every public route as static (2ms)
+  ✓  305 [chromium] › e2e/static-public.spec.ts:15:3 › public routes are prerendered › served as prerendered output with the static CSP (not a per-request nonce) (102ms)
+  ✓  303 [chromium] › e2e/site.spec.ts:156:1 › stale copy: no public page says the console or the Next.js server is unbuilt or in development (659ms)
+  ✓  288 [chromium] › e2e/site.spec.ts:21:5 › public pages: axe at 390 and 1024 (the 320 and 1440 runs are in routes.spec) › axe @ 390 (13.2s)
+  ✓  289 [chromium] › e2e/site.spec.ts:21:5 › public pages: axe at 390 and 1024 (the 320 and 1440 runs are in routes.spec) › axe @ 1024 (13.4s)
+  ✓  302 [chromium] › e2e/site.spec.ts:145:1 › honesty: no testimonials, customer logos, uptime figures or 'live' demo labels on public pages (7.3s)
+
+  92 skipped
+  213 passed (1.4m)

@@ -1,0 +1,220 @@
+{
+  "next_build_id": "UHZl6FwZwQZSGcNb3blYL",
+  "polyfills": {
+    "files": 1,
+    "raw": 112594,
+    "gzip": 39373,
+    "brotli": 35158,
+    "note": "loaded only by browsers that need them (nomodule); not in firstLoad"
+  },
+  "routes": [
+    {
+      "route": "/login",
+      "group": "auth",
+      "chunks": 10,
+      "raw": 511432,
+      "gzip": 153388,
+      "brotli": 131245
+    },
+    {
+      "route": "/app",
+      "group": "console",
+      "chunks": 14,
+      "raw": 653071,
+      "gzip": 198240,
+      "brotli": 170469
+    },
+    {
+      "route": "/app/activity",
+      "group": "console",
+      "chunks": 14,
+      "raw": 653071,
+      "gzip": 198240,
+      "brotli": 170469
+    },
+    {
+      "route": "/app/jobs",
+      "group": "console",
+      "chunks": 14,
+      "raw": 653071,
+      "gzip": 198240,
+      "brotli": 170469
+    },
+    {
+      "route": "/app/jobs/[id]",
+      "group": "console",
+      "chunks": 14,
+      "raw": 653071,
+      "gzip": 198240,
+      "brotli": 170469
+    },
+    {
+      "route": "/app/jobs/new",
+      "group": "console",
+      "chunks": 14,
+      "raw": 653071,
+      "gzip": 198240,
+      "brotli": 170469
+    },
+    {
+      "route": "/app/observability",
+      "group": "console",
+      "chunks": 14,
+      "raw": 653071,
+      "gzip": 198240,
+      "brotli": 170469
+    },
+    {
+      "route": "/app/settings",
+      "group": "console",
+      "chunks": 14,
+      "raw": 653071,
+      "gzip": 198240,
+      "brotli": 170469
+    },
+    {
+      "route": "/app/settings/preferences",
+      "group": "console",
+      "chunks": 14,
+      "raw": 653071,
+      "gzip": 198240,
+      "brotli": 170469
+    },
+    {
+      "route": "/app/settings/tokens",
+      "group": "console",
+      "chunks": 14,
+      "raw": 653071,
+      "gzip": 198240,
+      "brotli": 170469
+    },
+    {
+      "route": "/app/workers",
+      "group": "console",
+      "chunks": 14,
+      "raw": 653071,
+      "gzip": 198240,
+      "brotli": 170469
+    },
+    {
+      "route": "/app/workers/[id]",
+      "group": "console",
+      "chunks": 14,
+      "raw": 653071,
+      "gzip": 198240,
+      "brotli": 170469
+    },
+    {
+      "route": "/demo",
+      "group": "demo",
+      "chunks": 11,
+      "raw": 610227,
+      "gzip": 183890,
+      "brotli": 157731
+    },
+    {
+      "route": "/docs",
+      "group": "docs",
+      "chunks": 11,
+      "raw": 517328,
+      "gzip": 155845,
+      "brotli": 133347
+    },
+    {
+      "route": "/docs/api",
+      "group": "docs",
+      "chunks": 11,
+      "raw": 517124,
+      "gzip": 155835,
+      "brotli": 133390
+    },
+    {
+      "route": "/docs/concepts",
+      "group": "docs",
+      "chunks": 11,
+      "raw": 521468,
+      "gzip": 157222,
+      "brotli": 134574
+    },
+    {
+      "route": "/docs/deployment",
+      "group": "docs",
+      "chunks": 11,
+      "raw": 515678,
+      "gzip": 155276,
+      "brotli": 132895
+    },
+    {
+      "route": "/docs/quickstart",
+      "group": "docs",
+      "chunks": 11,
+      "raw": 515678,
+      "gzip": 155276,
+      "brotli": 132895
+    },
+    {
+      "route": "/docs/reliability",
+      "group": "docs",
+      "chunks": 11,
+      "raw": 515678,
+      "gzip": 155276,
+      "brotli": 132895
+    },
+    {
+      "route": "/docs/security",
+      "group": "docs",
+      "chunks": 11,
+      "raw": 519293,
+      "gzip": 156593,
+      "brotli": 134023
+    },
+    {
+      "route": "/docs/workers",
+      "group": "docs",
+      "chunks": 11,
+      "raw": 515678,
+      "gzip": 155276,
+      "brotli": 132895
+    },
+    {
+      "route": "/_not-found",
+      "group": "not-found",
+      "chunks": 9,
+      "raw": 507176,
+      "gzip": 151857,
+      "brotli": 129929
+    },
+    {
+      "route": "/[...unmatched]",
+      "group": "not-found",
+      "chunks": 9,
+      "raw": 507176,
+      "gzip": 151857,
+      "brotli": 129929
+    },
+    {
+      "route": "/",
+      "group": "public",
+      "chunks": 10,
+      "raw": 520500,
+      "gzip": 156909,
+      "brotli": 134371
+    },
+    {
+      "route": "/architecture",
+      "group": "public",
+      "chunks": 10,
+      "raw": 513613,
+      "gzip": 154162,
+      "brotli": 131880
+    },
+    {
+      "route": "/changelog",
+      "group": "public",
+      "chunks": 9,
+      "raw": 507176,
+      "gzip": 151857,
+      "brotli": 129929
+    }
+  ]
+}

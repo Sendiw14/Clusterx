@@ -1,0 +1,213 @@
+behaviors.spec.ts | console states and filters › jobs: URL is filter state, chips remove, clear all (live data)
+behaviors.spec.ts | console states and filters › jobs: invalid filter values in the URL are ignored
+behaviors.spec.ts | console states and filters › offline: banner appears, then recovers when the connection returns
+behaviors.spec.ts | console states and filters › viewer-gated routes: Submit job absent, Tokens absent from nav
+behaviors.spec.ts | console states and filters › viewport 320 and 400 percent zoom equivalent: console jobs has no horizontal scroll and every filter is reachable
+behaviors.spec.ts | home › Atlas: labelled illustrative, no Live label, keyboard Step reaches 8 of 8 and Reset returns
+behaviors.spec.ts | home › hero states at-least-once and makes no exactly-once, HA or workflow claim (copy check)
+behaviors.spec.ts | home › home makes no request to /api or /bff
+behaviors.spec.ts | home › quickstart Copy puts the exact text on the clipboard and announces it
+behaviors.spec.ts | login and BFF › BFF routes without a session answer the BFF envelope (401, 403 csrf, 426) with no-store
+behaviors.spec.ts | login and BFF › closed outcome set: known values render copy, arbitrary values render nothing
+behaviors.spec.ts | login and BFF › no password input, sign-in is a plain GitHub link, no default credentials
+behaviors.spec.ts | login and BFF › security headers and CSP baseline on public and console routes
+behaviors.spec.ts | login and BFF › the console exposes no data without a session: it redirects to /login and no data call is made
+behaviors.spec.ts | navigation and overlays › Ctrl+K opens the command dialog; Esc closes and restores focus; exact-ID lookup is live
+behaviors.spec.ts | navigation and overlays › console drawer holds everything the sidebar holds; viewer-only items follow the role
+behaviors.spec.ts | navigation and overlays › focus ring is visible on a keyboard-focused link
+behaviors.spec.ts | navigation and overlays › public mobile menu: opens, traps focus, Esc closes, focus returns to the button
+behaviors.spec.ts | navigation and overlays › skip link is first in tab order and moves focus to main
+behaviors.spec.ts | reduced motion › demo fixture times are always UTC, even with a zone preference; the title carries UTC (zone preference itself: Vitest, timestamp-zone.test.tsx)
+behaviors.spec.ts | reduced motion › preference 'Always reduce motion' sets data-rm and persists across reload; storage failure degrades quietly
+behaviors.spec.ts | reduced motion › with prefers-reduced-motion no animation is running after load on home or the console
+console-a11y.spec.ts | axe and overflow on every console route with live data (operator)
+console-a11y.spec.ts | axe and overflow on every console route with live data (viewer)
+console-a11y.spec.ts | axe on the forbidden state, the command dialog, confirmation dialogs and the one-time reveal
+console-a11y.spec.ts | keyboard: the sign-out, jump and drain controls are reachable and labelled
+console-a11y.spec.ts | reduced motion: no running animation on live console pages
+console-auth.spec.ts | session cookie and sign-out › an expired session returns to /login with the reason and resumes at the page after sign-in
+console-auth.spec.ts | session cookie and sign-out › disabling the account ends the session: login shows user_disabled, no retry
+console-auth.spec.ts | session cookie and sign-out › sign out revokes the session in Go: the old cookie stops working
+console-auth.spec.ts | session cookie and sign-out › the cookie is HttpOnly, SameSite=Lax, sealed, and unreadable from script
+console-auth.spec.ts | sign-in through the real OAuth flow (mock GitHub) › GitHub denying access, and GitHub being down, map to their closed outcomes
+console-auth.spec.ts | sign-in through the real OAuth flow (mock GitHub) › a GitHub account that is not allowlisted gets the no-entitlement panel and no session
+console-auth.spec.ts | sign-in through the real OAuth flow (mock GitHub) › a disabled account gets its own outcome, not a retry loop
+console-auth.spec.ts | sign-in through the real OAuth flow (mock GitHub) › next is clamped to same-origin /app paths
+console-auth.spec.ts | sign-in through the real OAuth flow (mock GitHub) › operator lands on the console with the identity and the operator role
+console-auth.spec.ts | sign-in through the real OAuth flow (mock GitHub) › state is verified: a forged callback creates no session
+console-auth.spec.ts | sign-in through the real OAuth flow (mock GitHub) › unauthenticated console visits go to /login and keep next
+console-auth.spec.ts | sign-in through the real OAuth flow (mock GitHub) › viewer lands read-only and the operator-only pages are hidden and refused
+console-csp-coverage.spec.ts | RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /: one static CSP
+console-csp-coverage.spec.ts | RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /APP/jobs: one CSP, nonce and strict-dynamic, no 'unsafe-inline'
+console-csp-coverage.spec.ts | RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /APP: one CSP, nonce and strict-dynamic, no 'unsafe-inline'
+console-csp-coverage.spec.ts | RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /AUTH/x: one CSP, nonce and strict-dynamic, no 'unsafe-inline'
+console-csp-coverage.spec.ts | RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /App/x: one CSP, nonce and strict-dynamic, no 'unsafe-inline'
+console-csp-coverage.spec.ts | RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /Auth/end: one CSP, nonce and strict-dynamic, no 'unsafe-inline'
+console-csp-coverage.spec.ts | RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /DOCS: one static CSP
+console-csp-coverage.spec.ts | RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /LOGIN: one CSP, nonce and strict-dynamic, no 'unsafe-inline'
+console-csp-coverage.spec.ts | RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /Login: one CSP, nonce and strict-dynamic, no 'unsafe-inline'
+console-csp-coverage.spec.ts | RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /app/jobs: one CSP, nonce and strict-dynamic, no 'unsafe-inline'
+console-csp-coverage.spec.ts | RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /app/x: one CSP, nonce and strict-dynamic, no 'unsafe-inline'
+console-csp-coverage.spec.ts | RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /app: one CSP, nonce and strict-dynamic, no 'unsafe-inline'
+console-csp-coverage.spec.ts | RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /application: one static CSP
+console-csp-coverage.spec.ts | RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /architecture: one static CSP
+console-csp-coverage.spec.ts | RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /auth/end: one CSP, nonce and strict-dynamic, no 'unsafe-inline'
+console-csp-coverage.spec.ts | RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /auth/x: one CSP, nonce and strict-dynamic, no 'unsafe-inline'
+console-csp-coverage.spec.ts | RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /auth: one CSP, nonce and strict-dynamic, no 'unsafe-inline'
+console-csp-coverage.spec.ts | RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /authors: one static CSP
+console-csp-coverage.spec.ts | RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /demo: one static CSP
+console-csp-coverage.spec.ts | RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /docs: one static CSP
+console-csp-coverage.spec.ts | RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /login/x: one CSP, nonce and strict-dynamic, no 'unsafe-inline'
+console-csp-coverage.spec.ts | RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /login: one CSP, nonce and strict-dynamic, no 'unsafe-inline'
+console-csp-coverage.spec.ts | RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /loginx: one static CSP
+console-csp-coverage.spec.ts | RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /nope: one static CSP
+console-csp.spec.ts | RV6-09: console responses carry a nonce CSP without 'unsafe-inline' in script-src › /app, /login and /auth/* use a fresh nonce with strict-dynamic; no inline-script allowance
+console-csp.spec.ts | RV6-09: console responses carry a nonce CSP without 'unsafe-inline' in script-src › public pages keep their static policy and still render
+console-csp.spec.ts | RV6-09: console responses carry a nonce CSP without 'unsafe-inline' in script-src › scripts in the console HTML carry the response nonce, and the browser reports no CSP violation
+console-doc-boundary.spec.ts | RV6B-01: public to console or login is a full document load under the nonce CSP › 404 page Console button: new document, CSP without 'unsafe-inline', injected inline handler blocked
+console-doc-boundary.spec.ts | RV6B-01: public to console or login is a full document load under the nonce CSP › a console-internal navigation stays a client-side navigation
+console-doc-boundary.spec.ts | RV6B-01: public to console or login is a full document load under the nonce CSP › demo header Sign in: new document, CSP without 'unsafe-inline', injected inline handler blocked
+console-doc-boundary.spec.ts | RV6B-01: public to console or login is a full document load under the nonce CSP › footer Sign in: new document, CSP without 'unsafe-inline', injected inline handler blocked
+console-doc-boundary.spec.ts | RV6B-01: public to console or login is a full document load under the nonce CSP › header Sign in: new document, CSP without 'unsafe-inline', injected inline handler blocked
+console-doc-boundary.spec.ts | every link from a public page into the console or /login loads a new document › /
+console-doc-boundary.spec.ts | every link from a public page into the console or /login loads a new document › /architecture
+console-doc-boundary.spec.ts | every link from a public page into the console or /login loads a new document › /changelog
+console-doc-boundary.spec.ts | every link from a public page into the console or /login loads a new document › /demo
+console-doc-boundary.spec.ts | every link from a public page into the console or /login loads a new document › /docs
+console-doc-boundary.spec.ts | every link from a public page into the console or /login loads a new document › /docs/api
+console-doc-boundary.spec.ts | every link from a public page into the console or /login loads a new document › /docs/concepts
+console-doc-boundary.spec.ts | every link from a public page into the console or /login loads a new document › /docs/deployment
+console-doc-boundary.spec.ts | every link from a public page into the console or /login loads a new document › /docs/quickstart
+console-doc-boundary.spec.ts | every link from a public page into the console or /login loads a new document › /docs/reliability
+console-doc-boundary.spec.ts | every link from a public page into the console or /login loads a new document › /docs/security
+console-doc-boundary.spec.ts | every link from a public page into the console or /login loads a new document › /docs/workers
+console-doc-boundary.spec.ts | every link from a public page into the console or /login loads a new document › /does-not-exist
+console-doc-boundary.spec.ts | every link from a public page into the console or /login loads a new document › the mobile menu drawer link too
+console-doc-boundary.spec.ts | the 404 of the console namespace still hydrates under the nonce CSP › /APP/x: 404, no CSP violation, header menu works
+console-doc-boundary.spec.ts | the 404 of the console namespace still hydrates under the nonce CSP › /app/does-not-exist: 404, no CSP violation, header menu works
+console-doc-boundary.spec.ts | the 404 of the console namespace still hydrates under the nonce CSP › /login/x: 404, no CSP violation, header menu works
+console-jobs.spec.ts | cancel a running job › cancel needs confirmation, is accepted (202) while running, and ends canceled
+console-jobs.spec.ts | cancel a running job › canceling an already finished job is a 409 that carries the current state
+console-jobs.spec.ts | lists, errors and retention › an unknown job is a not-found state, an expired one says retention (410)
+console-jobs.spec.ts | lists, errors and retention › jobs list: server filters, dead-letter view, sort and cursor
+console-jobs.spec.ts | lists, errors and retention › the activity page lists the privileged actions this suite performed
+console-jobs.spec.ts | manual retry keeps lineage › a failed job is retried as a new linked job, once
+console-jobs.spec.ts | manual retry keeps lineage › a non-failed job cannot be retried
+console-jobs.spec.ts | submit and run (operator) › API outcomes pass through the BFF unchanged: 201, 200 replay, 409 conflict, 422 fields, 413
+console-jobs.spec.ts | submit and run (operator) › client-side schema validation blocks a bad payload before any request, and names the field
+console-jobs.spec.ts | submit and run (operator) › no live worker for a version is shown at submit time and the job reads as unschedulable-free when one exists
+console-jobs.spec.ts | submit and run (operator) › submit a job in the UI, a worker runs it, and the page shows succeeded without a reload
+console-jobs.spec.ts | viewer: denied and masked › payload, result and logs are absent from the DOM; no controls; Go answers 403 for writes
+console-jobs.spec.ts | viewer: denied and masked › the activity page shows privileged events only, with details hidden
+console-proxy-hardening.spec.ts | RV6-01: the proxy is a positive allowlist and encoded separators never reach Go › a path that is not an OpenAPI route the console uses is 404; the routes it does use still work
+console-proxy-hardening.spec.ts | RV6-01: the proxy is a positive allowlist and encoded separators never reach Go › every encoded probe is 404 not_found_route, and the session survives
+console-proxy-hardening.spec.ts | RV6-02: the 1 MiB body cap is enforced while reading › Content-Length over the cap is refused before anything is read (no memory growth)
+console-proxy-hardening.spec.ts | RV6-02: the 1 MiB body cap is enforced while reading › a body under the cap still passes
+console-proxy-hardening.spec.ts | RV6-02: the 1 MiB body cap is enforced while reading › a chunked body with no Content-Length is cut off at the cap
+console-role-refresh.spec.ts | RV6B-02: the sealed role hint follows the database role › a demotion mid-session: the 403 refreshes the cookie, later requests carry the viewer hint and write no more mismatch rows
+console-role-refresh.spec.ts | RV6B-02: the sealed role hint follows the database role › a promotion mid-session: /bff/session refreshes the cookie once, then the rows stop
+console-role-refresh.spec.ts | RV6B-02: the sealed role hint follows the database role › an unchanged role sets no cookie
+console-security.spec.ts | CSRF on mutating BFF routes (ADR-0006 section 3) › logout is CSRF-protected too, and GET routes cause no side effects
+console-security.spec.ts | CSRF on mutating BFF routes (ADR-0006 section 3) › rejects a missing Origin, a foreign Origin, a missing token and a token of another session
+console-security.spec.ts | CSRF on mutating BFF routes (ADR-0006 section 3) › the proxy never exposes session operations or reaches arbitrary paths
+console-security.spec.ts | secrets stay out of the client (FR-SEC) › the client bundle and served pages contain no private key material, cxs_/cxt_/cxw_ secrets or OAuth secrets
+console-session-hardening.spec.ts | RV6-06: sign-in and /auth/end revoke the previous Go session › /auth/end?reason=signed_out revokes the session it clears
+console-session-hardening.spec.ts | RV6-06: sign-in and /auth/end revoke the previous Go session › a second sign-in in the same browser revokes the first session
+console-states.spec.ts | error, offline and stale states (S-ERR, S-OFFLINE) on live pages › 429 and 500 and a BFF upstream_unavailable each get their own plain-language state
+console-states.spec.ts | error, offline and stale states (S-ERR, S-OFFLINE) on live pages › a 403 from Go refreshes the role (UI hides, Go enforces)
+console-states.spec.ts | error, offline and stale states (S-ERR, S-OFFLINE) on live pages › a 429 from Go reaches the UI as the rate-limit state with Retry-After, and submit surfaces it
+console-states.spec.ts | error, offline and stale states (S-ERR, S-OFFLINE) on live pages › a failing list shows the cause with a copyable request id, and Retry recovers
+console-states.spec.ts | error, offline and stale states (S-ERR, S-OFFLINE) on live pages › live 429: a burst from one session hits Go's mutation limit; the proxy passes 429 and Retry-After through
+console-states.spec.ts | error, offline and stale states (S-ERR, S-OFFLINE) on live pages › offline: banner, frozen list, mutation controls say why they are unavailable
+console-stream-hardening.spec.ts | RV6-03 / RV6-08: the stream relay never leaks upstream sockets and reserves its slot before dialing › eight concurrent upgrades: five open, the rest are refused by the BFF itself (429)
+console-stream-hardening.spec.ts | RV6-03 / RV6-08: the stream relay never leaks upstream sockets and reserves its slot before dialing › six aborted and six malformed upgrades, then a working socket
+console-stream.spec.ts | live channel › a running job's page updates by itself, and the jobs list offers a refresh instead of reordering
+console-stream.spec.ts | live channel › a stream that never connects falls back to polling and marks the data stale when nothing loads
+console-stream.spec.ts | live channel › auth_expiring from the stream shows the session-ends-soon notice
+console-stream.spec.ts | live channel › stream drop: reconnects with backoff, shows non-live states, and reconciles with the snapshot (AC-16)
+console-stream.spec.ts | live channel › the indicator reaches Live and the first frame is hello
+console-stream.spec.ts | relay access control › a tampered or foreign cookie cannot open a stream
+console-stream.spec.ts | relay access control › no cookie is 401, a foreign Origin is 403, and the sixth socket of a session is refused
+console-stream.spec.ts | session end closes the stream › logout: Go closes the relayed socket with 4401 and the open console leaves for /login
+console-tokens.spec.ts | API tokens and worker credentials (operator) › an empty name is refused before any request
+console-tokens.spec.ts | API tokens and worker credentials (operator) › create, reveal exactly once, use, list without the secret, revoke
+console-tokens.spec.ts | API tokens and worker credentials (operator) › rotation creates the replacement first, shows it once, then offers to revoke the old one
+console-tokens.spec.ts | API tokens and worker credentials (operator) › worker credentials: create with one-time reveal, then revoke
+console-workers.spec.ts | workers › an unknown worker is a not-found state
+console-workers.spec.ts | workers › list shows live workers and their detail; drain asks first and then the worker reads Draining
+console-workers.spec.ts | workers › viewer sees workers with the hostname masked and no drain control
+demo-isolation.spec.ts | axe on each demo screen, both views
+demo-isolation.spec.ts | banner on every demo screen, nothing says Live, no mutation controls, synthetic IDs only
+demo-isolation.spec.ts | demo jobs filter and dead-letter preset work client-side
+demo-isolation.spec.ts | failed job shows its retry lineage and the link works both ways
+demo-isolation.spec.ts | network trap: same-origin static only, no /api, no /bff, no sockets, no cookies, no auth header
+demo-isolation.spec.ts | recovery replay: keyboard Step reaches the scripted late-report rejection, Reset returns, nothing network
+demo-isolation.spec.ts | the trap has teeth: the same check flags the console's BFF calls
+demo-isolation.spec.ts | viewer view removes payload, result, error and log text from the DOM (DOM canary)
+docs.spec.ts | API reference (generated) › shows the spec version, every operation, served status and the draft warning
+docs.spec.ts | docs framework › /docs/api: sidebar current page, on-this-page, prev/next, anchors resolve
+docs.spec.ts | docs framework › /docs/concepts: sidebar current page, on-this-page, prev/next, anchors resolve
+docs.spec.ts | docs framework › /docs/deployment: sidebar current page, on-this-page, prev/next, anchors resolve
+docs.spec.ts | docs framework › /docs/quickstart: sidebar current page, on-this-page, prev/next, anchors resolve
+docs.spec.ts | docs framework › /docs/reliability: sidebar current page, on-this-page, prev/next, anchors resolve
+docs.spec.ts | docs framework › /docs/security: sidebar current page, on-this-page, prev/next, anchors resolve
+docs.spec.ts | docs framework › /docs/workers: sidebar current page, on-this-page, prev/next, anchors resolve
+docs.spec.ts | docs framework › code blocks have a copy button that copies the exact text and announces it
+docs.spec.ts | docs framework › mobile: Docs menu drawer holds search and navigation, traps focus, Esc restores focus
+docs.spec.ts | docs framework › on-this-page marks the section in view
+docs.spec.ts | docs framework › search index is a same-origin static file built from the docs
+docs.spec.ts | docs framework › search: empty result message, no results never claims a hit; axe with the popup open
+docs.spec.ts | docs framework › search: finds pages and API operations, keyboard only, / focuses, Esc clears
+docs.spec.ts | quickstart and deployment mark what is not verified; production is not claimed
+routes.spec.ts | route shells › / @ 1440
+routes.spec.ts | route shells › / @ 320
+routes.spec.ts | route shells › /architecture @ 1440
+routes.spec.ts | route shells › /architecture @ 320
+routes.spec.ts | route shells › /changelog @ 1440
+routes.spec.ts | route shells › /changelog @ 320
+routes.spec.ts | route shells › /demo @ 1440
+routes.spec.ts | route shells › /demo @ 320
+routes.spec.ts | route shells › /docs @ 1440
+routes.spec.ts | route shells › /docs @ 320
+routes.spec.ts | route shells › /docs/api @ 1440
+routes.spec.ts | route shells › /docs/api @ 320
+routes.spec.ts | route shells › /docs/concepts @ 1440
+routes.spec.ts | route shells › /docs/concepts @ 320
+routes.spec.ts | route shells › /docs/deployment @ 1440
+routes.spec.ts | route shells › /docs/deployment @ 320
+routes.spec.ts | route shells › /docs/quickstart @ 1440
+routes.spec.ts | route shells › /docs/quickstart @ 320
+routes.spec.ts | route shells › /docs/reliability @ 1440
+routes.spec.ts | route shells › /docs/reliability @ 320
+routes.spec.ts | route shells › /docs/security @ 1440
+routes.spec.ts | route shells › /docs/security @ 320
+routes.spec.ts | route shells › /docs/workers @ 1440
+routes.spec.ts | route shells › /docs/workers @ 320
+routes.spec.ts | route shells › /login @ 1440
+routes.spec.ts | route shells › /login @ 320
+routes.spec.ts | route shells › 1.1 gated routes answer the global 404 with the brand shell
+routes.spec.ts | route shells › unknown URL is a 404 and names no stack trace
+site.spec.ts | architecture and changelog › architecture: diagram has a title, description and the same facts as text; build status is stated
+site.spec.ts | architecture and changelog › changelog: only merged milestones, no invented version numbers or release dates
+site.spec.ts | home: Atlas Play toggles by keyboard, Step and Reset work, nothing autoplays under reduced motion
+site.spec.ts | home: mobile menu opens, traps focus and returns it; Atlas diagram is replaced by the step list at 390
+site.spec.ts | honesty: no testimonials, customer logos, uptime figures or 'live' demo labels on public pages
+site.spec.ts | link checker: every internal link on every public page resolves, and every #fragment exists on its target
+site.spec.ts | no scroll hijacking: wheel scrolls the document by the native amount
+site.spec.ts | public pages: axe at 390 and 1024 (the 320 and 1440 runs are in routes.spec) › axe @ 1024
+site.spec.ts | public pages: axe at 390 and 1024 (the 320 and 1440 runs are in routes.spec) › axe @ 390
+site.spec.ts | public pages: no horizontal overflow at every width › overflow @ 1024
+site.spec.ts | public pages: no horizontal overflow at every width › overflow @ 1440
+site.spec.ts | public pages: no horizontal overflow at every width › overflow @ 1920
+site.spec.ts | public pages: no horizontal overflow at every width › overflow @ 320
+site.spec.ts | public pages: no horizontal overflow at every width › overflow @ 390
+site.spec.ts | public pages: no horizontal overflow at every width › overflow @ 768
+site.spec.ts | reduced motion on the new public pages › no running animation after load: /
+site.spec.ts | reduced motion on the new public pages › no running animation after load: /architecture
+site.spec.ts | reduced motion on the new public pages › no running animation after load: /changelog
+site.spec.ts | reduced motion on the new public pages › no running animation after load: /demo
+site.spec.ts | reduced motion on the new public pages › no running animation after load: /docs
+site.spec.ts | reduced motion on the new public pages › no running animation after load: /docs/api
+site.spec.ts | stale copy: no public page says the console or the Next.js server is unbuilt or in development
+static-public.spec.ts | public routes are prerendered › build output lists every public route as static
+static-public.spec.ts | public routes are prerendered › served as prerendered output with the static CSP (not a per-request nonce)

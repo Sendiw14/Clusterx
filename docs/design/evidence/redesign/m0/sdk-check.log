@@ -1,0 +1,14 @@
+
+> clusterx@ sdk:check ~/Documents/Clusterx
+> pnpm sdk:generate && git diff --exit-code packages/sdk-ts/src/schema.d.ts
+
+
+> clusterx@ sdk:generate ~/Documents/Clusterx
+> pnpm --filter @clusterx/sdk-ts generate
+
+
+> @clusterx/sdk-ts@1.0.0-draft.4 generate ~/Documents/Clusterx/packages/sdk-ts
+> openapi-typescript ../../api/openapi.yaml -o src/schema.d.ts
+
+✨ openapi-typescript 7.13.0
+🚀 ../../api/openapi.yaml → src/schema.d.ts [45.6ms]

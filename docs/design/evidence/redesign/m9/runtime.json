@@ -1,0 +1,261 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.13.1_2/bin/node",
+      "~/Documents/Clusterx/apps/web/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "playwright.public.config.ts",
+      "e2e/runtime.spec.ts",
+      "--reporter=json"
+    ],
+    "configFile": "~/Documents/Clusterx/apps/web/playwright.public.config.ts",
+    "rootDir": "~/Documents/Clusterx/apps/web/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "~/Documents/Clusterx/apps/web/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "~/Documents/Clusterx/apps/web/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "site.spec.ts",
+          "home.spec.ts",
+          "public-pages.spec.ts",
+          "routes.spec.ts",
+          "docs.spec.ts",
+          "static-public.spec.ts",
+          "demo-isolation.spec.ts",
+          "view-transitions.spec.ts",
+          "runtime.spec.ts",
+          "redesign-*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "~/Documents/Clusterx/apps/web/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "~/Documents/Clusterx/apps/web/e2e",
+        "snapshotDir": "~/Documents/Clusterx/apps/web/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "site.spec.ts",
+          "home.spec.ts",
+          "public-pages.spec.ts",
+          "routes.spec.ts",
+          "docs.spec.ts",
+          "static-public.spec.ts",
+          "demo-isolation.spec.ts",
+          "view-transitions.spec.ts",
+          "runtime.spec.ts",
+          "redesign-*.spec.ts"
+        ],
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:3300",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "runtime.spec.ts",
+      "file": "runtime.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "home trace controls answer within 100 ms; at 4x CPU no task tops 200 ms",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "long tasks (ms) at 4x",
+                  "description": "[]"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3332,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T09:33:11.544Z",
+                  "annotations": [
+                    {
+                      "type": "long tasks (ms) at 4x",
+                      "description": "[]"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ca9246177367606c6c3b-daaa6e6404d03fcf6956",
+          "file": "runtime.spec.ts",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "settled pages run no frame loop and no animation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22481,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T09:33:14.962Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ca9246177367606c6c3b-30f8acb4beb06e3938bc",
+          "file": "runtime.spec.ts",
+          "line": 40,
+          "column": 1
+        },
+        {
+          "title": "ten round trips home and architecture, and docs pages: nodes, documents and listeners stay flat",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "DOM counters after 2 and 10 trips",
+                  "description": "{\"early\":{\"documents\":1,\"nodes\":3202,\"jsEventListeners\":461},\"late\":{\"documents\":1,\"nodes\":3202,\"jsEventListeners\":461}}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1774,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-02T09:33:37.450Z",
+                  "annotations": [
+                    {
+                      "type": "DOM counters after 2 and 10 trips",
+                      "description": "{\"early\":{\"documents\":1,\"nodes\":3202,\"jsEventListeners\":461},\"late\":{\"documents\":1,\"nodes\":3202,\"jsEventListeners\":461}}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ca9246177367606c6c3b-7561ba6f599f2e5cfdfc",
+          "file": "runtime.spec.ts",
+          "line": 54,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-02T09:33:11.321Z",
+    "duration": 27929.692,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,97 @@
+[e2e] building control plane and worker (go build)
+[e2e] PostgreSQL cluster /var/folders/4j/0g_7910n5f941d6vcd91vngm0000gn/T/clusterx-e2e-pg on 55440
+[e2e] control plane
+[e2e] mock OAuth on 19300 (client e2e-client-id)
+
+Running 34 tests using 5 workers
+
+  ✓   5 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 390 › public /docs @ 390 (1.5s)
+  ✓   3 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 390 › public /docs/concepts @ 390 (1.6s)
+  ✓   4 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 390 › public /architecture @ 390 (1.6s)
+  ✓   2 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 390 › public / @ 390 (1.6s)
+  ✓   1 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 390 › public /docs/quickstart @ 390 (1.7s)
+  ✓   7 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 390 › public /docs/workers @ 390 (1.3s)
+  ✓   8 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 390 › public /docs/reliability @ 390 (1.3s)
+  ✓   9 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 390 › public /docs/deployment @ 390 (1.3s)
+  ✓  10 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 390 › public /docs/security @ 390 (1.3s)
+  ✓  12 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 390 › public /login @ 390 (1.4s)
+  ✓  13 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 390 › public /demo @ 390 (1.4s)
+  ✓  14 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 390 › public /does-not-exist-redesign @ 390 (1.4s)
+  ✓  11 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 390 › public /changelog @ 390 (1.4s)
+  ✓   6 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 390 › public /docs/api @ 390 (3.1s)
+  ✓  15 [chromium] › e2e/redesign-capture.spec.ts:45:5 › redesign-capture @ 390 › first screen home @ 390 (823ms)
+  ✓  17 [chromium] › e2e/redesign-capture.spec.ts:70:5 › redesign-capture @ 390 › console viewer @ 390 (1.2s)
+  ✓  18 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 1440 › public / @ 1440 (1.4s)
+  ✓  19 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 1440 › public /architecture @ 1440 (1.2s)
+  ✓  20 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 1440 › public /docs @ 1440 (1.1s)
+  ✓  21 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 1440 › public /docs/quickstart @ 1440 (1.4s)
+  ✓  22 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 1440 › public /docs/concepts @ 1440 (1.2s)
+  ✓  24 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 1440 › public /docs/workers @ 1440 (1.3s)
+  ✓  25 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 1440 › public /docs/reliability @ 1440 (1.4s)
+  ✓  26 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 1440 › public /docs/deployment @ 1440 (1.4s)
+  ✓  27 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 1440 › public /docs/security @ 1440 (1.3s)
+  ✓  29 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 1440 › public /login @ 1440 (1.2s)
+  ✓  28 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 1440 › public /changelog @ 1440 (1.3s)
+  ✓  30 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 1440 › public /demo @ 1440 (1.0s)
+  ✓  23 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 1440 › public /docs/api @ 1440 (4.3s)
+  ✓  32 [chromium] › e2e/redesign-capture.spec.ts:45:5 › redesign-capture @ 1440 › first screen home @ 1440 (710ms)
+  ✓  31 [chromium] › e2e/redesign-capture.spec.ts:38:7 › redesign-capture @ 1440 › public /does-not-exist-redesign @ 1440 (1.1s)
+  ✓  34 [chromium] › e2e/redesign-capture.spec.ts:70:5 › redesign-capture @ 1440 › console viewer @ 1440 (993ms)
+  ✘  16 [chromium] › e2e/redesign-capture.spec.ts:53:5 › redesign-capture @ 390 › console routes @ 390 (3.0m)
+  ✘  33 [chromium] › e2e/redesign-capture.spec.ts:53:5 › redesign-capture @ 1440 › console routes @ 1440 (3.0m)
+
+
+  1) [chromium] › e2e/redesign-capture.spec.ts:53:5 › redesign-capture @ 390 › console routes @ 390 
+
+    Test timeout of 180000ms exceeded.
+
+    Error: page.goto: Target page, context or browser has been closed
+
+      59 |       const routes = ["/app", "/app/jobs", "/app/jobs/new", "/app/workers", "/app/observability", "/app/activity", "/app/settings", "/app/settings/tokens", "/app/settings/preferences", "/app/jobs/00000000-0000-0000-0000-000000000000", "/app/jobs?status=failed&priority_min=9"];
+      60 |       if (jobId) routes.push(`/app/jobs/${jobId}`);
+    > 61 |       await page.goto("/app/workers", { waitUntil: "networkidle" });
+         |                  ^
+      62 |       const workerHref = await page.locator("table.tbl tbody tr a").first().getAttribute("href").catch(() => null);
+      63 |       if (workerHref) routes.push(workerHref);
+      64 |       for (const r of routes) {
+        at ~/Documents/Clusterx/apps/web/e2e/redesign-capture.spec.ts:61:18
+
+    Error Context: test-results/redesign-capture-redesign-capture-390-console-routes-390-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/redesign-capture-redesign-capture-390-console-routes-390-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/redesign-capture-redesign-capture-390-console-routes-390-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › e2e/redesign-capture.spec.ts:53:5 › redesign-capture @ 1440 › console routes @ 1440 
+
+    Test timeout of 180000ms exceeded.
+
+    Error: page.goto: Target page, context or browser has been closed
+
+      59 |       const routes = ["/app", "/app/jobs", "/app/jobs/new", "/app/workers", "/app/observability", "/app/activity", "/app/settings", "/app/settings/tokens", "/app/settings/preferences", "/app/jobs/00000000-0000-0000-0000-000000000000", "/app/jobs?status=failed&priority_min=9"];
+      60 |       if (jobId) routes.push(`/app/jobs/${jobId}`);
+    > 61 |       await page.goto("/app/workers", { waitUntil: "networkidle" });
+         |                  ^
+      62 |       const workerHref = await page.locator("table.tbl tbody tr a").first().getAttribute("href").catch(() => null);
+      63 |       if (workerHref) routes.push(workerHref);
+      64 |       for (const r of routes) {
+        at ~/Documents/Clusterx/apps/web/e2e/redesign-capture.spec.ts:61:18
+
+    Error Context: test-results/redesign-capture-redesign-capture-1440-console-routes-1440-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/redesign-capture-redesign-capture-1440-console-routes-1440-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/redesign-capture-redesign-capture-1440-console-routes-1440-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium] › e2e/redesign-capture.spec.ts:53:5 › redesign-capture @ 390 › console routes @ 390 ─
+    [chromium] › e2e/redesign-capture.spec.ts:53:5 › redesign-capture @ 1440 › console routes @ 1440 
+  32 passed (3.3m)

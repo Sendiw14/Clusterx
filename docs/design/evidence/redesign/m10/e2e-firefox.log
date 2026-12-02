@@ -1,0 +1,463 @@
+
+> web@0.0.0 e2e:firefox ~/Documents/Clusterx/apps/web
+> playwright test --project=firefox
+
+[e2e] building control plane and worker (go build)
+[e2e] PostgreSQL cluster /var/folders/4j/0g_7910n5f941d6vcd91vngm0000gn/T/clusterx-e2e-pg on 55440
+[e2e] control plane
+[e2e] mock OAuth on 19300 (client e2e-client-id)
+
+Running 388 tests using 5 workers
+
+  ✓    2 [firefox] › e2e/a11y-states.spec.ts:12:1 › console state: job not found (2.3s)
+  ✘    3 [firefox] › e2e/a11y-states.spec.ts:24:1 › console state: recorded rejections on (2.7s)
+  ✓    5 [firefox] › e2e/a11y-states.spec.ts:34:1 › console state: chart cursor on (2.7s)
+  ✓    1 [firefox] › e2e/a11y-states.spec.ts:18:1 › console state: empty list (2.5s)
+  ✓    7 [firefox] › e2e/behaviors.spec.ts:28:3 › navigation and overlays › console drawer holds everything the sidebar holds; viewer-only items follow the role (1.3s)
+  ✓    9 [firefox] › e2e/behaviors.spec.ts:43:3 › navigation and overlays › Ctrl+K opens the command dialog; Esc closes and restores focus; exact-ID lookup is live (1.1s)
+  ✓    4 [firefox] › e2e/a11y-states.spec.ts:42:1 › public states: layers separated, replay mid-way, linked moment (5.9s)
+  ✓   10 [firefox] › e2e/behaviors.spec.ts:59:3 › navigation and overlays › skip link is first in tab order and moves focus to main (1.1s)
+  ✓   11 [firefox] › e2e/behaviors.spec.ts:69:3 › navigation and overlays › focus ring is visible on a keyboard-focused link (1.0s)
+  ✓   12 [firefox] › e2e/behaviors.spec.ts:81:3 › home › hero states at-least-once and makes no exactly-once, HA or workflow claim (copy check) (1.1s)
+  ✓   13 [firefox] › e2e/behaviors.spec.ts:93:3 › home › S1 stage: labelled illustrative, no Live label, keyboard Step reaches 8 of 8 and Reset returns (1.7s)
+  ✓   14 [firefox] › e2e/behaviors.spec.ts:116:3 › home › quickstart Copy puts the exact text on the clipboard and announces it (1.4s)
+  ✓   15 [firefox] › e2e/behaviors.spec.ts:127:3 › home › home makes no request to /api or /bff (1.0s)
+  ✓    8 [firefox] › e2e/behaviors.spec.ts:6:3 › navigation and overlays › public mobile menu: opens, traps focus, Esc closes, focus returns to the button (3.4s)
+  ✓   17 [firefox] › e2e/behaviors.spec.ts:149:3 › reduced motion › preference 'Always reduce motion' sets data-rm and persists across reload; storage failure degrades quietly (1.2s)
+  ✓   19 [firefox] › e2e/behaviors.spec.ts:172:3 › console states and filters › jobs: URL is filter state, chips remove, clear all (live data) (1.2s)
+  ✓   20 [firefox] › e2e/behaviors.spec.ts:186:3 › console states and filters › jobs: invalid filter values in the URL are ignored (453ms)
+  ✓   18 [firefox] › e2e/behaviors.spec.ts:160:3 › reduced motion › demo fixture times are always UTC, even with a zone preference; the title carries UTC (zone preference itself: Vitest, timestamp-zone.test.tsx) (1.8s)
+  ✓   21 [firefox] › e2e/behaviors.spec.ts:192:3 › console states and filters › viewer-gated routes: Submit job absent, Tokens absent from nav (518ms)
+  ✓   22 [firefox] › e2e/behaviors.spec.ts:198:3 › console states and filters › offline: banner appears, then recovers when the connection returns (832ms)
+  ✓   24 [firefox] › e2e/behaviors.spec.ts:220:3 › login and BFF › no password input, sign-in is a plain GitHub link, no default credentials (918ms)
+  ✓   23 [firefox] › e2e/behaviors.spec.ts:206:3 › console states and filters › viewport 320 and 400 percent zoom equivalent: console jobs has no horizontal scroll and every filter is reachable (939ms)
+  ✓   26 [firefox] › e2e/behaviors.spec.ts:251:3 › login and BFF › BFF routes without a session answer the BFF envelope (401, 403 csrf, 426) with no-store (38ms)
+  ✓   27 [firefox] › e2e/behaviors.spec.ts:265:3 › login and BFF › security headers and CSP baseline on public and console routes (111ms)
+  -   29 [firefox] › e2e/capture-a11.spec.ts:17:1 › job dossier capture
+  -   30 [firefox] › e2e/capture-states.spec.ts:19:3 › state sheet @ 1440
+  -   31 [firefox] › e2e/capture-states.spec.ts:19:3 › state sheet @ 390
+  ✓   16 [firefox] › e2e/behaviors.spec.ts:136:3 › reduced motion › with prefers-reduced-motion no animation is running after load on home or the console (3.7s)
+  ✓    6 [firefox] › e2e/a11y-states.spec.ts:58:1 › forced colors: key pages stay free of serious findings and statuses keep their words (8.4s)
+  ✓   28 [firefox] › e2e/behaviors.spec.ts:285:3 › login and BFF › the console exposes no data without a session: it redirects to /login and no data call is made (999ms)
+  ✓   25 [firefox] › e2e/behaviors.spec.ts:227:3 › login and BFF › closed outcome set: known values render copy, arbitrary values render nothing (4.2s)
+  ✓   35 [firefox] › e2e/console-a11y.spec.ts:86:1 › reduced motion: no running animation on live console pages (3.0s)
+  ✓   37 [firefox] › e2e/console-auth.spec.ts:8:3 › sign-in through the real OAuth flow (mock GitHub) › operator lands on the console with the identity and the operator role (583ms)
+  ✓   36 [firefox] › e2e/console-a11y.spec.ts:97:1 › keyboard: the sign-out, jump and drain controls are reachable and labelled (996ms)
+  ✓   38 [firefox] › e2e/console-auth.spec.ts:15:3 › sign-in through the real OAuth flow (mock GitHub) › viewer lands read-only and the operator-only pages are hidden and refused (781ms)
+  ✓   39 [firefox] › e2e/console-auth.spec.ts:25:3 › sign-in through the real OAuth flow (mock GitHub) › a GitHub account that is not allowlisted gets the no-entitlement panel and no session (624ms)
+[WebServer] [bff] oauth exchange failed: eX code=OAUTH_RESPONSE_IS_NOT_CONFORM
+  ✓   41 [firefox] › e2e/console-auth.spec.ts:40:3 › sign-in through the real OAuth flow (mock GitHub) › GitHub denying access, and GitHub being down, map to their closed outcomes (475ms)
+  ✓   42 [firefox] › e2e/console-auth.spec.ts:50:3 › sign-in through the real OAuth flow (mock GitHub) › state is verified: a forged callback creates no session (326ms)
+  ✓   40 [firefox] › e2e/console-auth.spec.ts:34:3 › sign-in through the real OAuth flow (mock GitHub) › a disabled account gets its own outcome, not a retry loop (891ms)
+  ✓   44 [firefox] › e2e/console-auth.spec.ts:67:3 › sign-in through the real OAuth flow (mock GitHub) › unauthenticated console visits go to /login and keep next (460ms)
+  ✓   43 [firefox] › e2e/console-auth.spec.ts:59:3 › sign-in through the real OAuth flow (mock GitHub) › next is clamped to same-origin /app paths (1.0s)
+  ✓   45 [firefox] › e2e/console-auth.spec.ts:75:3 › session cookie and sign-out › the cookie is HttpOnly, SameSite=Lax, sealed, and unreadable from script (545ms)
+  ✓   46 [firefox] › e2e/console-auth.spec.ts:85:3 › session cookie and sign-out › sign out revokes the session in Go: the old cookie stops working (792ms)
+  ✓   34 [firefox] › e2e/console-a11y.spec.ts:52:1 › axe on the forbidden state, the command dialog, confirmation dialogs and the one-time reveal (7.7s)
+  ✓   49 [firefox] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /app: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (9ms)
+  ✓   50 [firefox] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /app/x: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (5ms)
+  ✓   51 [firefox] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /app/jobs: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (5ms)
+  ✓   52 [firefox] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /APP: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (3ms)
+  ✓   53 [firefox] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /APP/jobs: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (5ms)
+  ✓   54 [firefox] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /App/x: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (3ms)
+  ✓   55 [firefox] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /login: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (4ms)
+  ✓   56 [firefox] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /login/x: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (6ms)
+  ✓   57 [firefox] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /LOGIN: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (3ms)
+  ✓   58 [firefox] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /Login: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (3ms)
+  ✓   59 [firefox] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /auth: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (3ms)
+  ✓   60 [firefox] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /auth/x: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (3ms)
+  ✓   61 [firefox] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /AUTH/x: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (2ms)
+  ✓   62 [firefox] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /Auth/end: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (3ms)
+  ✓   63 [firefox] › e2e/console-csp-coverage.spec.ts:13:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /auth/end: one CSP, nonce and strict-dynamic, no 'unsafe-inline' (3ms)
+  ✓   64 [firefox] › e2e/console-csp-coverage.spec.ts:22:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /: one static CSP (4ms)
+  ✓   65 [firefox] › e2e/console-csp-coverage.spec.ts:22:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /docs: one static CSP (3ms)
+  ✓   66 [firefox] › e2e/console-csp-coverage.spec.ts:22:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /DOCS: one static CSP (3ms)
+  ✓   67 [firefox] › e2e/console-csp-coverage.spec.ts:22:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /nope: one static CSP (3ms)
+  ✓   68 [firefox] › e2e/console-csp-coverage.spec.ts:22:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /demo: one static CSP (3ms)
+  ✓   69 [firefox] › e2e/console-csp-coverage.spec.ts:22:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /application: one static CSP (5ms)
+  ✓   70 [firefox] › e2e/console-csp-coverage.spec.ts:22:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /authors: one static CSP (3ms)
+  ✓   71 [firefox] › e2e/console-csp-coverage.spec.ts:22:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /loginx: one static CSP (3ms)
+  ✓   72 [firefox] › e2e/console-csp-coverage.spec.ts:22:5 › RV6B-03: every response under /app, /login and /auth carries exactly one nonce CSP, in any letter case › /architecture: one static CSP (2ms)
+  ✓   73 [firefox] › e2e/console-csp.spec.ts:9:3 › RV6-09: console responses carry a nonce CSP without 'unsafe-inline' in script-src › /app, /login and /auth/* use a fresh nonce with strict-dynamic; no inline-script allowance (339ms)
+  ✓   74 [firefox] › e2e/console-csp.spec.ts:28:3 › RV6-09: console responses carry a nonce CSP without 'unsafe-inline' in script-src › scripts in the console HTML carry the response nonce, and the browser reports no CSP violation (865ms)
+  ✓   75 [firefox] › e2e/console-csp.spec.ts:50:3 › RV6-09: console responses carry a nonce CSP without 'unsafe-inline' in script-src › public pages keep their static policy and still render (312ms)
+  ✓   76 [firefox] › e2e/console-doc-boundary.spec.ts:30:5 › RV6B-01: public to console or login is a full document load under the nonce CSP › 404 page Console button: new document, CSP without 'unsafe-inline', injected inline handler blocked (1.1s)
+  ✓   77 [firefox] › e2e/console-doc-boundary.spec.ts:30:5 › RV6B-01: public to console or login is a full document load under the nonce CSP › header Sign in: new document, CSP without 'unsafe-inline', injected inline handler blocked (1.0s)
+  ✓   78 [firefox] › e2e/console-doc-boundary.spec.ts:30:5 › RV6B-01: public to console or login is a full document load under the nonce CSP › footer Sign in: new document, CSP without 'unsafe-inline', injected inline handler blocked (1.4s)
+  ✓   47 [firefox] › e2e/console-auth.spec.ts:100:3 › session cookie and sign-out › an expired session returns to /login with the reason and resumes at the page after sign-in (6.8s)
+  ✓   80 [firefox] › e2e/console-doc-boundary.spec.ts:46:3 › RV6B-01: public to console or login is a full document load under the nonce CSP › a console-internal navigation stays a client-side navigation (595ms)
+  ✓   79 [firefox] › e2e/console-doc-boundary.spec.ts:30:5 › RV6B-01: public to console or login is a full document load under the nonce CSP › demo header Sign in: new document, CSP without 'unsafe-inline', injected inline handler blocked (1.1s)
+  ✓   48 [firefox] › e2e/console-auth.spec.ts:113:3 › session cookie and sign-out › disabling the account ends the session: login shows user_disabled, no retry (7.1s)
+  ✓   81 [firefox] › e2e/console-doc-boundary.spec.ts:59:5 › every link from a public page into the console or /login loads a new document › / (690ms)
+  ✓   82 [firefox] › e2e/console-doc-boundary.spec.ts:59:5 › every link from a public page into the console or /login loads a new document › /architecture (883ms)
+  ✓   83 [firefox] › e2e/console-doc-boundary.spec.ts:59:5 › every link from a public page into the console or /login loads a new document › /docs (978ms)
+  ✓   84 [firefox] › e2e/console-doc-boundary.spec.ts:59:5 › every link from a public page into the console or /login loads a new document › /docs/quickstart (957ms)
+  ✓   85 [firefox] › e2e/console-doc-boundary.spec.ts:59:5 › every link from a public page into the console or /login loads a new document › /docs/concepts (1.0s)
+  ✓   87 [firefox] › e2e/console-doc-boundary.spec.ts:59:5 › every link from a public page into the console or /login loads a new document › /docs/workers (1.1s)
+  ✓   86 [firefox] › e2e/console-doc-boundary.spec.ts:59:5 › every link from a public page into the console or /login loads a new document › /docs/api (1.5s)
+  ✓   88 [firefox] › e2e/console-doc-boundary.spec.ts:59:5 › every link from a public page into the console or /login loads a new document › /docs/reliability (1.1s)
+  ✓   89 [firefox] › e2e/console-doc-boundary.spec.ts:59:5 › every link from a public page into the console or /login loads a new document › /docs/deployment (1.1s)
+  ✓   90 [firefox] › e2e/console-doc-boundary.spec.ts:59:5 › every link from a public page into the console or /login loads a new document › /docs/security (914ms)
+  ✓   91 [firefox] › e2e/console-doc-boundary.spec.ts:59:5 › every link from a public page into the console or /login loads a new document › /changelog (787ms)
+  ✓   92 [firefox] › e2e/console-doc-boundary.spec.ts:59:5 › every link from a public page into the console or /login loads a new document › /demo (852ms)
+  ✓   94 [firefox] › e2e/console-doc-boundary.spec.ts:73:3 › every link from a public page into the console or /login loads a new document › the mobile menu drawer link too (1.0s)
+  ✓   96 [firefox] › e2e/console-doc-boundary.spec.ts:86:5 › the 404 of the console namespace still hydrates under the nonce CSP › /APP/x: 404, no CSP violation, header menu works (410ms)
+  ✓   93 [firefox] › e2e/console-doc-boundary.spec.ts:59:5 › every link from a public page into the console or /login loads a new document › /does-not-exist (1.8s)
+  ✓   95 [firefox] › e2e/console-doc-boundary.spec.ts:86:5 › the 404 of the console namespace still hydrates under the nonce CSP › /app/does-not-exist: 404, no CSP violation, header menu works (1.1s)
+  ✓   97 [firefox] › e2e/console-doc-boundary.spec.ts:86:5 › the 404 of the console namespace still hydrates under the nonce CSP › /login/x: 404, no CSP violation, header menu works (469ms)
+  ✓  100 [firefox] › e2e/console-jobs.spec.ts:32:3 › submit and run (operator) › client-side schema validation blocks a bad payload before any request, and names the field (638ms)
+  ✘  101 [firefox] › e2e/console-jobs.spec.ts:47:3 › submit and run (operator) › API outcomes pass through the BFF unchanged: 201, 200 replay, 409 conflict, 422 fields, 413 (908ms)
+  ✓   99 [firefox] › e2e/console-jobs.spec.ts:15:3 › submit and run (operator) › submit a job in the UI, a worker runs it, and the page shows succeeded without a reload (2.7s)
+  ✓  102 [firefox] › e2e/console-jobs.spec.ts:73:3 › submit and run (operator) › no live worker for a version is shown at submit time and the job reads as unschedulable-free when one exists (1.4s)
+  ✓   98 [firefox] › e2e/console-jobs-window.spec.ts:23:1 › every preset and a custom range page past 50 rows; reload and back restore the view from the URL (4.6s)
+  ✓  105 [firefox] › e2e/console-jobs-window.spec.ts:61:1 › custom range errors sit beside their fields, and nothing is requested until the range is valid (473ms)
+  ✓  104 [firefox] › e2e/console-jobs.spec.ts:99:3 › cancel a running job › canceling an already finished job is a 409 that carries the current state (937ms)
+  ✓  106 [firefox] › e2e/console-jobs-window.spec.ts:69:1 › an empty window never says "No jobs yet"; with other filters the heading stays and names the window (532ms)
+  ✓  108 [firefox] › e2e/console-jobs-window.spec.ts:78:1 › a window error from the API (query parameter ?created_after) appears beside the From field (332ms)
+  ✓  109 [firefox] › e2e/console-jobs.spec.ts:134:3 › manual retry keeps lineage › a non-failed job cannot be retried (814ms)
+  ✓  107 [firefox] › e2e/console-jobs.spec.ts:112:3 › manual retry keeps lineage › a failed job is retried as a new linked job, once (1.5s)
+  ✓  111 [firefox] › e2e/console-jobs.spec.ts:160:3 › lists, errors and retention › an unknown job is a not-found state, an expired one says retention (410) (876ms)
+  ✓  110 [firefox] › e2e/console-jobs.spec.ts:145:3 › lists, errors and retention › jobs list: server filters, dead-letter view, sort and cursor (1.3s)
+  ✓   33 [firefox] › e2e/console-a11y.spec.ts:32:3 › axe and overflow on every console route with live data (viewer) (28.4s)
+  ✓  112 [firefox] › e2e/console-jobs.spec.ts:170:3 › lists, errors and retention › the activity page lists the privileged actions this suite performed (977ms)
+  ✓  114 [firefox] › e2e/console-jobs.spec.ts:205:3 › viewer: denied and masked › the activity page shows privileged events only, with details hidden (430ms)
+  ✓  115 [firefox] › e2e/console-m6.spec.ts:6:3 › M6 console views › overview: every state count and worker figure equals the latest /metrics/overview the page received (410ms)
+  ✓  116 [firefox] › e2e/console-m6.spec.ts:21:3 › M6 console views › submit: the preview body and idempotency key are exactly what the BFF receives (512ms)
+  ✓  113 [firefox] › e2e/console-jobs.spec.ts:182:3 › viewer: denied and masked › payload, result and logs are absent from the DOM; no controls; Go answers 403 for writes (1.6s)
+  ✓  117 [firefox] › e2e/console-m6.spec.ts:43:3 › M6 console views › workers: the State filter sends the documented query; graph view is remembered, keyboard-navigable and opens a worker (919ms)
+  ✓  119 [firefox] › e2e/console-m6.spec.ts:82:3 › M6 console views › preferences: the effect sentence follows the chosen zone and motion, and nothing is sent (535ms)
+  ✓  118 [firefox] › e2e/console-m6.spec.ts:70:3 › M6 console views › configuration shows the values /config returned, and the timing figure uses them (1.4s)
+  ✓  120 [firefox] › e2e/console-m8.spec.ts:7:3 › M8 P1 › jobs query sentence states the view from the URL filters, and follows a filter change (776ms)
+  ✓  122 [firefox] › e2e/console-m8.spec.ts:42:3 › M8 P1 › observability: one time cursor across all four charts, by keyboard and pointer; readouts follow it and gaps say no data (579ms)
+  ✓  121 [firefox] › e2e/console-m8.spec.ts:16:3 › M8 P1 › recorded rejections: operators read the job's audit record per category; never claims none happened; viewers get no toggle (2.1s)
+  ✓  125 [firefox] › e2e/console-m8.spec.ts:97:3 › M8 P1 › an unknown job is one not-found state, not one per section (286ms)
+  ✓  123 [firefox] › e2e/console-m8.spec.ts:66:3 › M8 P1 › view transition: a job row's ID carries into the job page heading, which renders at once from the route (1.8s)
+  ✓  126 [firefox] › e2e/console-proxy-hardening.spec.ts:24:3 › RV6-01: the proxy is a positive allowlist and encoded separators never reach Go › every encoded probe is 404 not_found_route, and the session survives (333ms)
+  ✓  128 [firefox] › e2e/console-proxy-hardening.spec.ts:82:3 › RV6-02: the 1 MiB body cap is enforced while reading › Content-Length over the cap is refused before anything is read (no memory growth) (552ms)
+  ✓   32 [firefox] › e2e/console-a11y.spec.ts:32:3 › axe and overflow on every console route with live data (operator) (33.8s)
+  ✓  127 [firefox] › e2e/console-proxy-hardening.spec.ts:39:3 › RV6-01: the proxy is a positive allowlist and encoded separators never reach Go › a path that is not an OpenAPI route the console uses is 404; the routes it does use still work (1.0s)
+  ✓  130 [firefox] › e2e/console-role-refresh.spec.ts:14:3 › RV6B-02: the sealed role hint follows the database role › a demotion mid-session: the 403 refreshes the cookie, later requests carry the viewer hint and write no more mismatch rows (557ms)
+  ✓  131 [firefox] › e2e/console-security.spec.ts:10:3 › CSRF on mutating BFF routes (ADR-0006 section 3) › rejects a missing Origin, a foreign Origin, a missing token and a token of another session (797ms)
+  ✓  132 [firefox] › e2e/console-role-refresh.spec.ts:37:3 › RV6B-02: the sealed role hint follows the database role › a promotion mid-session: /bff/session refreshes the cookie once, then the rows stop (530ms)
+  ✓  133 [firefox] › e2e/console-security.spec.ts:31:3 › CSRF on mutating BFF routes (ADR-0006 section 3) › logout is CSRF-protected too, and GET routes cause no side effects (362ms)
+  ✓  135 [firefox] › e2e/console-security.spec.ts:38:3 › CSRF on mutating BFF routes (ADR-0006 section 3) › the proxy never exposes session operations or reaches arbitrary paths (329ms)
+  ✓  136 [firefox] › e2e/console-security.spec.ts:51:3 › secrets stay out of the client (FR-SEC) › the client bundle and served pages contain no private key material, cxs_/cxt_/cxw_ secrets or OAuth secrets (322ms)
+  ✓  134 [firefox] › e2e/console-role-refresh.spec.ts:55:3 › RV6B-02: the sealed role hint follows the database role › an unchanged role sets no cookie (1.1s)
+  ✓  137 [firefox] › e2e/console-session-hardening.spec.ts:7:3 › RV6-06: sign-in and /auth/end revoke the previous Go session › a second sign-in in the same browser revokes the first session (472ms)
+  ✓  139 [firefox] › e2e/console-states.spec.ts:8:3 › error, offline and stale states (S-ERR, S-OFFLINE) on live pages › a failing list shows the cause with a copyable request id, and Retry recovers (373ms)
+  ✓  138 [firefox] › e2e/console-session-hardening.spec.ts:17:3 › RV6-06: sign-in and /auth/end revoke the previous Go session › /auth/end?reason=signed_out revokes the session it clears (1.0s)
+  ✓  140 [firefox] › e2e/console-states.spec.ts:20:3 › error, offline and stale states (S-ERR, S-OFFLINE) on live pages › 429 and 500 and a BFF upstream_unavailable each get their own plain-language state (740ms)
+  ✓  141 [firefox] › e2e/console-states.spec.ts:31:3 › error, offline and stale states (S-ERR, S-OFFLINE) on live pages › offline: banner, frozen list, mutation controls say why they are unavailable (464ms)
+  ✓  142 [firefox] › e2e/console-states.spec.ts:42:3 › error, offline and stale states (S-ERR, S-OFFLINE) on live pages › a 429 from Go reaches the UI as the rate-limit state with Retry-After, and submit surfaces it (490ms)
+  ✓  124 [firefox] › e2e/console-m8.spec.ts:87:3 › M8 P1 › no third-party requests on any console route (6.7s)
+  ✓  144 [firefox] › e2e/console-states.spec.ts:69:3 › error, offline and stale states (S-ERR, S-OFFLINE) on live pages › a 403 from Go refreshes the role (UI hides, Go enforces) (777ms)
+  ✓  143 [firefox] › e2e/console-states.spec.ts:52:3 › error, offline and stale states (S-ERR, S-OFFLINE) on live pages › live 429: a burst from one session hits Go's mutation limit; the proxy passes 429 and Retry-After through (2.0s)
+  ✓  147 [firefox] › e2e/console-stream.spec.ts:19:3 › live channel › the indicator reaches Live and the first frame is hello (238ms)
+  ✓  103 [firefox] › e2e/console-jobs.spec.ts:80:3 › cancel a running job › cancel needs confirmation, is accepted (202) while running, and ends canceled (17.0s)
+  ✓  146 [firefox] › e2e/console-stream-hardening.spec.ts:54:3 › RV6-03 / RV6-08: the stream relay never leaks upstream sockets and reserves its slot before dialing › eight concurrent upgrades: five open, the rest are refused by the BFF itself (429) (3.6s)
+  ✓  145 [firefox] › e2e/console-stream-hardening.spec.ts:39:3 › RV6-03 / RV6-08: the stream relay never leaks upstream sockets and reserves its slot before dialing › six aborted and six malformed upgrades, then a working socket (5.8s)
+  ✓  150 [firefox] › e2e/console-stream.spec.ts:72:3 › live channel › a stream that never connects falls back to polling and marks the data stale when nothing loads (2.1s)
+  ✓  152 [firefox] › e2e/console-stream.spec.ts:91:3 › session end closes the stream › logout: Go closes the relayed socket with 4401 and the open console leaves for /login (355ms)
+  ✓  148 [firefox] › e2e/console-stream.spec.ts:24:3 › live channel › a running job's page updates by itself, and the jobs list offers a refresh instead of reordering (5.1s)
+  ✓  153 [firefox] › e2e/console-stream.spec.ts:107:3 › relay access control › no cookie is 401, a foreign Origin is 403, and the sixth socket of a session is refused (345ms)
+  ✓  154 [firefox] › e2e/console-stream.spec.ts:121:3 › relay access control › a tampered or foreign cookie cannot open a stream (314ms)
+  ✓  151 [firefox] › e2e/console-stream.spec.ts:79:3 › live channel › auth_expiring from the stream shows the session-ends-soon notice (1.2s)
+  ✓  157 [firefox] › e2e/console-tokens.spec.ts:83:3 › API tokens and worker credentials (operator) › worker credentials: create with one-time reveal, then revoke (1.5s)
+  ✓  155 [firefox] › e2e/console-tokens.spec.ts:16:3 › API tokens and worker credentials (operator) › create, reveal exactly once, use, list without the secret, revoke (1.6s)
+  ✓  156 [firefox] › e2e/console-tokens.spec.ts:60:3 › API tokens and worker credentials (operator) › rotation creates the replacement first, shows it once, then offers to revoke the old one (1.9s)
+  ✓  149 [firefox] › e2e/console-stream.spec.ts:38:3 › live channel › stream drop: reconnects with backoff, shows non-live states, and reconciles with the snapshot (AC-16) (7.2s)
+  ✓  158 [firefox] › e2e/console-tokens.spec.ts:103:3 › API tokens and worker credentials (operator) › an empty name is refused before any request (672ms)
+  ✓  161 [firefox] › e2e/console-workers.spec.ts:48:3 › workers › an unknown worker is a not-found state (446ms)
+  ✓  160 [firefox] › e2e/console-workers.spec.ts:37:3 › workers › viewer sees workers with the hostname masked and no drain control (590ms)
+  ✓  159 [firefox] › e2e/console-workers.spec.ts:5:3 › workers › list shows live workers and their detail; drain asks first and then the worker reads Draining (1.2s)
+  ✓  164 [firefox] › e2e/demo-isolation.spec.ts:74:1 › viewer view removes payload, result, error and log text from the DOM (DOM canary) (1.7s)
+  ✓  162 [firefox] › e2e/demo-isolation.spec.ts:25:1 › network trap: same-origin static only, no /api, no /bff, no sockets, no cookies, no auth header (2.2s)
+  ✓  163 [firefox] › e2e/demo-isolation.spec.ts:49:1 › banner on every demo screen, nothing says Live, no mutation controls, synthetic IDs only (2.4s)
+  ✓  167 [firefox] › e2e/demo-isolation.spec.ts:122:1 › the trap has teeth: the same check flags the console's BFF calls (959ms)
+  ✓  166 [firefox] › e2e/demo-isolation.spec.ts:108:1 › demo jobs filter and dead-letter preset work client-side (1.5s)
+  ✓  168 [firefox] › e2e/demo-isolation.spec.ts:130:1 › recovery replay: keyboard Step reaches the scripted late-report rejection, Reset returns, nothing network (1.5s)
+  ✓  169 [firefox] › e2e/demo-isolation.spec.ts:149:1 › failed job shows its retry lineage and the link works both ways (1.3s)
+  ✓  170 [firefox] › e2e/demo-isolation.spec.ts:159:1 › recovery replay deck: lease on one worker at a time, the scripted step names job_terminal, one screen at 1440 x 900 (1.7s)
+  ✓  171 [firefox] › e2e/demo-isolation.spec.ts:178:1 › recovery replay on a phone: readouts two by two above the caption, transport above the timeline, nothing pinned (1.0s)
+  ✓  172 [firefox] › e2e/demo-isolation.spec.ts:195:1 › replay scrubber (P1): a native range on the same step value, with step text; the trace marks the current event and never the scripted step (1.6s)
+  ✓  174 [firefox] › e2e/docs.spec.ts:11:5 › docs framework › /docs/quickstart: sidebar current page, on-this-page, prev/next, anchors resolve (1.1s)
+  ✓  173 [firefox] › e2e/demo-isolation.spec.ts:216:1 › demo config: the timing figure is styled (its band is not the browser's default black fill) (1.2s)
+  ✓  129 [firefox] › e2e/console-proxy-hardening.spec.ts:96:3 › RV6-02: the 1 MiB body cap is enforced while reading › a chunked body with no Content-Length is cut off at the cap (20.4s)
+  ✓  178 [firefox] › e2e/console-proxy-hardening.spec.ts:109:3 › RV6-02: the 1 MiB body cap is enforced while reading › a body under the cap still passes (400ms)
+  ✓  175 [firefox] › e2e/docs.spec.ts:11:5 › docs framework › /docs/concepts: sidebar current page, on-this-page, prev/next, anchors resolve (1.3s)
+  ✓  176 [firefox] › e2e/docs.spec.ts:11:5 › docs framework › /docs/workers: sidebar current page, on-this-page, prev/next, anchors resolve (1.6s)
+  ✓  179 [firefox] › e2e/docs.spec.ts:11:5 › docs framework › /docs/reliability: sidebar current page, on-this-page, prev/next, anchors resolve (1.2s)
+  ✓  177 [firefox] › e2e/docs.spec.ts:11:5 › docs framework › /docs/api: sidebar current page, on-this-page, prev/next, anchors resolve (2.0s)
+  ✓  180 [firefox] › e2e/docs.spec.ts:11:5 › docs framework › /docs/deployment: sidebar current page, on-this-page, prev/next, anchors resolve (1.1s)
+  ✓  181 [firefox] › e2e/docs.spec.ts:11:5 › docs framework › /docs/security: sidebar current page, on-this-page, prev/next, anchors resolve (1.1s)
+  ✓  185 [firefox] › e2e/docs.spec.ts:65:3 › docs framework › search index is a same-origin static file built from the docs (10ms)
+  ✓  182 [firefox] › e2e/docs.spec.ts:24:3 › docs framework › on-this-page marks the section in view (1.2s)
+  ✓  165 [firefox] › e2e/demo-isolation.spec.ts:89:1 › axe on each demo screen, both views (9.0s)
+  ✓  183 [firefox] › e2e/docs.spec.ts:31:3 › docs framework › search: finds pages and API operations, keyboard only, / focuses, Esc clears (1.3s)
+  ✓  186 [firefox] › e2e/docs.spec.ts:73:3 › docs framework › code blocks have a copy button that copies the exact text and announces it (1.1s)
+  ✓  187 [firefox] › e2e/docs.spec.ts:86:3 › docs framework › mobile: Docs menu drawer holds search and navigation, traps focus, Esc restores focus (1.3s)
+  ✓  184 [firefox] › e2e/docs.spec.ts:53:3 › docs framework › search: empty result message, no results never claims a hit; axe with the popup open (2.4s)
+  ✓  188 [firefox] › e2e/docs.spec.ts:108:3 › API reference (generated) › shows the spec version, every operation, served status and the draft warning (2.2s)
+  ✓  190 [firefox] › e2e/home.spec.ts:51:5 › first screen › 1440x789: at first paint, after the opening and with reduced motion (1.7s)
+  ✓  189 [firefox] › e2e/docs.spec.ts:124:1 › quickstart and deployment mark what is not verified; production is not claimed (2.5s)
+  ✓  192 [firefox] › e2e/home.spec.ts:51:5 › first screen › 1280x720: at first paint, after the opening and with reduced motion (2.1s)
+  ✓  191 [firefox] › e2e/home.spec.ts:51:5 › first screen › 1366x650: at first paint, after the opening and with reduced motion (2.6s)
+  ✓  194 [firefox] › e2e/home.spec.ts:168:5 › trace collisions in the browser › every step at 1920x1080 (1.6s)
+  ✓  195 [firefox] › e2e/home.spec.ts:168:5 › trace collisions in the browser › every step at 1440x900 (1.6s)
+  ✓  196 [firefox] › e2e/home.spec.ts:168:5 › trace collisions in the browser › every step at 1280x800 (1.4s)
+  ✓  197 [firefox] › e2e/home.spec.ts:168:5 › trace collisions in the browser › every step at 1024x768 (1.3s)
+  ✓  198 [firefox] › e2e/home.spec.ts:168:5 › trace collisions in the browser › every step at 768x1024 (1.4s)
+  ✓  199 [firefox] › e2e/home.spec.ts:168:5 › trace collisions in the browser › every step at 390x800 (1.1s)
+  ✓  193 [firefox] › e2e/home.spec.ts:64:3 › first screen › 390x664: headline, note and the whole cut button; scrolled to its top, the trace and its controls fit below the header (3.2s)
+  ✓  200 [firefox] › e2e/home.spec.ts:168:5 › trace collisions in the browser › every step at 320x700 (1.5s)
+  ✓  204 [firefox] › e2e/home.spec.ts:273:3 › read-through › pins the stage on a tall window; reading position drives the step, buttons write the same value and never scroll (1.4s)
+  ✓  203 [firefox] › e2e/home.spec.ts:248:3 › without script › the whole still trace, all eight steps, all five late answers and all nine questions; no dead controls (2.9s)
+  ✓  201 [firefox] › e2e/home.spec.ts:204:3 › move the late report › every choice by pointer, then by keyboard; the stage above keeps its step (3.3s)
+  ✓  205 [firefox] › e2e/home.spec.ts:297:3 › read-through › does not pin under 700 px tall or where the stage would cover more than 60 percent; each block shows its still (2.4s)
+  ✓  208 [firefox] › e2e/home.spec.ts:355:3 › links to a moment (P1) › without script each Copy link is a plain link to its step (584ms)
+  ✓  206 [firefox] › e2e/home.spec.ts:309:3 › inspect a real run (row 6) › a real capture with its date and commit; margin notes sit in the gutter, level with the image, and never overlap (2.9s)
+  ✓  211 [firefox] › e2e/layout-widths.spec.ts:27:1 › the state board's caption sits below every box, and the demo badge holds its words (531ms)
+  -  212 [firefox] › e2e/perf-console.spec.ts:61:1 › jobs table filter and sort: response time (BFF, as the browser sees it) and view update time
+  -  213 [firefox] › e2e/perf-console.spec.ts:103:1 › route transitions between console pages (client-side navigation, live data)
+  -  214 [firefox] › e2e/perf-console.spec.ts:137:1 › topology and workers table with 100 registered workers
+  -  215 [firefox] › e2e/perf-console.spec.ts:199:1 › live-update staleness: change committed to change visible
+  ✓  207 [firefox] › e2e/home.spec.ts:336:3 › links to a moment (P1) › a #moment link shows that step at once and plays nothing; Copy link copies the address; a hash change moves the stage (3.8s)
+  ✓  216 [firefox] › e2e/public-pages.spec.ts:9:1 › every internal link on every public page resolves, and every fragment names an id on its page (3.3s)
+  ✓  202 [firefox] › e2e/home.spec.ts:232:3 › move the late report › the late stills' figure text is 13 px or more at every width (8.5s)
+  ✓  217 [firefox] › e2e/public-pages.spec.ts:39:5 › figure text is 13 px or more › public pages @ 320 (2.9s)
+  ✓  219 [firefox] › e2e/public-pages.spec.ts:39:5 › figure text is 13 px or more › public pages @ 768 (3.1s)
+  ✓  218 [firefox] › e2e/public-pages.spec.ts:39:5 › figure text is 13 px or more › public pages @ 390 (3.4s)
+  ✓  220 [firefox] › e2e/public-pages.spec.ts:39:5 › figure text is 13 px or more › public pages @ 1024 (3.4s)
+  ✓  223 [firefox] › e2e/public-pages.spec.ts:49:1 › docs hub: the list is the navigation; a keyboard meets each doc link once in the page body; map pins are pointer-only (900ms)
+  ✓  224 [firefox] › e2e/public-pages.spec.ts:61:1 › architecture: a chosen state marks only its next transitions; a chosen flow marks only its hops (1.3s)
+  ✓  221 [firefox] › e2e/public-pages.spec.ts:39:5 › figure text is 13 px or more › public pages @ 1440 (3.6s)
+  ✓  222 [firefox] › e2e/public-pages.spec.ts:39:5 › figure text is 13 px or more › public pages @ 1920 (3.7s)
+  ✓  227 [firefox] › e2e/public-pages.spec.ts:109:1 › deployment: the verified and not-yet-verified zones differ in grayscale (border style and fill), never by dashes (1.3s)
+  ✓  226 [firefox] › e2e/public-pages.spec.ts:100:1 › workers: the heartbeat and lease tracks stay apart at every width (2.0s)
+  ✓  228 [firefox] › e2e/public-pages.spec.ts:118:1 › security: the role table names every masked field (558ms)
+  ✓  225 [firefox] › e2e/public-pages.spec.ts:83:1 › reliability: one still per failure row, each linked from the table, each named and labelled illustrative (2.5s)
+  ✓  229 [firefox] › e2e/public-pages.spec.ts:124:1 › changelog: every date shown is one the source states (547ms)
+  ✓  230 [firefox] › e2e/public-pages.spec.ts:133:1 › 404: the missing path as plain text, links home, docs and console, out of search indexes (604ms)
+  ✓  231 [firefox] › e2e/public-pages.spec.ts:141:1 › sign in: offline has its own heading and next step; the GitHub link stays a plain anchor (447ms)
+  ✓  232 [firefox] › e2e/public-pages.spec.ts:150:1 › public header: the hairline appears only once the page has scrolled (536ms)
+  ✓  234 [firefox] › e2e/public-pages.spec.ts:181:1 › concepts: the figure does not pin on a short window (632ms)
+  ✓  233 [firefox] › e2e/public-pages.spec.ts:158:1 › concepts: a focused quick link, or the term in reading position, highlights what it names; the figure pins under the S1 rules (1.3s)
+  ✓  236 [firefox] › e2e/public-pages.spec.ts:213:1 › docs hub on a phone: search comes first, before the map and the list (649ms)
+  ✓  235 [firefox] › e2e/public-pages.spec.ts:187:1 › API reference: every operation in the index with a working anchor; the filter narrows it; the index is a closed disclosure on phones (2.7s)
+  -  239 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 390 › public / @ 390
+  -  240 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 390 › public /architecture @ 390
+  -  241 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 390 › public /docs @ 390
+  -  242 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 390 › public /docs/quickstart @ 390
+  -  243 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 390 › public /docs/concepts @ 390
+  -  244 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 390 › public /docs/api @ 390
+  -  245 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 390 › public /docs/workers @ 390
+  -  246 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 390 › public /docs/reliability @ 390
+  -  247 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 390 › public /docs/deployment @ 390
+  -  248 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 390 › public /docs/security @ 390
+  -  249 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 390 › public /changelog @ 390
+  -  250 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 390 › public /login @ 390
+  -  251 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 390 › public /demo @ 390
+  -  252 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 390 › public /does-not-exist-redesign @ 390
+  -  253 [firefox] › e2e/redesign-capture.spec.ts:57:5 › redesign-capture @ 390 › first screen home @ 390
+  -  254 [firefox] › e2e/redesign-capture.spec.ts:65:5 › redesign-capture @ 390 › console routes @ 390
+  -  255 [firefox] › e2e/redesign-capture.spec.ts:92:5 › redesign-capture @ 390 › demo screens @ 390
+  -  256 [firefox] › e2e/redesign-capture.spec.ts:113:5 › redesign-capture @ 390 › console viewer @ 390
+  -  257 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 1440 › public / @ 1440
+  -  258 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 1440 › public /architecture @ 1440
+  -  259 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 1440 › public /docs @ 1440
+  -  260 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 1440 › public /docs/quickstart @ 1440
+  -  261 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 1440 › public /docs/concepts @ 1440
+  -  262 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 1440 › public /docs/api @ 1440
+  -  263 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 1440 › public /docs/workers @ 1440
+  -  264 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 1440 › public /docs/reliability @ 1440
+  -  265 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 1440 › public /docs/deployment @ 1440
+  -  266 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 1440 › public /docs/security @ 1440
+  -  267 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 1440 › public /changelog @ 1440
+  -  268 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 1440 › public /login @ 1440
+  -  269 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 1440 › public /demo @ 1440
+  -  270 [firefox] › e2e/redesign-capture.spec.ts:50:7 › redesign-capture @ 1440 › public /does-not-exist-redesign @ 1440
+  -  271 [firefox] › e2e/redesign-capture.spec.ts:57:5 › redesign-capture @ 1440 › first screen home @ 1440
+  -  272 [firefox] › e2e/redesign-capture.spec.ts:65:5 › redesign-capture @ 1440 › console routes @ 1440
+  -  273 [firefox] › e2e/redesign-capture.spec.ts:92:5 › redesign-capture @ 1440 › demo screens @ 1440
+  -  274 [firefox] › e2e/redesign-capture.spec.ts:113:5 › redesign-capture @ 1440 › console viewer @ 1440
+  -  275 [firefox] › e2e/redesign-perf.spec.ts:19:1 › home performance capture
+  ✓  210 [firefox] › e2e/layout-widths.spec.ts:26:1 › console routes fit every width (17.4s)
+  ✓  237 [firefox] › e2e/public-pages.spec.ts:226:3 › S2 separation and flow marker (P1) › from 1024 px the layers part into labelled gaps; text stays upright and selectable; wires reach both layers; it closes again (2.4s)
+  ✓  238 [firefox] › e2e/public-pages.spec.ts:251:3 › S2 separation and flow marker (P1) › a chosen flow sends one marker along its hops in order, once; reduced motion and narrow screens keep the flat view with no marker (3.4s)
+  ✓  277 [firefox] › e2e/routes.spec.ts:10:7 › route shells › /architecture @ 320 (2.2s)
+  ✓  278 [firefox] › e2e/routes.spec.ts:10:7 › route shells › /docs @ 320 (1.8s)
+  ✓  276 [firefox] › e2e/routes.spec.ts:10:7 › route shells › / @ 320 (3.0s)
+  ✓  279 [firefox] › e2e/routes.spec.ts:10:7 › route shells › /docs/quickstart @ 320 (2.0s)
+  ✓  280 [firefox] › e2e/routes.spec.ts:10:7 › route shells › /docs/concepts @ 320 (2.1s)
+  ✓  282 [firefox] › e2e/routes.spec.ts:10:7 › route shells › /docs/workers @ 320 (1.8s)
+  ✓  283 [firefox] › e2e/routes.spec.ts:10:7 › route shells › /docs/reliability @ 320 (2.5s)
+  ✓  284 [firefox] › e2e/routes.spec.ts:10:7 › route shells › /docs/deployment @ 320 (2.7s)
+  ✓  285 [firefox] › e2e/routes.spec.ts:10:7 › route shells › /docs/security @ 320 (2.4s)
+  ✓  209 [firefox] › e2e/layout-widths.spec.ts:25:1 › public routes fit every width (25.5s)
+  ✓  286 [firefox] › e2e/routes.spec.ts:10:7 › route shells › /changelog @ 320 (2.0s)
+  ✓  281 [firefox] › e2e/routes.spec.ts:10:7 › route shells › /docs/api @ 320 (6.1s)
+  ✓  288 [firefox] › e2e/routes.spec.ts:10:7 › route shells › /demo @ 320 (1.8s)
+  ✓  287 [firefox] › e2e/routes.spec.ts:10:7 › route shells › /login @ 320 (2.2s)
+  ✓  289 [firefox] › e2e/routes.spec.ts:10:7 › route shells › / @ 1440 (2.0s)
+  ✓  291 [firefox] › e2e/routes.spec.ts:10:7 › route shells › /docs @ 1440 (1.6s)
+  ✓  290 [firefox] › e2e/routes.spec.ts:10:7 › route shells › /architecture @ 1440 (2.0s)
+  ✓  292 [firefox] › e2e/routes.spec.ts:10:7 › route shells › /docs/quickstart @ 1440 (1.9s)
+  ✓  293 [firefox] › e2e/routes.spec.ts:10:7 › route shells › /docs/concepts @ 1440 (2.2s)
+  ✓  295 [firefox] › e2e/routes.spec.ts:10:7 › route shells › /docs/workers @ 1440 (1.9s)
+  ✓  296 [firefox] › e2e/routes.spec.ts:10:7 › route shells › /docs/reliability @ 1440 (2.1s)
+  ✓  297 [firefox] › e2e/routes.spec.ts:10:7 › route shells › /docs/deployment @ 1440 (2.0s)
+  ✓  298 [firefox] › e2e/routes.spec.ts:10:7 › route shells › /docs/security @ 1440 (1.7s)
+  ✓  299 [firefox] › e2e/routes.spec.ts:10:7 › route shells › /changelog @ 1440 (1.6s)
+  ✓  302 [firefox] › e2e/routes.spec.ts:36:3 › route shells › 1.1 gated routes answer the global 404 with the brand shell (620ms)
+  ✓  300 [firefox] › e2e/routes.spec.ts:10:7 › route shells › /login @ 1440 (1.7s)
+  ✓  301 [firefox] › e2e/routes.spec.ts:10:7 › route shells › /demo @ 1440 (1.7s)
+  ✓  303 [firefox] › e2e/routes.spec.ts:45:3 › route shells › unknown URL is a 404 and names no stack trace (1.1s)
+  ✓  304 [firefox] › e2e/runtime.spec.ts:19:1 › home trace controls answer within 100 ms; at 4x CPU no task tops 200 ms (1.2s)
+  -  308 [firefox] › e2e/screenshots-m6.spec.ts:33:1 › seed live data
+  -  309 [firefox] › e2e/screenshots-m6.spec.ts:47:1 › console capture for the home page
+  -  310 [firefox] › e2e/screenshots-m6.spec.ts:58:1 › console routes on live data
+  -  311 [firefox] › e2e/screenshots-m6.spec.ts:70:1 › dialogs, viewer, and error states
+  -  312 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › home @ 390
+  -  313 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › architecture @ 390
+  -  314 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › docs @ 390
+  -  315 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › docs-quickstart @ 390
+  -  316 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › docs-concepts @ 390
+  -  317 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › docs-api @ 390
+  -  318 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › docs-workers @ 390
+  -  319 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › docs-reliability @ 390
+  -  320 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › docs-deployment @ 390
+  -  321 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › docs-security @ 390
+  -  322 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › docs-search @ 390
+  -  323 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › changelog @ 390
+  -  324 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › demo-overview @ 390
+  -  325 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › demo-jobs @ 390
+  -  326 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › demo-job-failed @ 390
+  -  327 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › demo-job-retry @ 390
+  -  328 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › demo-workers @ 390
+  -  329 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › demo-recovery @ 390
+  -  330 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › home @ 1440
+  -  331 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › architecture @ 1440
+  -  332 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › docs @ 1440
+  -  333 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › docs-quickstart @ 1440
+  -  334 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › docs-concepts @ 1440
+  -  335 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › docs-api @ 1440
+  -  336 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › docs-workers @ 1440
+  -  337 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › docs-reliability @ 1440
+  -  338 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › docs-deployment @ 1440
+  -  339 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › docs-security @ 1440
+  -  340 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › docs-search @ 1440
+  -  341 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › changelog @ 1440
+  -  342 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › demo-overview @ 1440
+  -  343 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › demo-jobs @ 1440
+  -  344 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › demo-job-failed @ 1440
+  -  345 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › demo-job-retry @ 1440
+  -  346 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › demo-workers @ 1440
+  -  347 [firefox] › e2e/screenshots-m7.spec.ts:38:5 › demo-recovery @ 1440
+  -  348 [firefox] › e2e/screenshots.spec.ts:27:5 › home @ 390
+  -  349 [firefox] › e2e/screenshots.spec.ts:27:5 › jobs @ 390
+  -  350 [firefox] › e2e/screenshots.spec.ts:27:5 › jobs-failed-filter @ 390
+  -  351 [firefox] › e2e/screenshots.spec.ts:27:5 › demo @ 390
+  -  352 [firefox] › e2e/screenshots.spec.ts:27:5 › demo-jobs @ 390
+  -  353 [firefox] › e2e/screenshots.spec.ts:27:5 › demo-job-viewer @ 390
+  -  354 [firefox] › e2e/screenshots.spec.ts:27:5 › login @ 390
+  -  355 [firefox] › e2e/screenshots.spec.ts:27:5 › home @ 1440
+  -  356 [firefox] › e2e/screenshots.spec.ts:27:5 › jobs @ 1440
+  -  357 [firefox] › e2e/screenshots.spec.ts:27:5 › jobs-failed-filter @ 1440
+  -  358 [firefox] › e2e/screenshots.spec.ts:27:5 › demo @ 1440
+  -  359 [firefox] › e2e/screenshots.spec.ts:27:5 › demo-jobs @ 1440
+  -  360 [firefox] › e2e/screenshots.spec.ts:27:5 › demo-job-viewer @ 1440
+  -  361 [firefox] › e2e/screenshots.spec.ts:27:5 › login @ 1440
+  ✓  294 [firefox] › e2e/routes.spec.ts:10:7 › route shells › /docs/api @ 1440 (5.4s)
+  ✓  306 [firefox] › e2e/runtime.spec.ts:59:1 › ten round trips home and architecture: nodes, documents and listeners stay flat (2.3s)
+  ✓  362 [firefox] › e2e/site.spec.ts:8:5 › public pages: no horizontal overflow at every width › overflow @ 320 (8.3s)
+  ✓  363 [firefox] › e2e/site.spec.ts:8:5 › public pages: no horizontal overflow at every width › overflow @ 390 (8.0s)
+  ✓  364 [firefox] › e2e/site.spec.ts:8:5 › public pages: no horizontal overflow at every width › overflow @ 768 (8.2s)
+  ✓  307 [firefox] › e2e/runtime.spec.ts:79:1 › no third-party requests on any public route (fonts, scripts, images and data are same-origin) (15.7s)
+  ✓  366 [firefox] › e2e/site.spec.ts:8:5 › public pages: no horizontal overflow at every width › overflow @ 1440 (8.7s)
+  ✓  365 [firefox] › e2e/site.spec.ts:8:5 › public pages: no horizontal overflow at every width › overflow @ 1024 (8.8s)
+  ✓  367 [firefox] › e2e/site.spec.ts:8:5 › public pages: no horizontal overflow at every width › overflow @ 1920 (8.6s)
+  ✓  371 [firefox] › e2e/site.spec.ts:59:1 › home: S1 Play toggles by keyboard, Step and Reset work, nothing autoplays under reduced motion (2.2s)
+  ✓  372 [firefox] › e2e/site.spec.ts:83:1 › home: mobile menu opens, traps focus and returns it; the wide stage is replaced by the vertical trace and the step list at 390 (963ms)
+  ✓  305 [firefox] › e2e/runtime.spec.ts:45:1 › settled pages run no frame loop and no animation (23.2s)
+  ✓  373 [firefox] › e2e/site.spec.ts:99:5 › reduced motion on the new public pages › no running animation after load: / (1.1s)
+  ✓  374 [firefox] › e2e/site.spec.ts:99:5 › reduced motion on the new public pages › no running animation after load: /architecture (1.2s)
+  ✓  375 [firefox] › e2e/site.spec.ts:99:5 › reduced motion on the new public pages › no running animation after load: /docs (1.2s)
+  ✓  376 [firefox] › e2e/site.spec.ts:99:5 › reduced motion on the new public pages › no running animation after load: /docs/api (1.7s)
+  ✓  377 [firefox] › e2e/site.spec.ts:99:5 › reduced motion on the new public pages › no running animation after load: /changelog (1.4s)
+  ✓  370 [firefox] › e2e/site.spec.ts:36:1 › link checker: every internal link on every public page resolves, and every #fragment exists on its target (9.2s)
+  ✓  378 [firefox] › e2e/site.spec.ts:99:5 › reduced motion on the new public pages › no running animation after load: /demo (1.2s)
+  ✓  379 [firefox] › e2e/site.spec.ts:110:1 › no scroll hijacking: wheel scrolls the document by the native amount (1.4s)
+  ✓  380 [firefox] › e2e/site.spec.ts:122:3 › architecture and changelog › architecture: diagram has a title, description and the same facts as text; build status is stated (1.0s)
+  ✓  381 [firefox] › e2e/site.spec.ts:144:3 › architecture and changelog › changelog: only merged milestones, no invented version numbers or release dates (849ms)
+  ✓  384 [firefox] › e2e/static-public.spec.ts:10:3 › public routes are prerendered › build output lists every public route as static (3ms)
+  ✓  385 [firefox] › e2e/static-public.spec.ts:15:3 › public routes are prerendered › served as prerendered output with the static CSP (not a per-request nonce) (133ms)
+  ✓  386 [firefox] › e2e/view-transitions.spec.ts:21:1 › docs: a hub entry carries into the page title; the root is a cut; focus goes to main (1.3s)
+  ✓  383 [firefox] › e2e/site.spec.ts:170:1 › stale copy: no public page says the console or the Next.js server is unbuilt or in development (1.8s)
+  ✓  388 [firefox] › e2e/view-transitions.spec.ts:52:1 › demo: a screen change is a short crossfade inside the stage, with the header still (1.3s)
+  ✓  387 [firefox] › e2e/view-transitions.spec.ts:35:1 › reduced motion: transitions take no time (2.5s)
+  ✓  368 [firefox] › e2e/site.spec.ts:21:5 › public pages: axe at 390 and 1024 (the 320 and 1440 runs are in routes.spec) › axe @ 390 (18.7s)
+  ✓  382 [firefox] › e2e/site.spec.ts:159:1 › honesty: no testimonials, customer logos, uptime figures or 'live' demo labels on public pages (8.5s)
+  ✓  369 [firefox] › e2e/site.spec.ts:21:5 › public pages: axe at 390 and 1024 (the 320 and 1440 runs are in routes.spec) › axe @ 1024 (19.9s)
+
+
+  1) [firefox] › e2e/a11y-states.spec.ts:24:1 › console state: recorded rejections on ──────────────
+
+    Error: frame.evaluate: Page crashed
+
+       at helpers.ts:36
+
+      34 |
+      35 | export async function runAxe(page: Page, route: string, width: number): Promise<AxeRecord> {
+    > 36 |   const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+         |             ^
+      37 |   const count = (i: string) => r.violations.filter((v) => v.impact === i).length;
+      38 |   const rec: AxeRecord = {
+      39 |     route, width,
+        at AxeBuilder.runPartialRecursive (~/Documents/Clusterx/node_modules/.pnpm/@axe-core+playwright@4.14.0_playwright-core@1.65.1/node_modules/@axe-core/playwright/dist/index.mjs:285:34)
+        at AxeBuilder.analyze (~/Documents/Clusterx/node_modules/.pnpm/@axe-core+playwright@4.14.0_playwright-core@1.65.1/node_modules/@axe-core/playwright/dist/index.mjs:211:28)
+        at runAxe (~/Documents/Clusterx/apps/web/e2e/helpers.ts:36:13)
+        at ~/Documents/Clusterx/apps/web/e2e/a11y-states.spec.ts:31:9
+
+    Error Context: test-results/a11y-states-console-state-recorded-rejections-on-firefox/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/a11y-states-console-state-recorded-rejections-on-firefox/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/a11y-states-console-state-recorded-rejections-on-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [firefox] › e2e/console-jobs.spec.ts:47:3 › submit and run (operator) › API outcomes pass through the BFF unchanged: 201, 200 replay, 409 conflict, 422 fields, 413 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 429
+
+      60 |     expect((await c.json()).code).toBe("idempotency_conflict");
+      61 |     const d = await bff(page, "POST", "/jobs", { handler_name: "no.such", handler_version: 1, payload: {} });
+    > 62 |     expect(d.status()).toBe(422);
+         |                        ^
+      63 |     const dj = await d.json();
+      64 |     expect(dj.code).toBe("validation_failed");
+      65 |     expect(dj.details.fields[0].field).toBeTruthy();
+        at ~/Documents/Clusterx/apps/web/e2e/console-jobs.spec.ts:62:24
+
+    Error Context: test-results/console-jobs-submit-and-ru-9da30-409-conflict-422-fields-413-firefox/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/console-jobs-submit-and-ru-9da30-409-conflict-422-fields-413-firefox/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/console-jobs-submit-and-ru-9da30-409-conflict-422-fields-413-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [firefox] › e2e/a11y-states.spec.ts:24:1 › console state: recorded rejections on ───────────────
+    [firefox] › e2e/console-jobs.spec.ts:47:3 › submit and run (operator) › API outcomes pass through the BFF unchanged: 201, 200 replay, 409 conflict, 422 fields, 413 
+  98 skipped
+  288 passed (2.6m)
+ ELIFECYCLE  Command failed with exit code 1.
+exit 1

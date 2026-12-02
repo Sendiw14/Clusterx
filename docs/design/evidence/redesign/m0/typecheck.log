@@ -1,0 +1,6 @@
+
+> web@0.0.0 typecheck ~/Documents/Clusterx/apps/web
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully

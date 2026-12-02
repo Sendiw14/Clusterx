@@ -1,0 +1,14 @@
+
+ RUN  v5.1.1 ~/Documents/Clusterx/apps/web
+
+
+ Test Files  31 passed (31)
+      Tests  674 passed (674)
+   Start at  02:31:53
+   Duration  2.98s (environment 56%, setup 18%, tests 18%, import 6%, transform 2%)
+
+Environment  jsdom was created 31 times · 11.21s total, 56% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+exit 0
