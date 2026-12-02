@@ -4,6 +4,7 @@ import { Icon, KpiList, Region, StatusBadge, Timestamp, DataTable, ReasonChip, t
 import { useDataProvider } from "@/data/context";
 import type { JobSummary, MetricsOverview } from "@/data/provider";
 import { Load, reasonLabel } from "./common";
+import { StateBoard } from "./state-board";
 import { useResource } from "./use-resource";
 
 /** Counts and recent jobs follow every job or metrics hint (refetch only; hints carry no data). */
@@ -27,31 +28,25 @@ export function OverviewView({ jobLink, jobsHref, extra }: { jobLink: (j: JobSum
 
   return (
     <>
-      <Region title="Queue and workers" id="kpis">
+      <Region title="Jobs by state" id="kpis">
         <div style={{ padding: "var(--space-4)" }}>
           <Load res={overview} rows={2} label="Loading overview" errorHeading="The overview could not be loaded">
             {(o: MetricsOverview) => {
               const w = o.terminal_counts_window.days;
               return (
                 <>
+                  <StateBoard o={o} jobsHref={jobsHref ? (st) => `${jobsHref}?status=${st}&window=31d` : undefined} />
                   <KpiList
-                    label="Jobs and workers"
+                    label="Queue age and workers"
                     items={[
-                      { label: "Scheduled", value: o.jobs_by_status.scheduled },
-                      { label: "Queued", value: o.jobs_by_status.queued },
-                      { label: "Retry wait", value: o.jobs_by_status.retry_wait },
-                      { label: "Running", value: o.jobs_by_status.running },
-                      { label: "Oldest queued", value: age(o.oldest_queued_age_seconds) },
-                      { label: "Unschedulable", value: o.unschedulable_jobs, note: o.unschedulable_jobs ? <>Waiting with no eligible worker</> : undefined },
-                      { label: `Succeeded (${w} days)`, value: o.jobs_by_status.succeeded },
-                      { label: `Failed (${w} days)`, value: o.jobs_by_status.failed },
-                      { label: `Canceled (${w} days)`, value: o.jobs_by_status.canceled },
-                      { label: "Workers live", value: o.workers.live, icon: <Icon name="g-online" /> },
-                      { label: "Workers stale", value: o.workers.stale, icon: <Icon name="g-stale" /> },
-                      { label: "Workers draining", value: o.workers.draining, icon: <Icon name="g-draining" /> },
+                      { label: "Oldest queued", value: <span data-testid="fig-oldest">{age(o.oldest_queued_age_seconds)}</span> },
+                      { label: "Unschedulable", value: <span data-testid="fig-unschedulable">{o.unschedulable_jobs}</span>, note: o.unschedulable_jobs ? <>Waiting with no eligible worker</> : undefined },
+                      { label: "Workers live", value: <span data-testid="fig-live">{o.workers.live}</span>, icon: <Icon name="g-online" /> },
+                      { label: "Workers stale", value: <span data-testid="fig-stale">{o.workers.stale}</span>, icon: <Icon name="g-stale" /> },
+                      { label: "Workers draining", value: <span data-testid="fig-draining">{o.workers.draining}</span>, icon: <Icon name="g-draining" /> },
                     ]}
                   />
-                  <p className="meta" style={{ marginTop: "var(--space-3)" }}>As of <Timestamp value={o.as_of} />. Terminal counts cover the {w}-day retention window.</p>
+                  <p className="meta" style={{ marginTop: "var(--space-3)" }}>As of <Timestamp value={o.as_of} />. Terminal counts cover the {w}-day retention window. These are raw counts: the API defines no alerts or thresholds, and none is invented here.</p>
                 </>
               );
             }}

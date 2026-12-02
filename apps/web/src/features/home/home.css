@@ -1,0 +1,138 @@
+/* Home (brief 6.1). V1 composition approved at G1: type set against lanes that run off both edges. Tokens only. */
+
+/* 1. Hero and stage */
+.s1 .hero { padding: 0; }
+.hm-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: start; padding: clamp(16px, 3vh, 32px) var(--gutter) 0; max-inline-size: 1600px; margin-inline: auto; }
+.hm-main { grid-column: 1 / span 8; display: grid; gap: 14px; justify-items: start; }
+.hm-h1 { font-stretch: var(--wdth-display-xl); font-weight: var(--wght-display-xl); font-size: var(--text-display-xl); line-height: var(--leading-display-xl); letter-spacing: -0.025em; text-wrap: balance; }
+.hm-note { font-size: var(--text-ui); line-height: 1.45; color: var(--color-ink-2); max-inline-size: 40ch; margin-block-start: 4px; }
+.hm-note b { color: var(--color-ink); font-weight: 600; }
+.hm-lead { grid-column: 9 / span 4; font-size: 1.125rem; line-height: var(--leading-lead); font-weight: var(--wght-lead); }
+.hm-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+.hm-link { font-weight: 560; font-size: var(--text-ui); }
+/* The stage's verdict band tucks under the lead column and stays clear of the headline (checked at the climax). */
+.hm-stage-l { margin-block-start: calc(-0.55 * min(8.61vw, 137.8px)); }
+.hm-stage-m { margin-block-start: var(--space-5); }
+/* No tuck on the 880-unit stage: its verdict is wider than the space beside the calls to action (checked at the climax). */
+@media (max-height: 700px) and (min-width: 768px) {
+  .hm-stage-l { margin-block-start: calc(-0.85 * min(8.61vw, 137.8px)); }
+  .hm-grid { padding-block-start: 12px; }
+  .hm-main { gap: 10px; }
+}
+/* Pinned read-through: the stage stays under the header while the eight steps scroll past (set by ReadThrough). */
+.s1[data-pin] .hm-stage { position: sticky; top: var(--header-height); z-index: 2; background: var(--color-paper); padding-block-end: var(--space-3); }
+.s1[data-pin] .hm-stage .stage-cap { display: none; } /* the block in the reading band carries the same caption */
+.s1[data-pin] .step8-still { display: none; }
+
+/* 2. The eight steps */
+.read { padding: var(--space-9) var(--gutter) var(--space-8); }
+.read-in { max-inline-size: var(--measure); margin-inline: auto; }
+.read-intro { margin-block: var(--space-4) var(--space-7); color: var(--color-ink-2); }
+.read-end { margin-block-start: var(--space-7); font-size: var(--text-lead); line-height: var(--leading-lead); }
+.step8[aria-current="step"] .step8-h { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.step8-t { font-family: var(--font-mono); font-stretch: var(--wdth-code); font-size: var(--text-caption); font-weight: 400; color: var(--color-ink-2); }
+.step8-still { margin-block-start: var(--space-4); border-block: 1px solid var(--color-rule); padding-block: var(--space-2); overflow: hidden; }
+.step8-still .trace { inline-size: 100%; }
+
+/* 3. Move the late report */
+.late { padding: var(--space-9) var(--gutter); max-inline-size: 1600px; margin-inline: auto; border-block-start: 1px solid var(--color-rule); }
+.late-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: end; margin-block-end: var(--space-7); }
+.late-head .h2 { grid-column: 1 / span 7; }
+.late-assume { grid-column: 8 / span 5; font-size: var(--text-ui); color: var(--color-ink-2); }
+.late-fig .from-lg { clip-path: inset(-40px 0 -40px 0); }
+
+/* 4. Promises: a typographic ledger in two uneven columns of equal honesty */
+.ledger-sec { padding: var(--space-9) var(--gutter); max-inline-size: 1600px; margin-inline: auto; border-block-start: 1px solid var(--color-rule); }
+.ledger-h { max-inline-size: 18ch; margin-block-end: var(--space-7); }
+.ledger2 { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-7); }
+.ledger-col { font-stretch: var(--wdth-h3); font-weight: var(--wght-h3); font-size: var(--text-h3); padding-block-end: var(--space-3); border-block-end: 2px solid var(--color-ink); }
+.ledger-group { display: grid; grid-template-columns: 9rem minmax(0, 1fr); column-gap: var(--space-5); border-block-end: 1px solid var(--color-rule); padding-block: var(--space-4); }
+.ledger-g { font-size: var(--text-caption); font-weight: 600; color: var(--color-ink-2); padding-block-start: 0.3em; }
+.ledger-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.ledger2 > div > .ledger-list li { border-block-end: 1px solid var(--color-rule); padding-block: var(--space-4); }
+.ledger-group .ledger-list { gap: var(--space-3); }
+.ledger-list a { text-decoration-color: var(--color-rule); }
+.ledger-list a:hover { text-decoration-color: currentColor; }
+
+/* 5. Five layers, one authority: a flat cross-section */
+.layers-sec { padding: var(--space-9) var(--gutter); max-inline-size: 1600px; margin-inline: auto; border-block-start: 1px solid var(--color-rule); }
+.layers-head { display: grid; gap: var(--space-4); margin-block-end: var(--space-7); }
+.strata { list-style: none; margin: 0; padding: 0; border-block-start: 2px solid var(--color-ink); }
+.stratum { display: grid; grid-template-columns: 3rem minmax(9rem, 2fr) minmax(0, 5fr) minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--space-5); align-items: baseline; padding-block: var(--space-4); border-block-end: 1px solid var(--color-rule); }
+.stratum[data-boundary] { border-block-start: 3px double var(--color-ink); }
+.stratum-n { font-family: var(--font-mono); font-stretch: var(--wdth-code); font-size: var(--text-caption); color: var(--color-ink-2); }
+.stratum-name { font-stretch: var(--wdth-h3); font-weight: var(--wght-h3); font-size: 1.125rem; }
+.stratum-role { color: var(--color-ink); }
+.stratum-trust { font-size: var(--text-caption); font-weight: 600; }
+.stratum-ev { font-size: var(--text-caption); color: var(--color-ok); font-weight: 500; }
+.layers-more { margin-block-start: var(--space-5); }
+
+/* 7. Run it: code and checklist split, verified and not yet verified at equal weight */
+.run { padding: var(--space-9) var(--gutter); max-inline-size: 1600px; margin-inline: auto; border-block-start: 1px solid var(--color-rule); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-7); row-gap: var(--space-4); }
+.run-h, .run-lede { grid-column: 1 / -1; }
+.run-lede { margin-block-end: var(--space-5); }
+.run-code { min-inline-size: 0; }
+.run-check { display: grid; gap: var(--space-5); align-content: start; }
+.run-check > div { border-block-start: 2px solid var(--color-ink); padding-block-start: var(--space-3); }
+.run-k { font-stretch: var(--wdth-h3); font-weight: var(--wght-h3); font-size: 1.125rem; margin-block-end: var(--space-2); }
+
+/* 8. Questions: a quiet reading column with a lane navigator */
+.faq-sec { padding: var(--space-9) var(--gutter); max-inline-size: 1600px; margin-inline: auto; border-block-start: 1px solid var(--color-rule); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--space-7); align-items: start; }
+.faq-h { grid-column: 1 / -1; margin-block-end: var(--space-7); }
+.faq-nav { position: sticky; top: calc(var(--header-height) + var(--space-5)); border-inline-start: 1px solid var(--color-edge); }
+.faq-nav ol { list-style: none; margin: 0; padding: 0; display: grid; }
+.faq-nav a { display: block; padding: 6px 0 6px var(--space-4); font-size: var(--text-ui); text-decoration: none; color: var(--color-ink-2); }
+.faq-nav a:hover { color: var(--color-ink); text-decoration: underline; }
+.faq-col { max-inline-size: var(--measure); display: grid; gap: var(--space-7); }
+.faq-a { scroll-margin-top: calc(var(--header-height) + var(--space-4)); }
+.faq-a p { margin-block-start: var(--space-3); color: var(--color-ink-2); }
+
+/* 9. Close: very large type on open white */
+.close { padding: var(--space-10) var(--gutter) var(--space-9); max-inline-size: 1600px; margin-inline: auto; border-block-start: 1px solid var(--color-rule); display: grid; gap: var(--space-6); }
+.close-h { font-stretch: var(--wdth-display-xl); font-weight: var(--wght-display-xl); font-size: var(--text-display-xl); line-height: var(--leading-display-xl); letter-spacing: -0.025em; max-inline-size: 16ch; text-wrap: balance; }
+
+/* Tablets: the copy stacks above the stage; the lead gets the full measure. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hm-main, .hm-lead { grid-column: 1 / -1; }
+  .hm-lead { margin-block-start: var(--space-5); max-inline-size: 48ch; }
+}
+
+/* Phones: their own composition, never a shrunk desktop one. */
+@media (max-width: 767px) {
+  .hm-grid { display: block; padding: 12px var(--gutter) 10px; }
+  .hm-main { gap: 8px; }
+  .hm-h1 { font-size: 2.75rem; font-stretch: 112%; }
+  .hm-after { padding: var(--space-6) var(--gutter) 0; display: grid; gap: var(--space-4); }
+  .read { padding-block-start: var(--space-8); }
+  .late-head, .ledger2, .run, .faq-sec { display: block; }
+  .late-assume { margin-block-start: var(--space-3); }
+  .late-verdict { font-stretch: 75%; font-size: 2.6rem; }
+  .ledger2 > div + div { margin-block-start: var(--space-7); }
+  .ledger-group { grid-template-columns: 1fr; row-gap: var(--space-2); }
+  .stratum { grid-template-columns: 2rem minmax(0, 1fr); row-gap: var(--space-1); }
+  .stratum > :nth-child(n+3) { grid-column: 2; }
+  .run-check { margin-block-start: var(--space-6); }
+  .faq-nav { position: static; margin-block-end: var(--space-7); }
+  .close-h { font-size: 3rem; font-stretch: 100%; }
+}
+.hm-after .hm-lead { grid-column: auto; }
+/* The 880-unit stage would grow past 1.25x near 1279 px; it stays centered at 1100 px and its lanes still run off both edges. */
+.hm-stage-m .stage-plot, .hm-stage-m .stage-bar { max-inline-size: 1100px; }
+/* The 320-unit late still draws at 1:1 on a 320 px phone by reaching into the page gutter. */
+
+/* 6. Inspect a real run: the A-11 capture with margin notes. On wide screens the notes sit in a right gutter, level with
+   what they describe, and each leader runs only across the empty gutter to the image edge. Below that, a plain list. */
+.real { padding: var(--space-9) var(--gutter); max-inline-size: 1600px; margin-inline: auto; border-block-start: 1px solid var(--color-rule); }
+.real-head { display: grid; gap: var(--space-4); margin-block-end: var(--space-7); }
+.real-fig { display: grid; gap: var(--space-5); }
+.real-img img { display: block; inline-size: 100%; block-size: auto; border: 1px solid var(--color-rule); }
+.real-notes { margin: 0; padding-inline-start: 1.25rem; display: grid; gap: var(--space-3); font-size: var(--text-caption); color: var(--color-ink-2); }
+@media (min-width: 1024px) {
+  .real-fig { grid-template-columns: minmax(0, 1fr) 15rem; column-gap: var(--space-7); }
+  .real-img { grid-column: 1; grid-row: 1; }
+  .real-notes { grid-column: 2; grid-row: 1; position: relative; list-style: none; padding: 0; display: block; }
+  .real-notes li { position: absolute; inset-inline: 0; top: var(--y); transform: translateY(-0.7em); }
+  .real-notes li::before { content: ""; position: absolute; inset-inline-end: calc(100% + 0.5rem); top: 0.7em; inline-size: calc(var(--space-7) - 0.5rem); border-block-start: 1px solid var(--color-ink-2); }
+  .real-fig figcaption { grid-column: 1 / -1; }
+}
+@media (max-width: 1023px) { .real-notes .real-wide { display: none; } }

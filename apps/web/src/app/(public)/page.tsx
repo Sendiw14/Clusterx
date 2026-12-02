@@ -1,153 +1,192 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
+import { withShare } from "@/lib/share";
 import Link from "next/link";
-import { ButtonLink, CodeBlock, Notice, Reveal } from "@clusterx/ui";
-import { Atlas } from "@/features/atlas";
+import { ButtonLink, CodeBlock } from "@clusterx/ui";
+import { TraceStage, TraceStepStill, TraceStillSourceCanonical } from "@/features/trace/stage";
+import { STAGE_MEDIUM, TALL_NARROW } from "@/features/trace/model/geometry";
+import { TraceSteps } from "@/features/trace/text/steps";
+import { ReadThrough } from "@/features/trace/controls/read-through";
+import { LateReport } from "@/features/trace/late/late-report";
 import { HOME_QUICKSTART, VERIFICATION } from "@/content/commands";
-import { CONSOLE_CAPTURE } from "@/content/console-capture";
-import "@/features/home.css";
+import { FAQ, LAYERS, NON_PROMISES, PROMISES } from "@/features/home/content";
+import { CONSOLE_CAPTURE as C } from "@/content/console-capture";
+import "@/features/trace/trace.css";
+import "@/features/home/home.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withShare({
   title: "Jobs that outlive their workers",
   description: "CLUSTERX runs every job at least once. Leases and fencing keep a returning worker from overwriting what happened while it was gone.",
-};
+}, "home", "/");
+
+const LEAD = "CLUSTERX is an open-source, self-hosted job engine that runs every job at least once. Leases and fencing keep a worker that vanished, and then came back, from overwriting what happened while it was gone.";
+
+/** Margin notes for row 6; `y` is the height on the 16:10 crop that each note sits level with. */
+const REAL_NOTES: { y: string; text: string; /** Only the wide picture shows it. */ wide?: boolean }[] = [
+  { y: "11%", text: "The outcome in one sentence, built from the job's own fields." },
+  { y: "28%", text: "Recorded events and a lane for each attempt on one time axis. The cross is where attempt 1 failed." },
+  { y: "70%", text: "Payload in and result out, exactly as the API returned them.", wide: true },
+  { y: "88%", text: "Attempt 1 failed with planned_failure, marked retryable; the job had attempts left, so it was retried." },
+];
+
+function Note() {
+  return <p className="hm-note"><b>At-least-once, not exactly-once.</b> A handler can run twice, so make side effects idempotent.</p>;
+}
+function Ctas() {
+  return (
+    <div className="hm-ctas">
+      <ButtonLink href="/docs/quickstart" size="lg">Read the quickstart</ButtonLink>
+      <Link className="hm-link" href="/demo">Explore the demo</Link>
+    </div>
+  );
+}
 
 export default function HomePage() {
   return (
     <>
-      <section className="hero" aria-labelledby="hero-h">
-        <div className="wrap hero-grid">
-          <div className="hero-in">
-            <p className="eyebrow" style={{ "--i": 0 } as React.CSSProperties}>Open-source distributed job engine · self-hosted</p>
-            <h1 id="hero-h" className="display" style={{ "--i": 1, marginTop: "var(--space-5)" } as React.CSSProperties}>Jobs that outlive their <em>workers.</em></h1>
-            <p className="lede" style={{ "--i": 2 } as React.CSSProperties}>CLUSTERX runs every job at least once. Leases and fencing make sure a worker that vanished, and then came back, cannot overwrite what happened while it was gone.</p>
-            <div className="cta-row" style={{ "--i": 3 } as React.CSSProperties}>
-              <ButtonLink href="/demo" variant="primary" size="lg">Explore the demo</ButtonLink>
-              <ButtonLink href="/docs/quickstart" size="lg">Read the quickstart</ButtonLink>
+      {/* 1 and 2: the hero, the stage and the eight steps share one block so the stage can stay pinned while the steps scroll. */}
+      <div id="s1" className="s1">
+        <section className="hero" aria-labelledby="hero-h">
+          <div className="hm-grid">
+            <div className="hm-main">
+              <h1 id="hero-h" className="hm-h1">Jobs that outlive their workers.</h1>
+              <Note />
+              <div className="only-wide"><Ctas /></div>
             </div>
-            <p className="hero-note" style={{ "--i": 3 } as React.CSSProperties}>At-least-once, not exactly-once: a handler can run twice, so side effects need to be idempotent. The engine guarantees only that the database never records a stale result.</p>
+            <p className="hm-lead only-wide">{LEAD}</p>
           </div>
-          <figure className="plate hero-rise" style={{ margin: 0 }}>
-            <div className="plate-h"><span>Fig. 1 · one job, two workers</span><span>Illustrative, scripted</span></div>
-            <div className="tbl-wrap" role="region" tabIndex={0} aria-label="Scripted example ledger">
-              <table className="ledger">
-                <caption className="sr-only">Ledger of the scripted example: time, event, resulting status</caption>
-                <thead><tr><th scope="col">Time</th><th scope="col">Event</th><th scope="col">Status</th></tr></thead>
-                <tbody>
-                  <tr><td>t+00.0 s</td><td>admit <span className="who">· committed</span></td><td>queued</td></tr>
-                  <tr><td>t+00.4 s</td><td>claim, lease gen 1 <span className="who">· worker A</span></td><td>running</td></tr>
-                  <tr><td>t+42.4 s</td><td>lease expired</td><td>retry_wait</td></tr>
-                  <tr><td>t+44.9 s</td><td>claim, lease gen 2 <span className="who">· worker B</span></td><td>running</td></tr>
-                  <tr><td>t+46.1 s</td><td>result committed</td><td>succeeded</td></tr>
-                  <tr className="rej"><td>t+53.7 s</td><td>late report from worker A <span className="who">· rejected</span></td><td>succeeded <span className="who">(unchanged)</span></td></tr>
-                </tbody>
-              </table>
-            </div>
-            <figcaption className="plate-f">Worker A went silent, B finished the job, and A&apos;s late report was fenced off. The handler ran twice; the record is still single and coherent.</figcaption>
-          </figure>
+        </section>
+        {/* One stage per size so figure text never renders under 13 px: 1440 units from 1280 px, 880 from 768 px, tall 358 from 390 px, tall 320 below. */}
+        <div className="hm-stage hm-stage-l only-xl" data-pin-stage=""><TraceStage o="wide" id="home-l" /></div>
+        <div className="hm-stage hm-stage-m only-md" data-pin-stage=""><TraceStage o="wide" id="home-m" {...STAGE_MEDIUM} /></div>
+        <div className="tall-std"><TraceStage o="tall" id="home-t" /></div>
+        <div className="tall-narrow"><TraceStage o="tall" id="home-n" {...TALL_NARROW} /></div>
+        <div className="hm-after only-tall">
+          <p className="hm-lead">{LEAD}</p>
+          <Ctas />
         </div>
-        <div className="wrap" aria-hidden="true"><hr className="tick-rule" style={{ marginTop: "var(--space-7)" }} /></div>
+
+        <section className="read" aria-labelledby="steps-h">
+          <div className="read-in">
+            <h2 id="steps-h" className="h2">The eight steps</h2>
+            <p className="read-intro">The run above, one moment at a time: what PostgreSQL records and what your handler has to do. The recovery path is covered by tests, and a real worker kill was run locally (a benchmark and an independent audit drill), not on a reference host.</p>
+            <TraceStillSourceCanonical />
+            <TraceSteps still={(n) => <TraceStepStill step={n} />} />
+            <ReadThrough scope="s1" />
+            <p className="read-end">In this scripted run the handler ran twice, but only one result was committed. Fencing protects the record, not the outside world: read <Link href="/docs/reliability#side-effect-caveats">the side-effect caveats</Link> and make your handlers idempotent.</p>
+          </div>
+        </section>
+      </div>
+
+      {/* 3: Move the late report */}
+      <section className="late" aria-labelledby="late-h">
+        <div className="late-head">
+          <h2 id="late-h" className="h2">Move the late report</h2>
+          <p className="late-assume">Assumptions: worker A was cut off, not restarted; its credential is still valid; the job&apos;s hard deadline has not passed. Had the deadline passed while attempt 1 was still open, the answer would be <code>deadline_exceeded</code>.</p>
+        </div>
+        <LateReport />
       </section>
 
-      <section className="section" aria-labelledby="atlas-h" style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <Reveal className="sec-h"><p className="eyebrow">The Execution Atlas</p><h2 id="atlas-h" className="h2">Follow one job through a worker failure.</h2><p className="lede">Eight steps, scripted and deterministic. Nothing on this diagram is live telemetry; the real console draws the same shapes from persisted state.</p></Reveal>
-          <Atlas />
-        </div>
-      </section>
-
-      <section className="section alt" aria-labelledby="pill-h">
-        <div className="wrap">
-          <Reveal className="sec-h"><p className="eyebrow">Three things it does</p><h2 id="pill-h" className="h2">Small surface. Stated guarantees.</h2></Reveal>
-          <Reveal className="pillars">
-            <article><p className="no">01 / Admission</p><h3>Acknowledged means committed.</h3><p>A job gets a success response only after its transaction commits in PostgreSQL. A coordinator restart does not lose acknowledged work.</p><p className="proof">POST /jobs → 201 after commit</p></article>
-            <article><p className="no">02 / Execution</p><h3>Leases and fencing.</h3><p>Every claim creates an attempt and a lease generation in one transaction. Reports from a stale attempt, generation, or revoked credential are refused.</p><p className="proof">attempt + generation + incarnation</p></article>
-            <article><p className="no">03 / Inspection</p><h3>Every attempt is on the record.</h3><p>Jobs, attempts, events and workers are read from the database over the REST API. The operator console renders them live. It signs in with GitHub through a server-side session, so the browser never holds an API token; the demo shows the same screens on fixture data.</p><p className="proof">GET /jobs/&#123;id&#125;/attempts</p></article>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="arch-h">
-        <div className="wrap">
-          <Reveal className="sec-h"><p className="eyebrow">Architecture</p><h2 id="arch-h" className="h2">One coordinator, one database, workers that pull.</h2><p className="lede">Workers never touch the database. They ask the coordinator for work and report back over authenticated gRPC.</p></Reveal>
-          <Reveal as="ol" className="arch" >
-            <li><p className="tier">Layer 1</p><h3>Browser</h3><p>Console and public site over HTTPS. Holds no API or worker tokens.</p><span className="trust">session cookie only</span><span className="stat" data-s="ok">Implemented, tested in Chromium</span></li>
-            <li><p className="tier">Layer 2</p><h3>Next.js server</h3><p>Human sessions and the server-side proxy. Signs short-lived service assertions.</p><span className="trust">trust boundary</span><span className="stat" data-s="ok">Implemented, tested against a mock GitHub</span></li>
-            <li><p className="tier">Layer 3</p><h3>Go coordinator</h3><p>REST, gRPC, scheduler and authorization on every call.</p><span className="trust">enforces roles</span><span className="stat" data-s="ok">Implemented, tested</span></li>
-            <li><p className="tier">Layer 4</p><h3>PostgreSQL</h3><p>The only authoritative store for jobs, attempts, leases and events.</p><span className="trust">single source of truth</span><span className="stat" data-s="ok">Implemented, tested</span></li>
-            <li><p className="tier">Layer 5</p><h3>Workers</h3><p>Trusted, precompiled handlers. Pull work, renew leases, report results.</p><span className="trust">credential per worker</span><span className="stat" data-s="ok">Implemented, tested</span></li>
-          </Reveal>
-          <p style={{ marginTop: "var(--space-4)" }}><Link href="/architecture">Read the full architecture, trade-offs and failure domains</Link></p>
-        </div>
-      </section>
-
-      <section className="section alt" aria-labelledby="story-h">
-        <div className="wrap story">
-          <Reveal className="sec-h" style={{ marginBottom: 0 }}><p className="eyebrow">The worker-failure story</p><h2 id="story-h" className="h2">What happens when a worker dies mid-job.</h2><p className="lede">The same scripted example as the Atlas, in plain terms: no retry is hidden, no result is overwritten. The recovery path is covered by tests, and a real worker kill was run locally (a benchmark and an independent audit drill), not on a reference host.</p></Reveal>
-          <Reveal as="ol" className="timeline">
-            <li><span className="t">t+00 s</span><p><strong>Claimed.</strong> Worker A holds attempt 1 under a lease. The default is 30 s and it is configurable.</p></li>
-            <li data-kind="warn"><span className="t">t+42 s</span><p><strong>Lease expires.</strong> The database clock decides, not the worker. Attempt 1 counts against the job&apos;s budget.</p></li>
-            <li><span className="t">t+44 s</span><p><strong>Retried.</strong> With budget left the job goes back to the queue; worker B claims attempt 2.</p></li>
-            <li data-kind="ok"><span className="t">t+46 s</span><p><strong>Committed.</strong> Worker B&apos;s result is recorded with its attempt and generation.</p></li>
-            <li data-kind="bad"><span className="t">t+53 s</span><p><strong>Rejected.</strong> Worker A reports late. The result is refused and a diagnostic event is kept. The job still says succeeded.</p></li>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="prev-h">
-        <div className="wrap">
-          <Reveal className="sec-h"><p className="eyebrow">Console</p><h2 id="prev-h" className="h2">Open a job and see every attempt.</h2></Reveal>
-          <Reveal as="figure" className="preview" style={{ margin: 0 }}>
-            <div className="preview-bar"><span>{CONSOLE_CAPTURE.route}</span><span>real capture, {CONSOLE_CAPTURE.date}, commit {CONSOLE_CAPTURE.commit}</span></div>
-            <div className="preview-in">
-              {/* eslint-disable-next-line @next/next/no-img-element -- a fixed static capture; no optimizer needed */}
-              <img src={CONSOLE_CAPTURE.file} width={CONSOLE_CAPTURE.width} height={CONSOLE_CAPTURE.height} alt="Screenshot of the console jobs list on live data: succeeded, failed, running and retry-wait jobs from the three example handlers, each with its status, handler, priority, creation time and attempts." loading="lazy" decoding="async" style={{ width: "100%", height: "auto", display: "block" }} />
-            </div>
-            <figcaption className="plate-f" style={{ background: "var(--color-white)" }}>A screenshot of the real console, not a mock-up: taken on {CONSOLE_CAPTURE.date} from commit <span className="mono">{CONSOLE_CAPTURE.commit}</span> against a local stack (PostgreSQL 18, the control plane and one worker running the three example handlers). Job IDs and times are from that run. The <Link href="/demo">demo</Link> shows the same views on labelled fixture data.</figcaption>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="section alt" aria-labelledby="qs-h">
-        <div className="wrap stack-grid">
-          <Reveal><p className="eyebrow">Quickstart</p><h2 id="qs-h" className="h2" style={{ marginTop: "var(--space-4)" }}>Three workers on your machine.</h2><p className="lede" style={{ marginTop: "var(--space-4)" }}>A local development stack: PostgreSQL, the coordinator and three example workers. It is not a production setup, and it does not include the web console yet.</p></Reveal>
-          <Reveal style={{ maxWidth: "48rem" }}>
-            <CodeBlock code={HOME_QUICKSTART} language="Shell" label="Quickstart commands" />
-            <div style={{ marginTop: "var(--space-4)", display: "grid", gap: "var(--space-3)" }}>
-              <Notice variant="success" lead="Verified." className="qs-notice" role="none">{VERIFICATION.verified}</Notice>
-              <Notice variant="warning" lead="Not yet verified." className="qs-notice" role="none">{VERIFICATION.open}</Notice>
-            </div>
-            <p style={{ marginTop: "var(--space-4)" }}><Link href="/docs/quickstart">Full quickstart, with what each step does</Link></p>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="faq-h">
-        <div className="wrap stack-grid">
-          <Reveal><p className="eyebrow">Limitations and questions</p><h2 id="faq-h" className="h2" style={{ marginTop: "var(--space-4)" }}>What it does not promise.</h2></Reveal>
-          <Reveal className="faq" style={{ maxWidth: "48rem" }}>
-            <details><summary>Is processing exactly-once?</summary><p>No. Execution is at-least-once. If a worker loses its lease while a handler is still running, the handler may run again on another worker. The database only records a result from the current attempt, so make external side effects idempotent.</p></details>
-            <details><summary>Can the engine stop a handler that ignores cancellation?</summary><p>No. Deadlines and cancellation are cooperative: they stop the engine from accepting results, not a goroutine from running. Handlers should honor their context.</p></details>
-            <details><summary>What if the coordinator goes down?</summary><p>There is one coordinator. While it is down, no new claims or reports happen; workers must not assume a lease still holds. Processing resumes from PostgreSQL when it returns. This is a single-coordinator design, not a high-availability one.</p></details>
-            <details><summary>Is job order strict FIFO?</summary><p>No. Eligible jobs are claimed by priority, due time and creation time, but concurrent claimers can see rows out of strict order.</p></details>
-            <details><summary>Does fencing stop a stale handler from running?</summary><p>No. Fencing protects what the database records. It cannot unrun a handler, so an outdated worker may still cause external side effects until it notices it lost its lease.</p></details>
-            <details><summary>How long are results and logs kept?</summary><p>Results are limited to 128 KiB and are never truncated; larger ones fail the job. Attempt log tails are limited to 16 KiB and terminal jobs and history are removed by a retention pass: log tails after 7 days, terminal jobs after 30. Those are proposed values. The production example runs a pass every hour (shown in a local proof); the local Compose stack runs one only if you schedule its optional retention service.</p></details>
-            <details><summary>Can low-priority jobs starve?</summary><p>Yes. Claiming is by priority, so sustained priority 9 load can keep priority 0 jobs waiting. It is monitored, not prevented, and fairness is not a promise.</p></details>
-            <details><summary>How fast is it?</summary><p>Measured once on a developer VM (Apple M4 host, 4 vCPU Docker VM): about 115 to 280 jobs per second for one to five workers on a 1,000-job mix. That is not a capacity claim or a promise; no objective is frozen. See Reliability for the table and its limits.</p></details>
-            <details><summary>Does the demo show real data?</summary><p>No. The public demo is seeded fixture data in your browser, with no connection to a running system. The real engine runs locally with Docker Compose.</p></details>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="cta-band" aria-labelledby="cta-h">
-        <div className="wrap" style={{ display: "grid", gap: "var(--space-5)" }}>
-          <h2 id="cta-h" className="h2">Run it, break a worker, read the record.</h2>
-          <div className="cta-row" style={{ marginTop: 0 }}>
-            <ButtonLink href="/docs/quickstart" variant="primary" size="lg">Quickstart</ButtonLink>
-            <ButtonLink href="/architecture" size="lg">Read the architecture</ButtonLink>
+      {/* 4: promises and non-promises */}
+      <section className="ledger-sec" aria-labelledby="prom-h">
+        <h2 id="prom-h" className="h2 ledger-h">What it promises, and what it does not</h2>
+        <div className="ledger2">
+          <div>
+            <h3 className="ledger-col">Promises</h3>
+            {PROMISES.map((g) => (
+              <div key={g.group} className="ledger-group">
+                <h4 className="ledger-g">{g.group}</h4>
+                <ul className="ledger-list">
+                  {g.lines.map((l) => <li key={l.text}><Link href={l.href}>{l.text}</Link></li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div>
+            <h3 className="ledger-col">Does not promise</h3>
+            <ul className="ledger-list">
+              {NON_PROMISES.map((l) => <li key={l.text}><Link href={l.href}>{l.text}</Link></li>)}
+            </ul>
           </div>
         </div>
       </section>
-      
+
+      {/* 5: five layers, one authority (a still, flat cross-section) */}
+      <section className="layers-sec" aria-labelledby="layers-h">
+        <div className="layers-head">
+          <h2 id="layers-h" className="h2">Five layers, one authority</h2>
+          <p className="lede">PostgreSQL decides. Workers never touch it: they ask the coordinator for work and report back over authenticated gRPC.</p>
+        </div>
+        <ol className="strata">
+          {LAYERS.map((l) => (
+            <li key={l.name} className="stratum" data-boundary={l.boundary ? "" : undefined}>
+              <span className="stratum-n">{l.n}</span>
+              <h3 className="stratum-name">{l.name}</h3>
+              <p className="stratum-role">{l.role}</p>
+              <p className="stratum-trust">{l.trust}</p>
+              <p className="stratum-ev">{l.evidence}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="layers-more"><Link href="/architecture">Read the full architecture, trade-offs and failure domains</Link></p>
+      </section>
+
+      {/* 6: Inspect a real run: a real A-11 capture with margin notes. Leaders run in the gutter only, so they cross no text. */}
+      <section className="real" aria-labelledby="real-h">
+        <div className="real-head">
+          <h2 id="real-h" className="h2">Inspect a real run</h2>
+          <p className="lede">One job, as the console shows it: it failed on its first attempt, waited, and succeeded on the second. Nothing here is scripted.</p>
+        </div>
+        <figure className="real-fig" aria-labelledby="real-cap">
+          <picture className="real-img">
+            <source media="(min-width: 1024px)" srcSet={C.crops.wide.file} width={C.crops.wide.width} height={C.crops.wide.height} />
+            <source media="(min-width: 600px)" srcSet={C.crops.medium.file} width={C.crops.medium.width} height={C.crops.medium.height} />
+            <img src={C.crops.tall.file} width={C.crops.tall.width} height={C.crops.tall.height} loading="lazy" decoding="async"
+              alt="The CLUSTERX job page for a fail_n_times job marked Succeeded. Its sentence reads: Succeeded on attempt 2. Attempt 1 failed. A trace shows the record lane and one lane per attempt; attempt 1 ends in a cross after 3 ms. Below, attempt 1 lists error code planned_failure, retryable." />
+          </picture>
+          <ol className="real-notes">
+            {REAL_NOTES.map((n) => <li key={n.y} className={n.wide ? "real-wide" : undefined} style={{ "--y": n.y } as CSSProperties}>{n.text}</li>)}
+          </ol>
+          <figcaption id="real-cap" className="caption">
+            A real capture of <code>{C.route}</code> from a local stack, {C.date}, commit <code>{C.commit}</code> {C.commitNote}. {C.seed}
+          </figcaption>
+        </figure>
+        <p className="layers-more"><Link href="/demo">Open the same views in the demo, with scripted data</Link></p>
+      </section>
+
+      {/* 7: Run it */}
+      <section className="run" aria-labelledby="run-h">
+        <h2 id="run-h" className="h2 run-h">Run it</h2>
+        <p className="lede run-lede">A local development stack: PostgreSQL, the coordinator and three example workers. It is not a production setup, and it does not include the web console yet.</p>
+        <div className="run-code"><CodeBlock code={HOME_QUICKSTART} language="Shell" label="Quickstart commands" /></div>
+        <div className="run-check">
+          <div><h3 className="run-k">Verified</h3><p>{VERIFICATION.verified}</p></div>
+          <div><h3 className="run-k">Not yet verified</h3><p>{VERIFICATION.open}</p></div>
+          <p><Link href="/docs/quickstart">Full quickstart, with what each step does</Link></p>
+        </div>
+      </section>
+
+      {/* 8: questions, readable without script */}
+      <section className="faq-sec" aria-labelledby="faq-h">
+        <h2 id="faq-h" className="h2 faq-h">Questions</h2>
+        <nav className="faq-nav" aria-label="Questions">
+          <ol>{FAQ.map((q) => <li key={q.id}><a href={`#${q.id}`}>{q.q}</a></li>)}</ol>
+        </nav>
+        <div className="faq-col">
+          {FAQ.map((q) => (
+            <article key={q.id} id={q.id} className="faq-a">
+              <h3 className="h3">{q.q}</h3>
+              <p>{q.a}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* 9: close */}
+      <section className="close" aria-labelledby="close-h">
+        <h2 id="close-h" className="close-h">Run it, break a worker, read the record.</h2>
+        <Ctas />
+      </section>
     </>
   );
 }

@@ -1,12 +1,11 @@
-/* Login route styles, ported from docs/design/prototypes/_src/login.html (M2). */
-@layer components {
-
-.login{min-height:calc(100dvh - 8rem);display:grid;place-items:start center;padding:var(--space-8) var(--grid-margin) var(--space-9)}
-.login-card{width:100%;max-width:27rem}
-.login h1{font-family:var(--font-display);font-weight:400;font-size:var(--text-step-3);letter-spacing:var(--tracking-display);line-height:1.1;margin:var(--space-4) 0 var(--space-3)}
-.gh-btn{width:100%;min-height:3rem;font-size:var(--text-ui-lg)}
-.panel{margin-bottom:var(--space-5)}
-.fine-list{list-style:none;display:grid;gap:var(--space-2);margin-top:var(--space-5);padding-top:var(--space-5);border-top:1px solid var(--color-line);font-size:var(--text-ui-md);color:var(--color-ink-2)}
-.reqid{font-family:var(--font-mono);font-size:var(--text-ui-sm)}
-
-}
+/* /login, Gate (brief 6.6): a calm panel beside one still trace stopped at moment 3. Tokens only. */
+.login { display: grid; grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: var(--space-9); align-items: start; padding-block: var(--space-8) var(--space-9); }
+.login-card { inline-size: 100%; }
+.login h1 { font-stretch: var(--wdth-display); font-weight: var(--wght-display); font-size: var(--text-h2); line-height: var(--leading-h2); letter-spacing: -0.015em; margin: 0 0 var(--space-4); }
+.gh-btn { inline-size: 100%; min-block-size: 3rem; font-size: 1rem; }
+.panel { margin-block-end: var(--space-5); }
+.fine-list { list-style: none; padding: var(--space-5) 0 0; margin: var(--space-5) 0 0; display: grid; gap: var(--space-2); border-block-start: 1px solid var(--color-rule); font-size: var(--text-ui); color: var(--color-ink-2); }
+.reqid { font-family: var(--font-mono); font-size: var(--text-caption); }
+.login-plate { margin: 0; justify-self: center; }
+/* Side by side only where the 358-unit still fits at 1:1; below, it follows the panel. */
+@media (max-width: 1023px) { .login { grid-template-columns: minmax(0, 1fr); gap: var(--space-7); } .login-plate { justify-self: start; } }

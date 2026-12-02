@@ -24,6 +24,7 @@ Authorization is decided by the control plane on **every** request. The web inte
 | Job `payload`, `result`, `error_message` | Visible | Masked |
 | Attempt `error_message`, `log_tail` | Visible | Masked |
 | Worker `hostname` | Visible | Masked |
+| Audit event `details` | Visible | Masked (viewers see privileged events only) |
 | Credential secrets and hashes | Never returned after creation | Never |
 
 ## Human sign-in (built, M6)

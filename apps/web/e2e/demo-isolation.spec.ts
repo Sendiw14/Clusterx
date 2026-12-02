@@ -52,6 +52,7 @@ test("banner on every demo screen, nothing says Live, no mutation controls, synt
   const screen = page.getByRole("group", { name: "Demo screen" });
   for (const name of ["Overview", "Jobs", "Workers", "Recovery replay", "Config"]) {
     await screen.getByRole("button", { name }).click();
+    await expect(page.locator("#demo-screen-h")).toHaveText(`Demo: ${name === "Config" ? "Configuration" : name}`); // the screen change is a transition: wait until this screen is the one checked
     await expect(banner).toBeVisible();
     await expect(banner).toContainText("not live");
     await expect(banner.getByRole("button")).toHaveCount(0); // not dismissible
@@ -62,6 +63,8 @@ test("banner on every demo screen, nothing says Live, no mutation controls, synt
   }
   await expect(page.getByText("Demo data", { exact: true })).toBeVisible();
   await screen.getByRole("button", { name: "Jobs" }).click();
+  await expect(page.locator("#demo-screen-h")).toHaveText("Demo: Jobs");
+  await expect(page.getByRole("button", { name: "demo-job-0002" }).first()).toBeVisible();
   const ids = await page.locator("button.mono, a.mono, span.mono").allTextContents();
   const jobIds = ids.filter((t) => /job/.test(t));
   expect(jobIds.length).toBeGreaterThan(3);
@@ -151,4 +154,69 @@ test("failed job shows its retry lineage and the link works both ways", async ({
   await page.getByRole("button", { name: "demo-job-0013" }).first().click();
   await expect(page.locator("dt", { hasText: "Retried from" })).toBeVisible();
   await expect(page.getByRole("button", { name: "demo-job-0003" }).first()).toBeVisible();
+});
+
+test("recovery replay deck: lease on one worker at a time, the scripted step names job_terminal, one screen at 1440 x 900", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/demo", { waitUntil: "networkidle" });
+  await page.getByRole("group", { name: "Demo screen" }).getByRole("button", { name: "Recovery replay" }).click();
+  const step = page.getByRole("button", { name: "Step", exact: true });
+  const holders: string[] = [];
+  while (await step.isEnabled()) {
+    await step.click();
+    const held = await page.locator(".deck-ro[data-lease] dt").allTextContents();
+    expect(held.length, "never both workers").toBeLessThanOrEqual(1);
+    holders.push(held[0] ?? "-");
+  }
+  expect(holders.join(",")).toBe("-,Worker A,-,-,Worker B,-,-");
+  await expect(page.getByRole("status").filter({ hasText: "job_terminal" })).toBeVisible();
+  const deck = (await page.locator(".deck").boundingBox())!;
+  await page.locator(".deck").scrollIntoViewIfNeeded();
+  expect(deck.height, "transport, readouts, caption and timeline share one screen").toBeLessThanOrEqual(900 - 64);
+});
+
+test("recovery replay on a phone: readouts two by two above the caption, transport above the timeline, nothing pinned", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/demo", { waitUntil: "networkidle" });
+  await page.getByRole("group", { name: "Demo screen" }).getByRole("button", { name: "Recovery replay" }).click();
+  await page.getByRole("button", { name: "Show all" }).click();
+  const box = async (sel: string) => (await page.locator(sel).first().boundingBox())!;
+  const ro = await page.locator(".deck-ro").evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y)]; }));
+  expect(new Set(ro.map((r) => r[0])).size, "two columns").toBe(2);
+  expect(new Set(ro.map((r) => r[1])).size, "two rows").toBe(2);
+  const [state, cap, transport, timeline] = [await box(".deck-state"), await box(".deck-cap"), await box(".deck-transport"), await box(".deck-timeline")];
+  expect(state.y + state.height).toBeLessThanOrEqual(cap.y);
+  expect(transport.y + transport.height).toBeLessThanOrEqual(timeline.y);
+  const pinned = await page.locator(".deck *").evaluateAll((els) => els.filter((e) => ["fixed", "sticky"].includes(getComputedStyle(e).position)).length);
+  expect(pinned).toBe(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test("replay scrubber (P1): a native range on the same step value, with step text; the trace marks the current event and never the scripted step", async ({ page }) => {
+  await page.goto("/demo", { waitUntil: "networkidle" });
+  await page.getByRole("group", { name: "Demo screen" }).getByRole("button", { name: "Recovery replay" }).click();
+  const scrub = page.getByRole("slider", { name: "Position" });
+  await expect(scrub).toHaveAttribute("aria-valuetext", "Step 0 of 7: not started");
+  await scrub.focus();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  await expect(scrub).toHaveAttribute("aria-valuetext", "Step 2 of 7: Claimed by worker A");
+  await expect(page.getByText("Step 2 of 7: Claimed by worker A")).toBeVisible();
+  await expect(page.locator(".deck-trace [data-hl]")).toHaveAttribute("data-item", "v2");
+  await page.getByRole("button", { name: "Step", exact: true }).click(); // buttons and scrubber share one value
+  await expect(scrub).toHaveValue("3");
+  await page.keyboard.press("End");
+  await scrub.press("End");
+  await expect(scrub).toHaveAttribute("aria-valuetext", "Step 7 of 7: Late report from worker A: rejected");
+  await expect(page.locator(".deck-trace [data-hl]")).toHaveCount(0);
+  await expect(page.locator(".deck-trace figcaption")).toContainText("not drawn here");
+  await expect(page.locator(".deck-trace [data-item^=v]")).toHaveCount(6);
+});
+
+test("demo config: the timing figure is styled (its band is not the browser's default black fill)", async ({ page }) => {
+  await page.goto("/demo", { waitUntil: "networkidle" });
+  await page.getByRole("group", { name: "Demo screen" }).getByRole("button", { name: "Config" }).click();
+  const band = page.locator(".sig-band").first();
+  await expect(band).toBeVisible();
+  expect(await band.evaluate((e) => getComputedStyle(e).fill)).not.toBe("rgb(0, 0, 0)");
 });

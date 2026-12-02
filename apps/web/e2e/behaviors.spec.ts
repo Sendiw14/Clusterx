@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { openConsole } from "./console";
-import { activate, animationsDone, clipboardContext, readClipboard, runAxe, watchConsole } from "./helpers";
+import { activate, animationsDone, clipboardContext, readClipboard, runAxe, watchConsole, tabKey } from "./helpers";
 
 test.describe("navigation and overlays", () => {
   test("public mobile menu: opens, traps focus, Esc closes, focus returns to the button", async ({ page }) => {
@@ -68,8 +68,9 @@ test.describe("navigation and overlays", () => {
 
   test("focus ring is visible on a keyboard-focused link", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
-    await page.keyboard.press("Tab");
-    await page.keyboard.press("Tab");
+    await page.keyboard.press(tabKey());
+    await page.keyboard.press(tabKey());
+    expect(await page.evaluate(() => document.activeElement?.tagName)).toBe("A");
     const outline = await page.evaluate(() => { const s = getComputedStyle(document.activeElement as Element); return { w: s.outlineWidth, st: s.outlineStyle }; });
     expect(outline.st).toBe("solid");
     expect(parseFloat(outline.w)).toBeGreaterThanOrEqual(2);
@@ -88,22 +89,26 @@ test.describe("home", () => {
     expect(text).not.toMatch(/(provides?|offers?|guarantees?|supports?) (exactly[- ]once|high availability|automatic failover)/i);
   });
 
-  test("Atlas: labelled illustrative, no Live label, keyboard Step reaches 8 of 8 and Reset returns", async ({ browser }) => {
+  // Replaces the Atlas check (M4, test-changes.md): the same assertions on the S1 stage that took its place.
+  test("S1 stage: labelled illustrative, no Live label, keyboard Step reaches 8 of 8 and Reset returns", async ({ browser }) => {
     const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
     const p = await ctx.newPage();
     await p.goto("/", { waitUntil: "networkidle" });
-    await expect(p.getByText("Illustrative, scripted").first()).toBeVisible();
-    const step = p.getByRole("button", { name: "Step", exact: true });
+    const stage = p.locator("#s1 .stage:visible").first();
+    await expect(stage.locator(".stage-label")).toBeVisible();
+    await expect(stage.locator(".stage-label")).toContainText("Illustrative, scripted");
+    const step = stage.getByRole("button", { name: "Step", exact: true });
+    await step.focus();
     for (let i = 1; i <= 8; i++) {
-      await step.click();
-      await expect(p.getByText(`Step ${i} of 8`).first()).toBeVisible();
+      await p.keyboard.press("Enter");
+      await expect(stage.getByText(`Step ${i} of 8`)).toBeVisible();
     }
-    await expect(p.getByRole("list").filter({ hasText: "Fence" }).locator("li[aria-current=step]")).toContainText("Fence");
-    await p.getByRole("button", { name: "Reset" }).click();
-    await expect(p.getByText("Step 0 of 8").first()).toBeVisible();
-    const play = p.getByRole("button", { name: "Play" });
+    await expect(p.locator(".steps8 li[aria-current=step]")).toContainText("Fence");
+    await stage.getByRole("button", { name: "Reset" }).click();
+    await expect(stage.getByText("Step 0 of 8")).toBeVisible();
+    const play = stage.getByRole("button", { name: "Play" });
     await expect(play).toHaveAttribute("aria-pressed", "false");
-    const live = await p.locator("#atlas, .atlas-card").first().evaluate((el) => /\blive\b/i.test(el.textContent ?? "") && !/not live telemetry|nothing on this diagram/i.test(el.textContent ?? ""));
+    const live = await stage.evaluate((el) => /\blive\b/i.test(el.textContent ?? ""));
     expect(live).toBe(false);
     await ctx.close();
   });
@@ -202,7 +207,9 @@ test.describe("console states and filters", () => {
     await page.setViewportSize({ width: 320, height: 800 });
     await openConsole(page, "operator", "/app/jobs");
     await page.waitForLoadState("networkidle");
-    for (const l of ["Status", "Handler", "Priority at least"]) await expect(page.getByLabel(l)).toBeVisible();
+    // M6: on phones the filters sit behind a closed "Filters" disclosure; one tap (or Enter) must reach every one.
+    await page.locator(".fdrawer > summary").press("Enter");
+    for (const l of ["Status", "Handler", "Priority at least"]) await expect(page.getByLabel(l, { exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Failed (dead-letter)" })).toBeVisible();
     const o = await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
     expect(o).toBe(true);
@@ -225,11 +232,17 @@ test.describe("login and BFF", () => {
     await expect(page.locator(".notice[role=alert]")).toContainText("disabled");
     await page.goto("/login?reason=signed_out", { waitUntil: "networkidle" });
     await expect(page.getByRole("status").filter({ hasText: "signed out" })).toBeVisible();
+    // M5 (test-changes.md): the scripted still's label "Illustrative, scripted" contains "script", so the substring check
+    // became a stricter one: with a hostile query the page text is exactly the plain page's text, so nothing is echoed.
+    await page.goto("/login", { waitUntil: "networkidle" });
+    const plain = await page.locator("main").innerText();
     await page.goto("/login?reason=%3Cscript%3Ealert(1)%3C/script%3E&error=evil", { waitUntil: "networkidle" });
     await expect(page.locator(".notice[role=alert]")).toHaveCount(0);
     const visible = await page.locator("main").innerText();
+    expect(visible).toBe(plain);
     expect(visible).not.toContain("evil");
-    expect(visible).not.toContain("script");
+    expect(visible).not.toContain("<script");
+    expect(visible).not.toContain("alert(1)");
     await page.goto("/login?error=upstream_auth", { waitUntil: "networkidle" });
     await expect(page.locator(".notice[role=alert]")).toContainText("could not reach its own API");
     expect(page.url()).toContain("/login"); // never a login redirect for assertion faults

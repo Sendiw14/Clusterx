@@ -19,45 +19,41 @@ const lin = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 
 const lum = (h) => { const n = parseInt(h.slice(1), 16); return 0.2126 * lin(n >> 16) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255); };
 const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 
-const LIGHT = ['color-white', 'color-canvas', 'color-panel'];
+// Worldline roles (brief section 4). Every pair the interface actually uses.
+const LIGHT = ['color-paper', 'color-chart'];
+const TINTS = ['color-signal-tint', 'color-ok-tint', 'color-hold-tint', 'color-fault-tint', 'color-idle-tint'];
 const rows = []; // {kind, fg, bg, need, required, note}
 const add = (kind, fg, bgs, need, note = '', required = true) => bgs.forEach((bg) => rows.push({ kind, fg, bg, need, required, note }));
 
 // Text (AA 4.5:1)
-add('text', 'color-ink', LIGHT, 4.5, 'primary text');
-add('text', 'color-ink-2', LIGHT, 4.5, 'secondary text');
-add('text', 'color-ink-3', LIGHT, 4.5, 'tertiary/meta text');
-add('text', 'color-accent', [...LIGHT, 'color-accent-tint'], 4.5, 'links, accent text');
-add('text', 'color-accent-ink', [...LIGHT, 'color-accent-tint'], 4.5, 'hover/active links, chips');
-add('text', 'color-success-ink', [...LIGHT, 'color-success-tint'], 4.5, 'success text, chips');
-add('text', 'color-warning-ink', [...LIGHT, 'color-warning-tint'], 4.5, 'warning text, chips');
-add('text', 'color-danger-ink', [...LIGHT, 'color-danger-tint'], 4.5, 'danger text, chips');
-add('text', 'color-danger', ['color-white', 'color-canvas', 'color-danger-tint'], 4.5, 'danger as text only where listed (white, canvas, tint)');
-add('text', 'color-ink', ['color-accent-tint', 'color-success-tint', 'color-warning-tint', 'color-danger-tint'], 4.5, 'body text on tints');
-add('text', 'color-ink-2', ['color-accent-tint', 'color-success-tint', 'color-warning-tint', 'color-danger-tint'], 4.5, 'secondary text on tints');
-add('text', 'color-white', ['color-accent', 'color-accent-ink', 'color-danger', 'color-ink'], 4.5, 'text on filled buttons');
-for (const c of ['code-ink', 'code-mute', 'code-key', 'code-str', 'code-num', 'code-err'].map((x) => 'color-' + x)) add('text', c, ['color-code-bg'], 4.5, 'code block syntax');
+add('text', 'color-ink', [...LIGHT, ...TINTS], 4.5, 'primary text, also on every tint (status pills, notices, lease band)');
+add('text', 'color-ink-2', [...LIGHT, ...TINTS], 4.5, 'secondary text');
+add('text', 'color-ink-3', [...LIGHT, 'color-idle-tint'], 4.5, 'lightest text; idle states');
+add('text', 'color-signal-ink', ['color-paper', 'color-chart', 'color-signal-tint'], 4.5, 'text that refers to the lease');
+add('text', 'color-ok', ['color-paper', 'color-chart', 'color-ok-tint'], 4.5, 'succeeded, online');
+add('text', 'color-hold', ['color-paper', 'color-chart', 'color-hold-tint'], 4.5, 'retry wait, stale, draining');
+add('text', 'color-fault', ['color-paper', 'color-chart', 'color-fault-tint'], 4.5, 'failed, rejected, revoked; the verdict');
+add('text', 'color-on-ink', ['color-ink', 'color-fault'], 4.5, 'text on filled buttons (primary, destructive)');
+add('text', 'color-ink', ['color-signal'], 4.5, 'ink on signal (only if ever needed)');
 
 // Non-text (3:1)
-add('non-text', 'color-line-strong', LIGHT, 3, 'control boundary');
-add('non-text', 'color-focus', LIGHT, 3, 'focus ring');
-add('non-text', 'color-focus-on-dark', ['color-code-bg'], 3, 'focus ring on code block');
-for (const c of ['color-success', 'color-warning', 'color-danger', 'color-neutral', 'color-accent']) add('non-text', c, ['color-white', 'color-canvas'], 3, 'status glyph / chart line');
-add('non-text', 'color-success', ['color-success-tint'], 3, 'glyph on its tint');
-add('non-text', 'color-warning', ['color-warning-tint'], 3, 'glyph on its tint');
-add('non-text', 'color-danger', ['color-danger-tint'], 3, 'glyph on its tint');
-add('non-text', 'color-neutral', ['color-panel'], 3, 'glyph on panel');
-add('non-text', 'color-accent', ['color-accent-tint'], 3, 'glyph on its tint');
-add('non-text', 'color-ink-2', ['color-white'], 3, 'chart axis / tick');
+add('non-text', 'color-edge', LIGHT, 3, 'control borders, trace lanes');
+add('non-text', 'color-focus', [...LIGHT, ...TINTS], 3, 'focus outline');
+add('non-text', 'color-on-ink', ['color-ink'], 3, 'inner focus ring on ink fills');
+add('non-text', 'color-signal', LIGHT, 3, 'lease stroke, mark');
+for (const c of ['color-ok', 'color-hold', 'color-fault', 'color-ink-3']) add('non-text', c, LIGHT, 3, 'status glyph, chart line');
+add('non-text', 'color-ok', ['color-ok-tint'], 3, 'glyph on its tint');
+add('non-text', 'color-hold', ['color-hold-tint'], 3, 'glyph on its tint');
+add('non-text', 'color-fault', ['color-fault-tint'], 3, 'glyph on its tint');
+add('non-text', 'color-ink-3', ['color-idle-tint'], 3, 'idle glyph on its tint');
 
 // Documented rejections: measured, deliberately NOT used for the stated purpose.
 const rej = [];
 const rejectPair = (fg, bg, need, why) => rej.push({ fg, bg, need, why });
-rejectPair('color-success', 'color-white', 4.5, 'starting token fails as text; use color-success-ink for text, base only for glyphs/bars');
-rejectPair('color-warning', 'color-white', 4.5, 'starting token fails as text; use color-warning-ink for text, base only for glyphs/bars');
-rejectPair('color-neutral', 'color-panel', 4.5, 'fails as text on panel; neutral state text uses color-ink-2');
-rejectPair('color-ink-disabled', 'color-white', 4.5, 'disabled controls only; WCAG 1.4.3 exempts inactive components, state also stated in text');
-rejectPair('color-line', 'color-white', 3, 'decorative divider only; never the sole boundary of an input or button');
+rejectPair('color-signal', 'color-paper', 4.5, 'orange is graphics only; text about the lease uses color-signal-ink');
+rejectPair('color-on-ink', 'color-signal', 4.5, 'white on orange fails; nothing sets text on signal');
+rejectPair('color-rule', 'color-paper', 3, 'decorative divider only; never the only edge of a control');
+rejectPair('color-signal', 'color-signal-tint', 3, 'orange glyph on its own tint is 2.96: the running pill sits on paper with an edge border instead');
 
 const f = (n) => n.toFixed(2);
 const out = [];

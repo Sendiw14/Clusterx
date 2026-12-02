@@ -1,0 +1,124 @@
+/* Docs figures (asset A-10) and the docs reading system additions (brief 6.4). Tokens only. */
+.docs-article figure { margin-block: var(--space-6); }
+
+/* Two signals: two tracks, one axis, never touching. */
+.sig { display: grid; gap: var(--space-4); position: relative; padding-block-end: var(--space-6); }
+.sig-row { display: grid; grid-template-columns: minmax(8rem, 2fr) minmax(0, 5fr); gap: var(--space-4); align-items: end; }
+.sig-row svg { inline-size: 100%; block-size: 44px; overflow: visible; }
+.sig-k { font-weight: 650; display: grid; line-height: 1.3; }
+.sig-k span { font-weight: 400; font-size: var(--text-caption); color: var(--color-ink-2); }
+.sig .sig-base { stroke: var(--color-edge); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.sig .sig-beat { stroke: var(--color-ink-2); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.sig .sig-band { fill: var(--trace-band); }
+.sig .sig-lease { stroke: var(--trace-lease); stroke-width: 4; vector-effect: non-scaling-stroke; }
+.sig .sig-renew { stroke: var(--color-ink-3); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.sig-axis { list-style: none; margin: 0; padding: 0; position: relative; block-size: 1.25rem; margin-inline-start: calc((100% - var(--space-4)) * 2 / 7 + var(--space-4)); font-family: var(--font-mono); font-stretch: var(--wdth-code); font-size: var(--text-caption); color: var(--color-ink-2); }
+.sig-axis li { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.sig-axis li:first-child { transform: none; }
+.sig-axis li:last-child { transform: translateX(-100%); }
+.sig figcaption { color: var(--color-ink-2); font-size: var(--text-ui); }
+
+/* Deployment plan: two zones that differ in border, fill and label (never dashes). */
+.plan { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-4); }
+.plan-zone { padding: var(--space-4); display: grid; gap: var(--space-3); align-content: start; }
+.plan-zone[data-zone="verified"] { border: 2px solid var(--color-ink); background: var(--color-paper); }
+.plan-zone[data-zone="unverified"] { border: 6px double var(--color-edge); background: var(--color-chart); }
+.plan-zl { font-stretch: var(--wdth-h3); font-weight: var(--wght-h3); font-size: var(--text-h3); }
+.plan-zone[data-zone="unverified"] .plan-zl::before { content: "\00D7\00A0"; }
+.plan-host { border-block-start: 1px solid var(--color-rule); padding-block-start: var(--space-3); }
+.plan-h { font-weight: 650; display: grid; }
+.plan-h span { font-weight: 400; font-size: var(--text-caption); color: var(--color-ink-2); }
+.plan ul { margin: var(--space-2) 0 0; padding-inline-start: 1.1rem; display: grid; gap: var(--space-1); font-size: var(--text-ui); list-style: square; }
+.plan figcaption { grid-column: 1 / -1; color: var(--color-ink-2); font-size: var(--text-ui); }
+
+/* Reliability field guide */
+.guide-list { list-style: none; padding: 0 !important; display: grid; gap: var(--space-8); margin-block-start: var(--space-5); }
+.guide-case { scroll-margin-top: calc(var(--header-height) + var(--space-4)); border-block-start: 2px solid var(--color-ink); padding-block-start: var(--space-4); display: grid; gap: var(--space-4); }
+.guide-case h4 { margin: 0 !important; font-stretch: var(--wdth-h3); font-weight: var(--wght-h3); font-size: var(--text-h3); }
+.guide-case dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-1) var(--space-4); margin: var(--space-3) 0 0; font-size: var(--text-ui); }
+.guide-case dt { color: var(--color-ink-2); font-weight: 500; }
+.guide-case dd { margin: 0; }
+.guide-fig { margin: 0 !important; }
+
+/* The five late answers on concepts#fencing */
+.doc-late .late-stills { gap: var(--space-7); }
+.doc-late .late-code { font-size: 1.5rem; }
+
+/* Quickstart runbook: the numbered steps run down a rail (honest numbering: they are a sequence). */
+.docs-article[data-doc="/docs/quickstart"] .doc-h[data-step] { padding-inline-start: 3rem; border-block-start: 0; }
+.docs-article[data-doc="/docs/quickstart"] .doc-h[data-step]::before { content: attr(data-step); position: absolute; inset-inline-start: 0; top: 0.1em; inline-size: 2rem; block-size: 2rem; display: grid; place-items: center; border: 2px solid var(--color-ink); border-radius: 50%; font-family: var(--font-mono); font-stretch: var(--wdth-code); font-size: var(--text-ui); font-weight: 500; background: var(--color-paper); }
+.docs-article[data-doc="/docs/quickstart"] .step-body { border-inline-start: 2px solid var(--color-ink); margin-inline-start: calc(1rem - 1px); padding-inline-start: calc(2rem - 1px); }
+
+@media (max-width: 767px) {
+  .sig-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+  .sig-axis { margin-inline-start: 0; }
+  .plan { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Docs hub: the lifecycle map with pinned pages, the list (the real navigation) and the "running it safely" shelf. */
+.docs-hub { max-inline-size: none; }
+.docs-hub > p, .docs-hub > .doc-callout, .docs-hub > ul { max-inline-size: var(--measure); }
+.hub-search { font-size: var(--text-lead); }
+.hub-search kbd { font-family: var(--font-mono); border: 1px solid var(--color-ink); border-radius: var(--radius-control); padding: 0 .35em; }
+.docs-map { margin-block: var(--space-6) var(--space-7); }
+.map-stage { position: relative; }
+.map-wide { display: none; }
+.map-tall .map-stage { max-inline-size: 300px; }
+.map-pins { list-style: none; margin: 0; padding: 0 !important; position: absolute; inset: 0; pointer-events: none; }
+.map-pins li { position: absolute; transform: translateX(-50%); margin: 0 !important; }
+.map-pins a { pointer-events: auto; display: inline-block; white-space: nowrap; font-size: var(--text-caption); font-weight: 600; background: var(--color-paper); border: 1px solid var(--color-ink); padding: 2px 8px; text-decoration: none; color: var(--color-ink); }
+.map-pins a:hover { text-decoration: underline; }
+@media (min-width: 1440px) { .map-wide { display: block; } .map-tall { display: none; } .map-wide .map-stage { max-inline-size: 940px; } }
+.hub-list { list-style: none; padding: 0 !important; display: grid; gap: 0; margin: 0; }
+.hub-list li { border-block-end: 1px solid var(--color-rule); padding-block: var(--space-3); margin: 0 !important; display: grid; gap: var(--space-1); }
+.hub-list a { font-stretch: var(--wdth-h3); font-weight: var(--wght-h3); font-size: var(--text-h3); color: var(--color-ink); text-decoration: none; }
+.hub-list a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.hub-list p { margin: 0 !important; color: var(--color-ink-2); }
+.hub-shelf { border: 2px solid var(--color-ink); padding-inline: var(--space-4) !important; }
+.hub-shelf li:last-child { border-block-end: 0; }
+
+/* API reference sheet: the endpoint index, and each contract beside its examples on wide screens. */
+.docs-article[data-doc="/docs/api"] { max-inline-size: none; }
+.docs-article[data-doc="/docs/api"] > :is(p, ul, ol, .doc-callout, .doc-h, .otp-details) { max-inline-size: var(--measure); }
+.api-index { border: 2px solid var(--color-ink); padding: var(--space-3) var(--space-4); margin-block: var(--space-4) var(--space-6); }
+.api-index summary { cursor: pointer; font-weight: 650; min-block-size: var(--target-touch); display: flex; align-items: center; gap: var(--space-3); }
+.api-index summary span { font-weight: 400; font-size: var(--text-caption); color: var(--color-ink-2); }
+.api-filter { display: grid; gap: var(--space-1); margin-block: var(--space-3); max-inline-size: 28rem; font-size: var(--text-ui); font-weight: 500; }
+.api-filter input { min-block-size: var(--control-height); border: 1px solid var(--color-edge); border-radius: var(--radius-control); padding: 0 var(--space-3); font: inherit; font-weight: 400; }
+.api-count { min-block-size: 1.4em; font-size: var(--text-caption); color: var(--color-ink-2); margin: 0 !important; }
+.api-index ul { list-style: none; padding: 0 !important; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr)); gap: 0 var(--space-5); }
+.api-index li { display: grid; gap: 2px; padding-block: var(--space-2); border-block-end: 1px solid var(--color-rule); margin: 0 !important; }
+.api-index li, .api-index a { min-inline-size: 0; overflow-wrap: anywhere; }
+.api-index a { text-decoration: none; display: inline-flex; gap: var(--space-2); align-items: baseline; }
+.api-index a:hover code { text-decoration: underline; }
+.api-sum { font-size: var(--text-caption); color: var(--color-ink-2); }
+.op-grid { display: grid; gap: var(--space-4); }
+.op-contract, .op-examples { min-inline-size: 0; }
+@media (min-width: 1280px) { .op-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-6); align-items: start; } .op-examples { position: sticky; top: calc(var(--header-height) + var(--space-4)); } }
+
+/* Concepts, Glossary map: quick links to every term; beside the terms (from 1440 px) a trace that highlights what the
+   term in view names. Highlighting is a cut; marks not named step back. */
+.gloss-links ul { list-style: none; padding: 0 !important; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: var(--space-3) 0 var(--space-5); }
+.gloss-links li { margin: 0 !important; }
+.gloss-links a { display: inline-flex; min-block-size: var(--target-min); align-items: center; font-weight: 500; }
+.gloss { display: none; }
+.docs-side-col { align-self: stretch; min-inline-size: 0; }
+@media (min-width: 1440px) {
+  .docs-cols[data-aside] { grid-template-columns: minmax(0, 1fr) 380px; }
+  .gloss { display: grid; gap: var(--space-2); align-self: start; }
+  .gloss[data-pin] { position: sticky; top: calc(var(--header-height) + var(--space-4)); }
+  /* The navigator stays at the top of the column; the figure below it pins while the terms scroll. */
+  .docs-cols[data-aside] .docs-side-col .otp { position: static; max-height: none; margin-block-end: var(--space-6); }
+}
+.gloss-label { font-size: var(--text-caption); color: var(--color-ink-2); border-block-start: 2px solid var(--color-ink); padding-block-start: var(--space-2); }
+.gloss-term { display: grid; gap: 2px; min-block-size: 3.2em; }
+.gloss-name { font-weight: 650; }
+.gloss-note { font-size: var(--text-caption); color: var(--color-ink-2); }
+.gloss .gloss-fig { max-inline-size: 358px; }
+.gloss[data-term] svg.trace :is(.past > *, .labels text, .lanes line) { opacity: 0.22; }
+.gloss[data-term] svg.trace .lanes line { opacity: 1; }
+.gloss[data-term] svg.trace [data-hl] { opacity: 1 !important; }
+.gloss[data-term] svg.trace text[data-hl] { font-weight: 700; }
+.gloss[data-empty] svg.trace :is(.past > *, .labels text) { opacity: 0.22; }
+.hub-search-field { max-inline-size: 28rem; margin-block: var(--space-4); }
+@media (min-width: 1024px) { .hub-search-field { display: none; } }

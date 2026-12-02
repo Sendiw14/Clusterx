@@ -76,7 +76,7 @@ export function ErrorState({ error, onRetry, blocking = false, extra, heading }:
   const c = ERROR_COPY[error.code] ?? ERROR_COPY.internal!;
   return (
     <div className="empty" data-testid="error-state" data-error-code={error.code} role={blocking ? "alert" : undefined}>
-      <Icon name="i-alert" size="md" className="text-danger" />
+      <Icon name="i-alert" size="md" className="text-fault" />
       <h3>{heading ?? c.title}</h3>
       <p>{c.body}</p>
       <p className="mono meta">

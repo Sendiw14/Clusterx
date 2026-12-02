@@ -20,6 +20,9 @@ test.describe("workers", () => {
     // An idle drained worker may deregister within a second or two (SDK drain), so either state proves the drain took effect.
     await expect(page.locator(".status", { hasText: /Draining|Deregistered/ }).first()).toBeVisible();
     await expect(page.getByRole("button", { name: "Drain worker" })).toHaveCount(0);
+    // W4: the drain request is filed under the worker and appears in its audit list after a reload.
+    await page.reload();
+    await expect(page.getByRole("list", { name: "Audit events for this worker, newest first" })).toContainText(/drain/i);
 
     // Draining again is idempotent in the API (202, original deadline kept), or 409 worker_deregistered once the idle worker has left.
     const id = page.url().split("/").pop()!;
@@ -37,6 +40,8 @@ test.describe("workers", () => {
     await expect(page.locator(".masked").first()).toBeVisible();
     await expect(page.getByRole("button", { name: "Drain worker" })).toHaveCount(0);
     await expect(page.getByText("Draining needs the operator role")).toBeVisible();
+    // W4 for a viewer: privileged events only; this worker has none, and the wording says why the list is empty.
+    await expect(page.getByTestId("worker-audit-empty")).toHaveText("No privileged events visible to your role.");
     expect((await bff(page, "POST", `/workers/${page.url().split("/").pop()}/drain`, {})).status()).toBe(403);
   });
 

@@ -179,7 +179,7 @@ export function ConsoleShell({ role, login, live, liveDetail, banner, lookup, on
           </div>
         </aside>
         <div className="shell-main">
-          <header className="top">
+          <header className="top" style={{ viewTransitionName: "site-header" }}>
             <Button size="sm" className="menu-btn" icon="i-menu" aria-haspopup="dialog" aria-expanded={drawer} onClick={() => setDrawer(true)}>Menu</Button>
             <Breadcrumbs pathname={pathname} />
             <span className="grow" />

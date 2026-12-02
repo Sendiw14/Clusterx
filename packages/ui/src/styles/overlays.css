@@ -1,0 +1,12 @@
+/* Overlays: dialog, drawer, command dialog, popovers. Radius 10 px and the only shadows in the system. */
+dialog{border:1px solid var(--color-ink);border-radius:var(--radius-overlay);box-shadow:var(--shadow-overlay);padding:0;max-width:min(32rem,calc(100vw - 2rem));width:100%;color:var(--color-ink);background:var(--color-paper)}
+dialog::backdrop{background:var(--backdrop)}
+dialog[open]{animation:dlg var(--duration-overlay-in) var(--ease-out)}
+@keyframes dlg{from{opacity:0;transform:translateY(6px)}}
+.dlg-h{padding:var(--space-5) var(--space-5) 0}.dlg-h h2{font-stretch:var(--wdth-h3);font-size:var(--text-h3)}
+.dlg-b{padding:var(--space-3) var(--space-5);display:grid;gap:var(--space-3)}
+.dlg-f{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--space-2);padding:var(--space-3) var(--space-5) var(--space-5)}
+dialog.drawer{margin:0 auto 0 0;height:100dvh;max-height:100dvh;max-width:min(22rem,calc(100vw - 3rem));border-radius:0;border-width:0 1px 0 0}
+dialog.drawer[open]{animation:drawer var(--duration-overlay-in) var(--ease-out)}
+@keyframes drawer{from{transform:translateX(-16px);opacity:0}}
+dialog.cmd{margin-top:10vh}

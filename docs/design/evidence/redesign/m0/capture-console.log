@@ -1,0 +1,13 @@
+[e2e] building control plane and worker (go build)
+[e2e] PostgreSQL cluster /var/folders/4j/0g_7910n5f941d6vcd91vngm0000gn/T/clusterx-e2e-pg on 55440
+[e2e] control plane
+[e2e] mock OAuth on 19300 (client e2e-client-id)
+
+Running 4 tests using 4 workers
+
+  ✓  2 [chromium] › e2e/redesign-capture.spec.ts:83:5 › redesign-capture @ 390 › console viewer @ 390 (1.7s)
+  ✓  1 [chromium] › e2e/redesign-capture.spec.ts:83:5 › redesign-capture @ 1440 › console viewer @ 1440 (1.7s)
+  ✓  3 [chromium] › e2e/redesign-capture.spec.ts:60:5 › redesign-capture @ 390 › console routes @ 390 (19.4s)
+  ✓  4 [chromium] › e2e/redesign-capture.spec.ts:60:5 › redesign-capture @ 1440 › console routes @ 1440 (19.4s)
+
+  4 passed (27.0s)

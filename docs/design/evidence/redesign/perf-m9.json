@@ -1,0 +1,86 @@
+{
+  "label": "m9",
+  "url": "/",
+  "runs": 3,
+  "cpuSlowdown": 4,
+  "1440x789": {
+    "median": {
+      "lcpMs": 132,
+      "cls": 0,
+      "longTaskMs": 4,
+      "htmlBytes": 53505,
+      "scriptBytes": 193251,
+      "fontBytes": 128596,
+      "cssBytes": 26280
+    },
+    "samples": [
+      {
+        "lcpMs": 232,
+        "cls": 0,
+        "longTaskMs": 21,
+        "htmlBytes": 53505,
+        "scriptBytes": 193251,
+        "fontBytes": 128596,
+        "cssBytes": 26280
+      },
+      {
+        "lcpMs": 132,
+        "cls": 0,
+        "longTaskMs": 3,
+        "htmlBytes": 53505,
+        "scriptBytes": 193251,
+        "fontBytes": 128596,
+        "cssBytes": 26280
+      },
+      {
+        "lcpMs": 132,
+        "cls": 0,
+        "longTaskMs": 4,
+        "htmlBytes": 53505,
+        "scriptBytes": 193251,
+        "fontBytes": 128596,
+        "cssBytes": 26280
+      }
+    ]
+  },
+  "390x664": {
+    "median": {
+      "lcpMs": 160,
+      "cls": 0,
+      "longTaskMs": 4,
+      "htmlBytes": 53505,
+      "scriptBytes": 154574,
+      "fontBytes": 128596,
+      "cssBytes": 18036
+    },
+    "samples": [
+      {
+        "lcpMs": 132,
+        "cls": 0,
+        "longTaskMs": 4,
+        "htmlBytes": 53505,
+        "scriptBytes": 154574,
+        "fontBytes": 128596,
+        "cssBytes": 18036
+      },
+      {
+        "lcpMs": 160,
+        "cls": 0,
+        "longTaskMs": 4,
+        "htmlBytes": 53505,
+        "scriptBytes": 154574,
+        "fontBytes": 128596,
+        "cssBytes": 18036
+      },
+      {
+        "lcpMs": 192,
+        "cls": 0,
+        "longTaskMs": 6,
+        "htmlBytes": 53505,
+        "scriptBytes": 154574,
+        "fontBytes": 128596,
+        "cssBytes": 18036
+      }
+    ]
+  }
+}

@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon, Notice, type NoticeVariant } from "@clusterx/ui";
+import { TallStill } from "@/features/trace/figure";
+import { CANONICAL } from "@/features/trace/model/canonical";
+import { OfflineNotice } from "@/features/offline-notice";
+import "@/features/trace/trace.css";
 import "@/features/login.css";
 
 export const metadata: Metadata = { title: "Sign in", robots: { index: false, follow: false } };
@@ -31,11 +35,11 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const next = nextRaw && nextRaw.startsWith("/app") && nextRaw.length <= 512 ? nextRaw : undefined;
 
   return (
-    <div className="login">
+    <div className="login frame">
       <div className="login-card">
-        <p className="eyebrow">Console access</p>
         <h1>Sign in to the console</h1>
         {outcome ? <div className="panel"><Notice variant={outcome.variant} lead={outcome.lead} role={outcome.role} icon={outcome.icon}>{outcome.text}</Notice></div> : null}
+        <OfflineNotice />
         {!disabled ? <p className="muted">Sign in with the GitHub account an operator approved. CLUSTERX has no passwords and no shared accounts.</p> : null}
         {!disabled ? (
           <div style={{ marginTop: "var(--space-5)" }}>
@@ -50,6 +54,12 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <li><Link href="/docs/security">How access and roles work</Link></li>
         </ul>
       </div>
+      {/* Gate plate: one still trace stopped at moment 3, a healthy lease at rest. Decorative beside the panel. */}
+      <figure className="login-plate" aria-label="Illustrative, scripted: worker A holds a healthy lease">
+        <TallStill run={CANONICAL} step={3} id="login-t" title="A healthy lease at rest" desc="Illustrative, scripted. Worker A holds attempt 1 under lease generation 1 and has just renewed its lease." className="tall-wide-enough" />
+        <TallStill run={CANONICAL} step={3} id="login-n" title="A healthy lease at rest" desc="Illustrative, scripted. Worker A holds attempt 1 under lease generation 1 and has just renewed its lease." className="tall-narrow" narrow />
+        <figcaption className="caption">Illustrative, scripted. A healthy lease at rest.</figcaption>
+      </figure>
     </div>
   );
 }

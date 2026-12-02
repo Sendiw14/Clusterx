@@ -1,0 +1,5 @@
+
+> web@0.0.0 lint ~/Documents/Clusterx/apps/web
+> eslint .
+
+exit 0

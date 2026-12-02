@@ -1,0 +1,28 @@
+┌─────────────────────┬────────────────────────────────────────────────────────┐
+│ critical            │ cross-spawn: Command injection on Windows when         │
+│                     │ spawning batch files                                   │
+├─────────────────────┼────────────────────────────────────────────────────────┤
+│ Package             │ cross-spawn                                            │
+├─────────────────────┼────────────────────────────────────────────────────────┤
+│ Vulnerable versions │ >=7.0.0 <7.1.0                                         │
+├─────────────────────┼────────────────────────────────────────────────────────┤
+│ Patched versions    │ >=7.1.0                                                │
+├─────────────────────┼────────────────────────────────────────────────────────┤
+│ Paths               │ apps/web > eslint@9.39.5 > cross-spawn@7.0.6           │
+│                     │                                                        │
+│                     │ apps/web > eslint-config-next@16.4.6 >                 │
+│                     │ @next/eslint-plugin-next@16.4.6 >                      │
+│                     │ @eslint-community/eslint-utils@4.9.1 > eslint@9.39.5 > │
+│                     │ cross-spawn@7.0.6                                      │
+│                     │                                                        │
+│                     │ apps/web > eslint-config-next@16.4.6 > eslint@9.39.5 > │
+│                     │ cross-spawn@7.0.6                                      │
+│                     │                                                        │
+│                     │ ... Found 31 paths, run `pnpm why cross-spawn` for     │
+│                     │ more information                                       │
+├─────────────────────┼────────────────────────────────────────────────────────┤
+│ More info           │ https://github.com/advisories/GHSA-ghv9-86vm-4v8m      │
+└─────────────────────┴────────────────────────────────────────────────────────┘
+1 vulnerabilities found
+Severity: 1 critical
+exit 1

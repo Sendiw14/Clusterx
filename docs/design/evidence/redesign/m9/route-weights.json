@@ -1,0 +1,115 @@
+[
+  {
+    "route": "/",
+    "htmlGzip": 51880,
+    "cssGzip": 26178,
+    "fontBytes": 128596,
+    "fonts": [
+      "archivo-latin-wdth-normal.woff2",
+      "martian-mono-latin-wdth-normal.woff2"
+    ],
+    "images": [
+      {
+        "src": "/images/console/job-dossier-16x10.webp",
+        "bytes": 58708,
+        "dims": true
+      }
+    ]
+  },
+  {
+    "route": "/architecture",
+    "htmlGzip": 38188,
+    "cssGzip": 26178,
+    "fontBytes": 0,
+    "fonts": [],
+    "images": []
+  },
+  {
+    "route": "/docs",
+    "htmlGzip": 15412,
+    "cssGzip": 26178,
+    "fontBytes": 0,
+    "fonts": [],
+    "images": []
+  },
+  {
+    "route": "/docs/quickstart",
+    "htmlGzip": 30168,
+    "cssGzip": 26178,
+    "fontBytes": 0,
+    "fonts": [],
+    "images": []
+  },
+  {
+    "route": "/docs/concepts",
+    "htmlGzip": 40261,
+    "cssGzip": 26178,
+    "fontBytes": 0,
+    "fonts": [],
+    "images": []
+  },
+  {
+    "route": "/docs/api",
+    "htmlGzip": 69182,
+    "cssGzip": 26178,
+    "fontBytes": 0,
+    "fonts": [],
+    "images": []
+  },
+  {
+    "route": "/docs/workers",
+    "htmlGzip": 27949,
+    "cssGzip": 26178,
+    "fontBytes": 0,
+    "fonts": [],
+    "images": []
+  },
+  {
+    "route": "/docs/reliability",
+    "htmlGzip": 43779,
+    "cssGzip": 26178,
+    "fontBytes": 0,
+    "fonts": [],
+    "images": []
+  },
+  {
+    "route": "/docs/deployment",
+    "htmlGzip": 28277,
+    "cssGzip": 26178,
+    "fontBytes": 0,
+    "fonts": [],
+    "images": []
+  },
+  {
+    "route": "/docs/security",
+    "htmlGzip": 28286,
+    "cssGzip": 26178,
+    "fontBytes": 0,
+    "fonts": [],
+    "images": []
+  },
+  {
+    "route": "/changelog",
+    "htmlGzip": 20037,
+    "cssGzip": 26178,
+    "fontBytes": 0,
+    "fonts": [],
+    "images": []
+  },
+  {
+    "route": "/login",
+    "htmlGzip": 13399,
+    "cssGzip": 26600,
+    "fontBytes": 0,
+    "fonts": [],
+    "images": []
+  },
+  {
+    "route": "/demo",
+    "htmlGzip": 11307,
+    "cssGzip": 26178,
+    "fontBytes": 0,
+    "fonts": [],
+    "images": []
+  }
+]

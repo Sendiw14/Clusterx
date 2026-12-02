@@ -55,30 +55,37 @@ test("link checker: every internal link on every public page resolves, and every
   }
 });
 
-test("home: Atlas Play toggles by keyboard, Step and Reset work, nothing autoplays under reduced motion", async ({ browser }) => {
+// Replaces the two Atlas checks (M4, test-changes.md): the same assertions on the S1 stage and the eight steps.
+test("home: S1 Play toggles by keyboard, Step and Reset work, nothing autoplays under reduced motion", async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
   const p = await ctx.newPage();
   await p.goto("/", { waitUntil: "networkidle" });
-  await p.locator(".atlas-card").scrollIntoViewIfNeeded();
+  const stage = p.locator("#s1 .stage:visible").first();
+  await stage.scrollIntoViewIfNeeded();
   await p.waitForTimeout(800);
-  await expect(p.getByText("Step 0 of 8").first()).toBeVisible(); // did not auto-play
-  const play = p.getByRole("button", { name: "Play" });
+  await expect(stage.getByText("Step 0 of 8")).toBeVisible(); // did not auto-play
+  const play = stage.getByRole("button", { name: "Play" });
   await play.focus();
   await p.keyboard.press("Enter");
-  await expect(p.getByRole("button", { name: "Pause" })).toHaveAttribute("aria-pressed", "true");
+  await expect(stage.getByRole("button", { name: "Pause" })).toHaveAttribute("aria-pressed", "true");
   await p.keyboard.press("Enter");
-  await expect(p.getByRole("button", { name: "Play" })).toHaveAttribute("aria-pressed", "false");
-  await p.getByRole("button", { name: "Step" }).click();
-  await expect(p.getByText(/Step \d of 8 · /).first()).toBeVisible();
-  await p.getByRole("button", { name: "Reset" }).click();
-  await expect(p.getByText("Step 0 of 8").first()).toBeVisible();
+  await expect(stage.getByRole("button", { name: "Play" })).toHaveAttribute("aria-pressed", "false");
+  await stage.getByRole("button", { name: "Reset" }).click();
+  await stage.getByRole("button", { name: "Step", exact: true }).click();
+  // The old counter read "Step 1 of 8 · Admit"; now the counter and the current step's block carry the same facts.
+  await expect(stage.getByText("Step 1 of 8")).toBeVisible();
+  await expect(p.locator(".steps8 li[aria-current=step]")).toContainText("Admit");
+  await stage.getByRole("button", { name: "Reset" }).click();
+  await expect(stage.getByText("Step 0 of 8")).toBeVisible();
   await ctx.close();
 });
 
-test("home: mobile menu opens, traps focus and returns it; Atlas diagram is replaced by the step list at 390", async ({ page }) => {
+test("home: mobile menu opens, traps focus and returns it; the wide stage is replaced by the vertical trace and the step list at 390", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto("/", { waitUntil: "networkidle" });
-  await expect(page.locator(".atlas-stage")).toBeHidden();
+  await expect(page.locator(".stage[data-o=wide]").first()).toBeHidden();
+  await expect(page.locator(".stage[data-o=wide]").last()).toBeHidden();
+  await expect(page.locator("#s1 .stage:visible").first()).toHaveAttribute("data-o", "tall");
   await expect(page.getByRole("heading", { name: "The eight steps" })).toBeVisible();
   const btn = page.getByRole("button", { name: "Menu" });
   await activate(page, btn);
@@ -115,9 +122,13 @@ test.describe("architecture and changelog", () => {
   test("architecture: diagram has a title, description and the same facts as text; build status is stated", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/architecture", { waitUntil: "networkidle" });
-    const svg = page.locator("svg#arch-svg");
-    await expect(svg).toHaveAttribute("role", "img");
-    expect(await svg.locator("desc").textContent()).toContain("never to the database");
+    // Replaces the svg#arch-svg check (M5, test-changes.md): the cross-section is HTML; its figure carries the description.
+    const fig = page.locator("figure#arch-xs");
+    await expect(fig).toHaveAttribute("aria-describedby", "arch-desc");
+    await expect(fig).toHaveAttribute("aria-labelledby", "arch-xs-t");
+    expect(await page.locator("#arch-desc").textContent()).toContain("never to the database");
+    // No connector joins the browser (or a worker) to the database: the only wire into PostgreSQL starts at the control plane.
+    expect(await fig.locator("[data-joins]").evaluateAll((els) => els.map((e) => e.getAttribute("data-joins")))).toEqual(["browser-next", "next-rest", "client-rest", "worker-grpc", "coord-db"]);
     await expect(page.getByRole("table", { name: /Connections table|Every connection/ })).toBeVisible();
     const t = await page.locator("main").innerText();
     expect(t, "every layer shown is built; no layer is labelled specified-only").not.toMatch(/Specified, not built|NOT BUILT/i);
@@ -125,6 +136,9 @@ test.describe("architecture and changelog", () => {
     expect(t).toMatch(/Implemented, tested/);
     expect(t).toMatch(/not a high-availability design/i);
     await expect(page.locator("main").getByText("docs/architecture/adrs/0005-trust-boundaries.md")).toBeVisible();
+    // A-09: the lifecycle diagram and its table come from one transition list (12 rows, 12 edges).
+    await expect(page.locator(".lc-table tbody tr")).toHaveCount(12);
+    await expect(page.locator("svg.lc:visible .lc-edge")).toHaveCount(12);
   });
 
   test("changelog: only merged milestones, no invented version numbers or release dates", async ({ page }) => {

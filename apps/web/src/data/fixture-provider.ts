@@ -1,3 +1,4 @@
+import type { WorkerQuery } from "@/features/workers/fleet";
 import type { Attempt, DataProvider, Job, JobEvent, JobQuery, JobSummary, Page, Result, Worker, WorkerDetail } from "./provider";
 import { FIXTURE_ATTEMPTS, FIXTURE_AS_OF, FIXTURE_CONFIG, FIXTURE_EVENTS, FIXTURE_JOBS, FIXTURE_OVERVIEW, FIXTURE_WORKERS, fixtureWorkerDetail } from "./fixtures/data";
 
@@ -31,7 +32,11 @@ export class FixtureProvider implements DataProvider {
   getConfig() { return ok(FIXTURE_CONFIG); }
 
   listJobs(q: JobQuery): Promise<Result<Page<JobSummary>>> {
-    let rows = FIXTURE_JOBS.filter((j) => (!q.status?.length || q.status.includes(j.status)) && (!q.handler_name || j.handler_name === q.handler_name) && (q.priority_min === undefined || j.priority >= q.priority_min));
+    // W3 on fixtures: the same window rules as the API (start inclusive, end exclusive; default the 7 days before as_of).
+    const winEnd = q.created_before ? Date.parse(q.created_before) : Date.parse(FIXTURE_AS_OF) + 1;
+    const winStart = q.created_after ? Date.parse(q.created_after) : winEnd - 7 * 86_400_000;
+    let rows = FIXTURE_JOBS.filter((j) => (!q.status?.length || q.status.includes(j.status)) && (!q.handler_name || j.handler_name === q.handler_name) && (q.priority_min === undefined || j.priority >= q.priority_min)
+      && Date.parse(j.created_at) >= winStart && Date.parse(j.created_at) < winEnd);
     rows = [...rows].sort((a, b) => b.created_at.localeCompare(a.created_at) || b.id.localeCompare(a.id));
     const limit = q.limit ?? 50;
     const start = q.cursor ? Number.parseInt(q.cursor.replace("demo-cursor-", ""), 10) || 0 : 0;
@@ -49,11 +54,14 @@ export class FixtureProvider implements DataProvider {
   listAttempts(id: string): Promise<Result<{ items: Attempt[] }>> {
     return FIXTURE_JOBS.some((j) => j.id === id) ? ok({ items: (FIXTURE_ATTEMPTS[id] ?? []).map((a) => this.maskAttempt(a)) }) : notFound("job_not_found");
   }
-  listJobEvents(id: string): Promise<Result<{ items: JobEvent[] }>> {
+  listJobEvents(id: string): Promise<Result<{ items: JobEvent[]; has_more?: boolean }>> {
     return FIXTURE_JOBS.some((j) => j.id === id) ? ok({ items: FIXTURE_EVENTS[id] ?? [] }) : notFound("job_not_found");
   }
-  listWorkers(_q?: { cursor?: string; limit?: number }): Promise<Result<Page<Worker>>> {
-    return ok({ items: FIXTURE_WORKERS.map((w) => this.maskWorker(w)), next_cursor: null, as_of: FIXTURE_AS_OF });
+  listWorkers(q: WorkerQuery = {}): Promise<Result<Page<Worker>>> {
+    // The demo honours the same filters as the API (W2): exact handler, status, liveness; sorted by name.
+    const rows = FIXTURE_WORKERS.filter((w) => (!q.handler_name || w.capabilities.some((c) => c.name === q.handler_name)) && (!q.status?.length || q.status.includes(w.status)) && (!q.liveness || (q.liveness === "live") === w.live))
+      .sort((a, b) => (q.sort === "name" ? a.name.localeCompare(b.name) || a.id.localeCompare(b.id) : 0));
+    return ok({ items: rows.map((w) => this.maskWorker(w)), next_cursor: null, as_of: FIXTURE_AS_OF });
   }
   getWorker(id: string): Promise<Result<WorkerDetail>> {
     const w = FIXTURE_WORKERS.find((x) => x.id === id);

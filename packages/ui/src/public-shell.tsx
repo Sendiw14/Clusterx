@@ -21,11 +21,19 @@ export const isCurrent = (pathname: string, href: string): boolean => pathname =
 export function PublicHeader({ signedIn = false }: { signedIn?: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [top, setTop] = useState(true);
   useEffect(() => setOpen(false), [pathname]);
+  // The hairline appears once the page has scrolled (without script it is always shown).
+  useEffect(() => {
+    const on = () => setTop(window.scrollY <= 0);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
   const cta = signedIn ? { href: "/app", label: "Open console" } : { href: "/login", label: "Sign in" };
   return (
-    <header className="pub-h">
-      <div className="wrap in">
+    <header className="pub-h" data-top={top || undefined} style={{ viewTransitionName: "site-header" }}>
+      <div className="frame in">
         <Wordmark />
         <nav className="pub-nav" aria-label="Primary">
           {PUBLIC_NAV.map((n) => (
@@ -62,7 +70,7 @@ const GITHUB_URL = "https://github.com/Sendiw14/Clusterx";
 export function PublicFooter() {
   return (
     <footer className="pub-f">
-      <div className="wrap">
+      <div className="frame">
         <div className="cols">
           <div>
             <Wordmark />

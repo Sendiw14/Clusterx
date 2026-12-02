@@ -1,4 +1,5 @@
 import type { components } from "@clusterx/sdk-ts";
+import type { WorkerQuery } from "@/features/workers/fleet";
 
 type S = components["schemas"];
 export type JobStatus = S["JobStatus"];
@@ -38,6 +39,9 @@ export interface JobQuery {
   priority_min?: number;
   unschedulable_reason?: UnschedulableReason[];
   sort?: JobSort;
+  /** W3: inclusive start and exclusive end (database time); at most 31 days apart. Neither means the last 7 days. */
+  created_after?: string;
+  created_before?: string;
   cursor?: string;
   limit?: number;
 }
@@ -52,8 +56,8 @@ export interface DataProvider {
   listJobs(q: JobQuery): Promise<Result<Page<JobSummary>>>;
   getJob(id: string): Promise<Result<Job>>;
   listAttempts(jobId: string): Promise<Result<{ items: Attempt[] }>>;
-  listJobEvents(jobId: string): Promise<Result<{ items: JobEvent[] }>>;
-  listWorkers(q: { cursor?: string; limit?: number }): Promise<Result<Page<Worker>>>;
+  listJobEvents(jobId: string): Promise<Result<{ items: JobEvent[]; has_more?: boolean }>>;
+  listWorkers(q: WorkerQuery): Promise<Result<Page<Worker>>>;
   getWorker(id: string): Promise<Result<WorkerDetail>>;
   getConfig(): Promise<Result<Config>>;
 }

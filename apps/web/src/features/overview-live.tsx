@@ -1,12 +1,13 @@
 "use client";
 import Link from "next/link";
-import { Region, StatusBadge, Timestamp } from "@clusterx/ui";
+import { useState } from "react";
+import { Notice, Region, Timestamp } from "@clusterx/ui";
 import { useConsoleProvider } from "@/data/context";
-import type { MetricsOverview, Worker } from "@/data/provider";
 import { SeriesChart } from "./chart";
 import { Load } from "./common";
 import { useResource } from "./use-resource";
-import { workerState } from "./workers";
+import { workerQuery } from "./workers/fleet";
+import { FleetPage } from "./workers/fleet-view";
 
 const ANY = () => true;
 
@@ -38,8 +39,8 @@ export function ThroughputPanel() {
               stale={res.refreshing}
               series={[
                 { label: "Admitted", color: "var(--color-ink-2)", points: d.admitted.points },
-                { label: "Succeeded", color: "var(--color-success)", points: d.succeeded.points },
-                { label: "Failed", color: "var(--color-danger)", points: d.failed.points },
+                { label: "Succeeded", color: "var(--color-ok)", points: d.succeeded.points },
+                { label: "Failed", color: "var(--color-fault)", points: d.failed.points },
               ]}
             />
             <p className="meta" style={{ padding: "0 var(--space-4) var(--space-3)" }}>Complete buckets only, as of <Timestamp value={d.admitted.as_of} />. The newest open bucket appears when it closes.</p>
@@ -50,52 +51,21 @@ export function ThroughputPanel() {
   );
 }
 
-function Topology({ o, workers }: { o: MetricsOverview; workers: Worker[] }) {
-  const q = o.jobs_by_status;
-  const text = `Control plane holds ${q.scheduled} scheduled, ${q.queued} queued and ${q.retry_wait} retry-wait jobs. Workers: ${o.workers.live} live, ${o.workers.stale} stale, ${o.workers.draining} draining. ${q.running} jobs are running.`;
-  const node = (x: number, title: string, sub: string, state?: string) => (
-    <g className="node" data-live={state} transform={`translate(${x} 20)`}>
-      <rect className="body" width="170" height="64" rx="6" />
-      <text x="12" y="26" fontWeight="600">{title}</text>
-      <text className="sub" x="12" y="46">{sub}</text>
-    </g>
-  );
-  return (
-    <div className="topo-view" style={{ minHeight: 0 }}>
-      <svg viewBox="0 0 640 104" role="img" aria-labelledby="topo-t topo-d">
-        <title id="topo-t">Topology: control plane and workers</title>
-        <desc id="topo-d">{text}</desc>
-        {node(10, "Control plane", `${q.queued + q.scheduled + q.retry_wait} waiting`)}
-        <line x1="180" x2="235" y1="52" y2="52" stroke="var(--color-line-strong)" strokeWidth="1.5" />
-        {node(235, "Running", `${q.running} attempts hold a lease`)}
-        <line x1="405" x2="460" y1="52" y2="52" stroke="var(--color-line-strong)" strokeWidth="1.5" />
-        {node(460, "Workers", `${o.workers.live} live · ${o.workers.stale} stale · ${o.workers.draining} draining`, o.workers.stale > 0 && o.workers.live === 0 ? "stale" : undefined)}
-      </svg>
-      {workers.length ? null : <p className="meta" style={{ padding: "0 var(--space-4) var(--space-3)" }}>No workers have registered.</p>}
-    </div>
-  );
-}
-
-/** Accessible topology: the SVG has a title and description, and the list below it carries the same facts per worker. */
+/**
+ * Worker topology (W1): the Workers page's graph and lanes, without its filters, on the first page (sorted by name, up
+ * to 100). If that is only part of the fleet, it says so and links to Workers.
+ */
 export function TopologyPanel() {
   const p = useConsoleProvider();
-  const ov = useResource(() => p.getOverview(), "topo-ov", ANY);
-  const wk = useResource(() => p.listWorkers({ limit: 20 }), "topo-wk", ANY);
+  const wk = useResource(() => p.listWorkers(workerQuery({})), "topo-wk", ANY);
+  const [selected, setSelected] = useState<string | null>(null);
   return (
-    <Region title="Topology" id="topology">
-      <Load res={ov} rows={2} label="Loading topology" errorHeading="Topology could not be loaded">
-        {(o) => (
+    <Region title="Workers" id="topology">
+      <Load res={wk} rows={2} label="Loading workers" errorHeading="Workers could not be loaded">
+        {(page) => (
           <>
-            <Topology o={o} workers={wk.state === "ok" ? wk.data.items : []} />
-            <Load res={wk} rows={2} label="Loading workers" errorHeading="Workers could not be loaded">
-              {(w) => (w.items.length ? (
-                <ul aria-label="Workers" style={{ listStyle: "none", padding: "var(--space-3) var(--space-4)", display: "grid", gap: "var(--space-2)" }}>
-                  {w.items.map((x) => (
-                    <li key={x.id}><Link href={`/app/workers/${x.id}`}>{x.name}</Link> <StatusBadge state={workerState(x)} /> <span className="meta">{x.active_attempts} of {x.capacity} slots busy</span></li>
-                  ))}
-                </ul>
-              ) : null)}
-            </Load>
+            {page.next_cursor ? <div className="fleet-note"><Notice variant="info" lead="Part of the fleet.">This shows the first 100 workers by name. <Link href="/app/workers">See all workers</Link>.</Notice></div> : null}
+            <FleetPage page={page} view="graph" selected={selected} onSelect={setSelected} workerLink={(w) => <Link className="id" href={`/app/workers/${w.id}`}>{w.name}</Link>} openHref={(id) => `/app/workers/${id}`} filtered={false} alsoList />
           </>
         )}
       </Load>

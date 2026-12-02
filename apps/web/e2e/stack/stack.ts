@@ -121,7 +121,7 @@ export async function startStack(): Promise<void> {
   for (const name of ["e2e-worker-1", "e2e-worker-drain"]) {
     const cred = cli("worker-credential", "create", "--name", name).match(/^secret=(.+)$/m)?.[1];
     if (!cred) throw new Error("worker credential was not created");
-    spawnLogged(name, join(BIN_DIR, "clusterx-worker"), [], { ...process.env, CLUSTERX_ENV: "development", CLUSTERX_LOG_LEVEL: "warn", CLUSTERX_WORKER_CONTROL_PLANE_ADDR: `127.0.0.1:${PORTS.grpc}`, CLUSTERX_WORKER_INSECURE: "true", CLUSTERX_WORKER_NAME: name, CLUSTERX_WORKER_CAPACITY: "4", CLUSTERX_WORKER_CREDENTIAL: cred });
+    spawnLogged(name, join(BIN_DIR, "clusterx-worker"), [], { ...process.env, TZ: "UTC", CLUSTERX_ENV: "development", CLUSTERX_LOG_LEVEL: "warn", CLUSTERX_WORKER_CONTROL_PLANE_ADDR: `127.0.0.1:${PORTS.grpc}`, CLUSTERX_WORKER_INSECURE: "true", CLUSTERX_WORKER_NAME: name, CLUSTERX_WORKER_CAPACITY: "4", CLUSTERX_WORKER_CREDENTIAL: cred });
   }
   await waitFor("a live worker", async () => {
     const r = sql("SELECT count(*) FROM workers WHERE status = 'active'");

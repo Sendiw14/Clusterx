@@ -21,6 +21,8 @@ const ANY = () => true;
 export function ObservabilityView() {
   const p = useConsoleProvider();
   const [range, setRange] = useState<RangeKey>("6h");
+  // P1 shared time cursor: one bucket start for all four charts (pointer or arrow keys); null shows the latest bucket.
+  const [cursor, setCursor] = useState<string | null>(null);
   const r = RANGES[range];
   const res = useResource(async () => {
     const to = new Date();
@@ -45,29 +47,29 @@ export function ObservabilityView() {
       </div>
       <Load res={res} rows={6} label="Loading metrics" errorHeading="Metrics could not be loaded">
         {(d) => (
-          <div style={{ display: "grid", gap: "var(--space-4)" }}>
+          <div className="instrument">
             <Notice variant="info" lead="Complete buckets only." role="none">
-              {r.stepLabel} buckets, as of <Timestamp value={d.jobs_admitted.as_of} />. A bucket appears once it has closed, so the newest minutes are not shown yet. Percentile series show gaps where no attempt ran.
+              {r.stepLabel} buckets, as of <Timestamp value={d.jobs_admitted.as_of} />. A bucket appears once it has closed, so the newest minutes are not shown yet. The four charts share one time axis. A gap is never drawn as zero: percentile series show gaps where no attempt ran, and the readout says &ldquo;no data&rdquo;.
             </Notice>
             <section className="card" aria-label="Throughput">
-              <SeriesChart title="Jobs by outcome" stepLabel={r.stepLabel} stale={res.refreshing} series={[
+              <SeriesChart rail title="Jobs by outcome" stepLabel={r.stepLabel} stale={res.refreshing} cursor={cursor} onCursor={setCursor} series={[
                 { label: "Admitted", color: "var(--color-ink-2)", points: pts("jobs_admitted", d) },
-                { label: "Succeeded", color: "var(--color-success)", points: pts("jobs_succeeded", d) },
-                { label: "Failed", color: "var(--color-danger)", points: pts("jobs_failed", d) },
-                { label: "Canceled", color: "var(--color-warning)", points: pts("jobs_canceled", d) },
+                { label: "Succeeded", color: "var(--color-ok)", points: pts("jobs_succeeded", d) },
+                { label: "Failed", color: "var(--color-fault)", points: pts("jobs_failed", d) },
+                { label: "Canceled", color: "var(--color-hold)", points: pts("jobs_canceled", d) },
               ]} />
             </section>
             <section className="card" aria-label="Attempts">
-              <SeriesChart title="Attempts started and lease expirations" stepLabel={r.stepLabel} stale={res.refreshing} series={[
+              <SeriesChart rail title="Attempts started and lease expirations" stepLabel={r.stepLabel} stale={res.refreshing} cursor={cursor} onCursor={setCursor} series={[
                 { label: "Attempts started", color: "var(--color-ink-2)", points: pts("attempts_started", d) },
-                { label: "Lease expirations", color: "var(--color-danger)", points: pts("lease_expirations", d) },
+                { label: "Lease expirations", color: "var(--color-fault)", points: pts("lease_expirations", d) },
               ]} />
             </section>
             <section className="card" aria-label="Queue age">
-              <SeriesChart title="Queue age, 95th percentile" unit="s" stepLabel={r.stepLabel} stale={res.refreshing} series={[{ label: "Queue age p95", color: "var(--color-ink-2)", points: pts("queue_age_p95_seconds", d) }]} />
+              <SeriesChart rail title="Queue age, 95th percentile" unit="s" stepLabel={r.stepLabel} stale={res.refreshing} cursor={cursor} onCursor={setCursor} series={[{ label: "Queue age p95", color: "var(--color-ink-2)", points: pts("queue_age_p95_seconds", d) }]} />
             </section>
             <section className="card" aria-label="Run duration">
-              <SeriesChart title="Run duration, 95th percentile" unit="s" stepLabel={r.stepLabel} stale={res.refreshing} series={[{ label: "Run duration p95", color: "var(--color-ink-2)", points: pts("run_duration_p95_seconds", d) }]} />
+              <SeriesChart rail title="Run duration, 95th percentile" unit="s" stepLabel={r.stepLabel} stale={res.refreshing} cursor={cursor} onCursor={setCursor} series={[{ label: "Run duration p95", color: "var(--color-ink-2)", points: pts("run_duration_p95_seconds", d) }]} />
             </section>
           </div>
         )}

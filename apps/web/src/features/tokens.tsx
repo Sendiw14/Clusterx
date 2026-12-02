@@ -24,11 +24,12 @@ function RevealDialog({ r, onDone }: { r: Revealed | null; onDone: (r: Revealed)
       open={Boolean(r)}
       onClose={() => {}}
       blocking
+      className="reveal"
       title={`Copy your new ${r?.what ?? "secret"} now`}
       footer={<Button variant="primary" unavailable={!saved} onClick={() => { if (r) { setSaved(false); onDone(r); } }}>Done, I have stored it</Button>}
     >
       <p><strong>{r?.name}</strong> is shown <strong>once</strong>. CLUSTERX keeps only a hash, so it cannot be shown again. If you lose it, revoke it and create a new one.</p>
-      <pre className="jsonblock" tabIndex={0} aria-label={`New ${r?.what}`} data-testid="secret-value" style={{ wordBreak: "break-all", whiteSpace: "pre-wrap" }}>{r?.secret}</pre>
+      <pre className="secret-big" tabIndex={0} aria-label={`New ${r?.what}`} data-testid="secret-value">{r?.secret}</pre>
       <p><CopyButton text={r?.secret ?? ""} label="Copy secret" ariaLabel={`Copy secret: the new ${r?.what}`} /></p>
       <label className="check">
         <input type="checkbox" checked={saved} onChange={(e) => setSaved(e.target.checked)} /> I have copied it somewhere safe

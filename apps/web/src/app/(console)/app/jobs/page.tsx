@@ -10,7 +10,7 @@ export default async function Page() {
   const role = roleOf(await getSession());
   return (
     <>
-      <PageHeader title="Jobs" lead="Created in the last 7 days (default window; at most 31 days)." actions={role === "operator" ? <ButtonLink href="/app/jobs/new" variant="primary" icon="i-plus">Submit job</ButtonLink> : null} />
+      <PageHeader title="Jobs" actions={role === "operator" ? <ButtonLink href="/app/jobs/new" variant="primary" icon="i-plus">Submit job</ButtonLink> : null} />
       <Suspense fallback={null}><JobsConsole /></Suspense>
     </>
   );

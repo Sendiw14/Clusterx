@@ -1,0 +1,58 @@
+/* Base: elements, type roles, layout primitives. Tokens only (packages/ui/tokens/tokens.css). */
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--header-height) + 1rem);scroll-padding-bottom:4rem}
+body{margin:0;font-family:var(--font-sans);font-stretch:var(--wdth-body);font-size:var(--text-body);line-height:var(--leading-body);color:var(--color-ink);background:var(--color-paper);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums}
+body.console{font-size:var(--text-data);line-height:var(--leading-ui)}
+img,svg{display:block;max-width:100%}
+a{color:var(--color-ink);text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:.18em;transition:text-decoration-thickness var(--duration-hover) var(--ease-out)}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3,h4{margin:0;font-stretch:var(--wdth-h3);font-weight:var(--wght-h3);line-height:var(--leading-h3);text-wrap:balance}
+p{margin:0}
+ul,ol{margin:0;padding:0}
+code,kbd,samp,.mono{font-family:var(--font-mono);font-stretch:var(--wdth-code);font-size:.9em}
+button,input,select,textarea{font:inherit;color:inherit;font-stretch:inherit}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+:target,[id]:focus{scroll-margin-top:calc(var(--header-height) + 1rem)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+.icon{width:var(--icon-size-sm);height:var(--icon-size-sm);flex:none;fill:none}
+.icon-md{width:var(--icon-size-md);height:var(--icon-size-md)}
+
+/* skip link */
+.skip{position:absolute;left:var(--space-3);top:-4rem;z-index:var(--z-skip);background:var(--color-ink);color:var(--color-on-ink);padding:var(--space-2) var(--space-4);border-radius:var(--radius-control);text-decoration:none}
+.skip:focus{top:var(--space-3)}
+.skip:focus-visible{box-shadow:inset 0 0 0 2px var(--color-on-ink)}
+
+/* layout */
+.wrap{max-width:calc(var(--max-content) + 2 * var(--gutter));margin-inline:auto;padding-inline:var(--gutter)}
+.frame{max-width:1600px;margin-inline:auto;padding-inline:var(--gutter)}
+.wrap-wide{max-width:90rem;margin-inline:auto;padding-inline:var(--gutter)}
+.grid12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gap)}
+.section{padding-block:var(--section-gap)}
+.section.alt{border-block-start:1px solid var(--color-rule)}
+.stack>*+*{margin-top:var(--stack,var(--space-4))}
+
+/* type roles (width carries hierarchy) */
+.display-xl{font-stretch:var(--wdth-display-xl);font-weight:var(--wght-display-xl);font-size:var(--text-display-xl);line-height:var(--leading-display-xl);letter-spacing:var(--tracking-display)}
+.display{font-stretch:var(--wdth-display);font-weight:var(--wght-display);font-size:var(--text-display);line-height:var(--leading-display);letter-spacing:var(--tracking-display)}
+.display em{font-style:normal}
+.h2{font-stretch:var(--wdth-h2);font-weight:var(--wght-h2);font-size:var(--text-h2);line-height:var(--leading-h2);letter-spacing:-.015em}
+.h3{font-stretch:var(--wdth-h3);font-weight:var(--wght-h3);font-size:var(--text-h3);line-height:var(--leading-h3)}
+.lede{font-size:var(--text-lead);font-weight:var(--wght-lead);line-height:var(--leading-lead);color:var(--color-ink-2);max-width:40rem}
+.eyebrow{font-size:var(--text-caption);font-weight:var(--wght-caption);color:var(--color-ink-2)}
+.verdict{font-family:var(--font-mono);font-stretch:var(--wdth-verdict);font-weight:var(--wght-verdict);font-size:var(--text-verdict);line-height:var(--leading-verdict);color:var(--color-fault);letter-spacing:-.02em}
+.caption{font-size:var(--text-caption);font-weight:var(--wght-caption);line-height:var(--leading-caption);color:var(--color-ink-2)}
+.data{font-stretch:var(--wdth-data);font-weight:var(--wght-data);font-size:var(--text-data);line-height:var(--leading-data)}
+.muted{color:var(--color-ink-2)}
+.meta{color:var(--color-ink-3);font-size:var(--text-caption)}
+.tick-rule{height:1px;border:0;background:var(--color-rule)}
+.scroll-region{overflow:auto}
+.main-prose{max-width:var(--measure)}
+.section-page{padding-block:var(--space-7) var(--space-9)}
+.page-title{font-stretch:var(--wdth-display);font-weight:var(--wght-display);font-size:var(--text-display);letter-spacing:var(--tracking-display);line-height:var(--leading-display)}
+.text-danger{color:var(--color-fault)}
+/* Narrow screens: lower the width axis before shrinking type (brief section 4); never split a word for style. */
+@media (max-width:479px){
+  .display,.page-title{font-stretch:100%}
+  .display-xl{font-stretch:108%}
+  .h2{font-stretch:102%}
+}

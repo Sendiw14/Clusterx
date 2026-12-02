@@ -170,9 +170,11 @@ test.describe("lists, errors and retention", () => {
   test("the activity page lists the privileged actions this suite performed", async ({ page }) => {
     await openConsole(page, "operator");
     await page.goto("/app/activity");
-    await expect(page.getByRole("table")).toContainText("job.cancel");
+    // M6 (test-changes.md): the activity table became a day-grouped audit axis; the same text checks run on it.
+    const axis = page.locator(".axis");
+    await expect(axis).toContainText("job.cancel");
     await page.getByLabel("Category").selectOption("privileged");
-    await expect(page.getByRole("table")).toContainText("job.");
+    await expect(axis).toContainText("job.");
   });
 });
 

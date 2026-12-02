@@ -3,6 +3,7 @@ import { Card, DefinitionList } from "@clusterx/ui";
 import { useDataProvider } from "@/data/context";
 import { Load } from "./common";
 import { useResource } from "./use-resource";
+import { TwoSignals } from "./docs-figures/two-signals";
 
 /** Read-only operational configuration straight from `GET /config`. */
 export function ConfigView() {
@@ -11,7 +12,7 @@ export function ConfigView() {
   return (
     <Load res={res} rows={4} label="Loading configuration" errorHeading="Configuration could not be loaded">
       {(c) => (
-        <div style={{ display: "grid", gap: "var(--space-4)" }}>
+        <div className="spec">
           <Card>
             <div className="card-h"><h2>Environment</h2></div>
             <div className="card-pad"><DefinitionList items={[
@@ -39,15 +40,22 @@ export function ConfigView() {
               { term: "Audit", value: `${c.retention.audit_days} days` },
             ]} /></div>
           </Card>
-          <Card>
+          <Card className="spec-wide">
             <div className="card-h"><h2>Timing</h2></div>
-            <div className="card-pad"><DefinitionList items={[
-              { term: "Heartbeat", value: `${c.timing.heartbeat_interval_seconds} s` },
-              { term: "Liveness timeout", value: `${c.timing.liveness_timeout_seconds} s` },
-              { term: "Lease TTL", value: `${c.timing.lease_ttl_seconds} s` },
-            ]} /></div>
+            <div className="card-pad">
+              <DefinitionList items={[
+                { term: "Heartbeat", value: `${c.timing.heartbeat_interval_seconds} s` },
+                { term: "Liveness timeout", value: `${c.timing.liveness_timeout_seconds} s` },
+                { term: "Lease TTL", value: `${c.timing.lease_ttl_seconds} s` },
+                { term: "Renewal", value: `every ${c.timing.lease_ttl_seconds / 2} s: half the lease TTL, set in the control plane's code (sent to each worker when it registers), not a configuration field` },
+                { term: "Cancel grace", value: `${c.timing.cancel_grace_seconds} s` },
+                { term: "Drain grace (default)", value: `${c.timing.drain_grace_default_seconds} s` },
+              ]} />
+              <TwoSignals id="cfg-sig" beat={c.timing.heartbeat_interval_seconds} lease={c.timing.lease_ttl_seconds}
+                caption={`Configured timing, not observed activity: heartbeat every ${c.timing.heartbeat_interval_seconds} s and a ${c.timing.lease_ttl_seconds} s lease renewed every ${c.timing.lease_ttl_seconds / 2} s, drawn from the values above. The two tracks never touch: a heartbeat never extends a lease.`} />
+            </div>
           </Card>
-          <p className="meta">Read once when the page opened.</p>
+          <p className="meta spec-wide">Every value comes from <span className="mono">GET /api/v1/config</span>, read once when the page opened; the renewal interval names its source above.</p>
         </div>
       )}
     </Load>

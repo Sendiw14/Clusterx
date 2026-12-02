@@ -67,7 +67,14 @@ function unescape(s: string): string {
   return s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 }
 
-export function renderMarkdown(src: string, opts: { sectionLabel?: string } = {}): Rendered {
+/**
+ * Figures (asset A-10) are components the page passes in by heading id; the Markdown itself stays free of raw HTML.
+ * `start` places a figure right after its heading, `end` after the last block of that heading's section.
+ */
+export type DocFigures = Record<string, { at: "start" | "end"; node: ReactNode }>;
+
+/** `rail`: numbered h2 sections ("1. …") get a step number and their blocks are grouped in a `.step-body` (runbooks). */
+export function renderMarkdown(src: string, opts: { sectionLabel?: string; figures?: DocFigures; rail?: boolean } = {}): Rendered {
   const tokens = new Lexer({ gfm: true }).lex(src);
   const headings: Heading[] = [];
   const sections: Section[] = [];
@@ -75,6 +82,7 @@ export function renderMarkdown(src: string, opts: { sectionLabel?: string } = {}
   let current: Section = { id: "", heading: opts.sectionLabel ?? "", text: "" };
   let lastHeading = opts.sectionLabel ?? "this page";
   let tableN = 0;
+  let pendingEnd: { depth: number; node: ReactNode; id: string }[] = [];
   const flush = () => { if (current.text.trim() || current.heading) sections.push({ ...current, text: current.text.replace(/\s+/g, " ").trim() }); };
   const addText = (s: string) => { current.text += ` ${s}`; };
 
@@ -94,11 +102,22 @@ export function renderMarkdown(src: string, opts: { sectionLabel?: string } = {}
           current = { id, heading: text, text: "" };
         }
         const Tag = (`h${Math.min(Math.max(h.depth, 2), 4)}`) as "h2" | "h3" | "h4";
+        const step = opts.rail && h.depth === 2 ? /^(\d+)\. /.exec(text)?.[1] : undefined;
+        // Close any open section figure at a heading of the same or a higher level.
+        const closing = pendingEnd.filter((p) => p.depth >= h.depth);
+        pendingEnd = pendingEnd.filter((p) => p.depth < h.depth);
+        const fig = opts.figures?.[id];
+        if (fig?.at === "end") pendingEnd.push({ depth: h.depth, node: fig.node, id });
         return (
-          <Tag key={key} id={id} className="doc-h">
-            {inline(h.tokens, key)}
-            <a className="anchor" href={`#${id}`} aria-label={`Link to section: ${text}`}>#</a>
-          </Tag>
+          <Fragment key={key}>
+            {closing.map((p) => <Fragment key={`fig-${p.id}`}>{p.node}</Fragment>)}
+            <Tag id={id} className="doc-h" data-step={step}>
+              {/* On a runbook rail the number moves to the rail marker; the heading id keeps it. */}
+              {step ? text.replace(/^\d+\. /, "") : inline(h.tokens, key)}
+              <a className="anchor" href={`#${id}`} aria-label={`Link to section: ${text}`}>#</a>
+            </Tag>
+            {fig?.at === "start" ? fig.node : null}
+          </Fragment>
         );
       }
       case "paragraph": { const p = t as Tokens.Paragraph; addText(plain(p.tokens)); return <p key={key}>{inline(p.tokens, key)}</p>; }
@@ -164,7 +183,24 @@ export function renderMarkdown(src: string, opts: { sectionLabel?: string } = {}
     }
   };
 
-  const nodes = tokens.map((t, i) => block(t, `b${i}`));
+  let nodes: ReactNode[] = tokens.map((t, i) => block(t, `b${i}`));
+  if (opts.rail) {
+    // Group the blocks after each numbered h2 until the next h2.
+    const out: ReactNode[] = [];
+    let body: ReactNode[] | null = null;
+    tokens.forEach((t, i) => {
+      if (t.type === "heading" && (t as Tokens.Heading).depth <= 2) {
+        if (body) out.push(<div key={`rail-${i}`} className="step-body">{body}</div>);
+        body = /^\d+\. /.test((t as Tokens.Heading).text) ? [] : null;
+        out.push(nodes[i]);
+        return;
+      }
+      if (body) body.push(nodes[i]); else out.push(nodes[i]);
+    });
+    if (body) out.push(<div key="rail-end" className="step-body">{body}</div>);
+    nodes = out;
+  }
+  for (const p of pendingEnd) nodes.push(<Fragment key={`fig-${p.id}`}>{p.node}</Fragment>);
   flush();
   return { nodes, headings, sections: sections.filter((s) => s.heading || s.text) };
 }

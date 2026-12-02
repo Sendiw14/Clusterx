@@ -14,35 +14,31 @@
 6. Easing: `--ease-out` (`cubic-bezier(0.2, 0, 0, 1)`) for entrances and state changes, `--ease-in-out` for pulses, `linear` for travelling tokens and the lease ring (time is linear).
 7. Reduced motion is a first-class path: two sources, one result. (a) OS `prefers-reduced-motion: reduce`; (b) the app preference "Reduce motion: always" in `/app/settings/preferences`. The override can only add reduction, never force motion on. Under either, durations collapse to 0 ms (tokens), translate and scale are removed, state changes are still announced, no function is lost.
 
-## 2. Motion matrix
+## 2. Motion matrix (rewritten at M9; matches the shipped code)
 
-Columns: trigger; initial to end; delay; duration; easing; interruption; reversal; repeat mount; scroll up and down; viewport and visibility; reduced-motion fallback.
+Motion that is not in this table is a bug. Every row collapses to an instant change under reduced motion, whether it comes from the system setting or the app's "Always reduce motion" (`html[data-rm="1"]`). Durations are tokens in `packages/ui/tokens/tokens.css`. Easing is `cubic-bezier(0.2, 0, 0, 1)` (`--ease-out`), or `cubic-bezier(0.4, 0, 1, 1)` (`--ease-exit`) for exits. Only transform and opacity animate in the DOM, plus short colour changes. `src/__tests__/motion-guards.test.ts` fails any transition or keyframe that moves a layout property.
 
-| ID | Component and where | Trigger | Initial to end | Delay | Duration | Easing | Interruption | Reversal | Repeat mount | Scroll behavior | Viewport / visibility | Reduced-motion fallback |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| M-HERO | Home hero (eyebrow, title, lede, CTAs, plate) | First paint of `/` | Opacity 0 to 1, translateY 12 to 0 px; stagger 60 ms across 4 elements | 0 (stagger 0, 60, 120, 180 ms) | 560 ms | ease-out | Navigation away cancels; no reversal | None | Plays once per full load, not on client back-navigation | Not tied to scroll | Starts only while the document is visible | Final state immediately, no translate |
-| M-SECTION | Public section blocks, pillars, plates, cards | Element crosses 20 percent visibility (IntersectionObserver) | Opacity 0 to 1, translateY 8 to 0 px; stagger at most 40 ms for siblings, cycle of 4 | 0 to 120 ms | 260 ms | ease-out | Leaving the viewport mid-way leaves the element at its current value; completes on re-entry | None | Once per page view; no replay | Down: plays. Up: stays visible, no replay | Not observed while tab hidden; elements already above the fold are shown instantly | Final state at mount |
-| M-HOVER | Buttons, links, nav items, rows, cards | Pointer hover or `:focus-visible` | `background-color`, `border-color`, `color` change by one step; no layout shift; no scale | 0 | 150 ms | ease-out | Reverses from current value on leave | Yes, symmetric | None | n/a | Not applied on touch (`hover: none`) | Color changes with 0 ms |
-| M-PRESS | Buttons | `:active` | Background one step darker; no transform | 0 | 0 to 80 ms | ease-out | Reverses on release | Yes | None | n/a | n/a | Same, 0 ms |
-| M-OVERLAY-DIALOG | Dialogs, command search, confirm | `showModal()` and close | Open: opacity 0 to 1 and scale 0.98 to 1. Close: reverse | 0 | 200 ms open, 160 ms close | ease-out | Close during open reverses from current value; focus trapped and moved immediately | Yes | Every open | n/a | n/a | Opacity only, at most 80 ms, or instant |
-| M-OVERLAY-DRAWER | Mobile menus, filter drawer | Open and close | Opacity 0 to 1 and translateX -16 to 0 px (right-edge drawers +16 px) | 0 | 200 ms open, 160 ms close | ease-out | As dialog | Yes | Every open | n/a | n/a | Opacity only or instant |
-| M-OVERLAY-POPOVER | Reason explanation, tooltip | Open and close | Opacity 0 to 1, translateY 4 to 0 px | 0 | 160 ms | ease-out | Dismiss on `Esc` or focus leave at any time | Yes | Every open | Closes on scroll that moves its anchor out of view | n/a | Opacity only |
-| M-OVERLAY-TOAST | Supplementary toast | Event | Opacity 0 to 1, translateY 8 to 0 px; exits with opacity | 0 | 200 ms in, 160 ms out | ease-out | New toast replaces the old one | No (fade-out only) | Every show | n/a | Paused while hovered or focused | Opacity only |
-| M-ROUTE | Client navigation, all routes | Route change | Content opacity 0.6 to 1; scroll to top; focus to `main` | 0 | 180 ms | ease-out | A new navigation cancels; the outgoing page never blocks input | None | Every navigation | Scroll resets to top | n/a | Instant swap |
-| M-LIVE-ROW | Console rows and timeline entries changed by a reconciled snapshot | Snapshot changes a row | Background overlay (accent tint) opacity 0.35 to 0 | 0 | 400 ms | ease-out | Retrigger restarts; at most one flash per row per 2 s | None | Per change | Rows reorder only on explicit Refresh | Suppressed while the tab is hidden | No flash; the changed cell gets an "Updated" text chip for 3 s |
-| M-LIVE-STATE | Live indicator state change | State changes | Text and glyph swap; color change 150 ms | 0 | 150 ms | ease-out | Last state wins | n/a | Every change | n/a | n/a | Instant; announcement unchanged |
-| M-ATLAS-TOKEN | Marketing Atlas token | Play or Step | Token moves along the step's connector(s) (`getPointAtLength`) | 0 | 600 ms per connector | linear | Pause stops at the current position; Step jumps to the end | Step does not reverse; Reset returns to step 0 | Plays on user demand | n/a | Auto-play once when 60 percent visible; pauses when scrolled out of view or the tab is hidden | Token placed at the connector end, no travel |
-| M-ATLAS-NODE | Atlas node and edge highlight | Step change | Opacity and outline color 0 to 1 | 0 | 600 ms | ease-out | New step overrides | n/a | Per step | n/a | As above | Instant |
-| M-ATLAS-RING | Lease ring arc | Step change | `stroke-dasharray` from current arc to target arc | 0 | 600 ms | linear | New step overrides | n/a | Per step | n/a | As above | Instant arc |
-| M-TOPO | Console worker node with a running attempt | A real running attempt on a live worker | Pulse ring opacity 0.7 to 0 and scale 1 to 1.25 | 0 | 1200 ms, at most 3 cycles per activation | ease-in-out | Stops immediately when the attempt ends | n/a | Per activation | n/a | Suppressed when the tab is hidden and at 100 or more workers | No pulse; static text badge "active" |
-| M-SKEL | Skeleton | S-LOAD shown after 200 ms | Opacity 1 to 0.5 and back | 0 | 1000 ms loop, hard stop at 10 s | ease-in-out | Stops when data arrives | n/a | Per load | n/a | Stops when the tab is hidden | Static tint, no loop |
-| M-SPIN | Button pending spinner | S-PENDING | Rotate 360 degrees | 0 | 800 ms per turn, linear | linear | Stops on resolve | n/a | Per pending | n/a | n/a | Static ring plus the changed text ("Redirecting to GitHub") |
-| M-COPY | Copy button feedback | Copy success | Text swaps to "Copied" | 0 | none (instant), reverts after 1.8 s | none | Second copy restarts timer | n/a | Per copy | n/a | n/a | Same (no animation involved) |
-| M-DETAILS | FAQ `details` | Open and close | No animation (native toggle) | 0 | 0 | n/a | n/a | n/a | n/a | n/a | n/a | Same |
-| M-CHART | Charts and topology data swap | New snapshot | Instant swap; stale dims opacity to 0.45 over 150 ms | 0 | 0 (swap) | n/a | n/a | n/a | n/a | n/a | n/a | Same |
-| M-NONE | Everything not listed: numbers, KPI values, status text, table sort, filter chips, form errors, tabs | n/a | Instant | n/a | 0 | n/a | n/a | n/a | n/a | n/a | n/a | Same |
+| ID | Trigger | Element | Properties | Duration | Easing | Interruption | Reduced motion | Test |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| S1-OPEN | Home stage first visible (not with a `#moment-…` link) | S1 stage: now line, camera, lane names, cut button | SVG camera transform, clip reveal; HTML labels by transform | Plays to moment 3 in at most 2.5 s, once | `--ease-out` | Any scroll, Pause, Step or a moment link stops it | No opening: the whole run at rest | `home.spec.ts` first screen and read-through |
+| S1-STEP | Play, Step, Reset, Cut off worker A, read-through position | Same as S1-OPEN | Same; camera push-ins on the wide stage only | `--duration-beat` 600 ms per change; Play holds each step 2 s; the fence holds 1.8 s, then the camera returns | `--ease-out` | Latest action wins; leaving the tab or scrolling pauses Play | Instant steps; Play still works | `home.spec.ts`, `runtime.spec.ts` (under 100 ms to respond) |
+| S1-LABELS | Camera change after the opening | Wide lane names; the cut button | transform only (`100cqh` / `100cqw` of the plot) | `--duration-beat` | `--ease-out` | Follows the camera | Instant | `home.spec.ts` collisions at every step |
+| LATE | Choosing where the late report arrives | Late report still | None (a cut) | 0 | n/a | n/a | Same | `home.spec.ts` move the late report |
+| S2-OPEN | "Separate the layers" (from 1024 px) | `/architecture` layer rows; a plane behind each layer | transform (rows translateY; plane rotateX 6 deg); wires opacity | 360 ms; wires 120 ms | `--ease-out` | A second press reverses from the current position | Button not offered | `public-pages.spec.ts` |
+| S2-MARK | Choosing a flow | One fill per hop wire, in hop order | transform (scaleY), opacity | 480 ms per hop, once | `--ease-out` | A new choice restarts it | No marker | `public-pages.spec.ts` |
+| VT-1 | Docs hub entry to its page | Entry title to the page h1 | View transition morph; the page root is a cut | 320 ms | `--ease-out` | Browser; clicks pass through | 0 s | `view-transitions.spec.ts` |
+| VT-2 | Job row to job page | Row ID to the h1 ID | View transition morph | 320 ms | `--ease-out` | As VT-1 | 0 s | `console-m8.spec.ts` |
+| VT-3 | Demo screen change | Demo stage | Crossfade (opacity) | 120 ms out, 180 ms in | exit then out | As VT-1 | 0 s | `view-transitions.spec.ts` |
+| DIALOG | A dialog opens | `dialog[open]` | opacity, translateY 6 px to 0 | `--duration-overlay-in` 220 ms | `--ease-out` | Closing is instant | None | `console-a11y.spec.ts` dialogs |
+| DRAWER | A drawer opens | `dialog.drawer[open]` | opacity, translateX -16 px to 0 | 220 ms | `--ease-out` | Closing is instant | None | `behaviors.spec.ts` menu |
+| TOAST | A toast appears | `.toast-live` | opacity | 220 ms | `--ease-out` | Next toast replaces it | None | `console-*` specs |
+| ROW | A reconciled snapshot changes a row | Table cells of that row | background colour fade | `--duration-highlight` 400 ms, at most once every 2 s | `--ease-out` | Next change restarts it | None | `console-stream.spec.ts` |
+| PENDING | A request is in flight | Button spinner | transform rotate | 800 ms per turn while pending | linear | Stops with the request | Still | `console-*` specs |
+| HOVER | Hover, focus, press | Links, buttons, rows, heading anchors | colour, text-decoration thickness, anchor opacity | `--duration-hover` 140 ms, press 100 ms | `--ease-out` | Immediate | 0 ms | design guards |
+| CUR-1 | Pointer or arrow keys on an Observability chart | Cursor line, readouts on all four charts | None (a cut) | 0 | n/a | Latest input wins; Escape clears | Same | `console-m8.spec.ts` |
+| NONE | Everything else: numbers, statuses, sorting, chips, form errors, live state, replay steps, query sentence | n/a | Instant | 0 | n/a | n/a | Same | `runtime.spec.ts` (no frame loop or running animation at rest) |
 
-Budget check against MASTER section 9: hero 560 ms (450 to 650), section 260 ms (180 to 350), hover 150 ms (120 to 180), overlays 160 to 200 ms (160 to 240), route 180 ms (150 to 250). Atlas steps at 600 ms and the topology pulse at 1200 ms are outside the section 9 table but within "graph pulses only when a job is active"; they are user-driven or data-driven, not entrance motion.
+Retired with the redesign: M-HERO, M-SECTION, M-ROUTE, the Atlas token, node and ring motions, M-TOPO pulse, M-SKEL pulse and the M-CHART stale dim (skeletons and stale data no longer animate). Cut in M8: the doc Step direction and the WebGL layer.
 
 ## 3. Implementation rules
 
@@ -106,3 +102,16 @@ Status: implemented and tested on Chromium only. Source: TASK-M7-FE-01.
 No scroll hijacking: a wheel event scrolls the document by the native amount (tested). No animation library was added.
 
 Asset inventory changes: the architecture diagram (`/architecture`) is now drawn as an inline SVG reusing the Atlas shapes (service block, chamfered worker, slotted store). The console preview image on `/` is still an HTML sample labelled "preview sample, not a capture of shipped software": a real capture is blocked until the console is connected to live data (M6).
+
+## 7. Redesign M8 addendum (P1 motion)
+
+| ID | Trigger | Element | Properties | Duration | Easing | Interruption | Reduced motion | Test |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| S2-OPEN | "Separate the layers" button (from 1024 px) | `/architecture` cross-section rows; a plane behind each layer | transform (translateY per row, plane rotateX 6 deg); wires hidden (opacity) during the move and redrawn longer at its end | 360 ms | cubic-bezier(0.2, 0, 0, 1) | A second press reverses from the current position (CSS transition) | Button not offered; flat view | `public-pages.spec.ts` S2 tests |
+| S2-MARK | Choosing a flow | One fill per hop wire, in hop order | transform (scaleY), opacity | 480 ms per hop, run once | cubic-bezier(0.2, 0, 0, 1) | A new choice restarts the run | No marker; hops still marked | `public-pages.spec.ts` (animations listed, then none running) |
+| VT-1 | Docs hub entry to its page | Entry title to the page h1 (`doc-<slug>`) | View transition morph; root is a cut | 320 ms | cubic-bezier(0.2, 0, 0, 1) | Browser default; clicks pass through | 0 s | `view-transitions.spec.ts` |
+| VT-2 | Job row to job page | Row short ID to the h1 ID (`job-<id>`), rendered at once from the route | View transition morph | 320 ms | cubic-bezier(0.2, 0, 0, 1) | As VT-1 | 0 s | `console-m8.spec.ts` |
+| VT-3 | Demo screen change | The demo stage | Crossfade (opacity) | 120 ms out, 180 ms in | exit cubic-bezier(0.4, 0, 1, 1), enter cubic-bezier(0.2, 0, 0, 1) | As VT-1 | 0 s | `view-transitions.spec.ts` |
+| CUR-1 | Pointer or arrow keys over an Observability chart | One cursor line and readouts on all four charts | none (a cut) | none | none | Latest input wins; Escape clears | Same | `console-m8.spec.ts` |
+
+Cut: the doc Step direction (previous and next links). `Link transitionTypes` started no view transition in this build (Next 16.4.6, React 19.3.1), so those links stay cuts.

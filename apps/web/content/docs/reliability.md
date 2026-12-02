@@ -73,13 +73,13 @@ Because delivery is at-least-once, any effect your handler has outside the datab
 
 | Failure | What happens | Verified |
 | --- | --- | --- |
-| A worker crashes | Lease expires, job is retried if budget remains | In-process test, a `kill -9` test, a SIGKILLed worker container in the M8 benchmark (all attempts recovered) and an independent audit drill (28 s after the kill, 12 of 12 jobs succeeded). Local, arm64 |
-| A worker is partitioned | Its reports are rejected after expiry; its handler may keep running | Fence denials tested for every reason |
-| A worker is revoked | New claims, renewals and reports are refused | Tested, including revocation racing an in-flight report |
-| The control plane restarts | Unavailable while down; nothing uncommitted was acknowledged; recovery on start | A job survived a SIGTERM and restart in the M4 curl guide, and a delayed job survived `docker compose restart control-plane` in the audit drill |
-| PostgreSQL is unavailable | Readiness fails, writes answer 503, claims pause | A database-outage chaos test, and the M8 alert drill stopped PostgreSQL and saw admissions answer 503. Local only |
-| A handler ignores cancellation | The result is not accepted; the goroutine keeps running | Documented limit |
-| A result is too large | Job fails permanently with `result_too_large` | Specified; tested at the SDK level |
+| [A worker crashes](#case-worker-crash) | Lease expires, job is retried if budget remains | In-process test, a `kill -9` test, a SIGKILLed worker container in the M8 benchmark (all attempts recovered) and an independent audit drill (28 s after the kill, 12 of 12 jobs succeeded). Local, arm64 |
+| [A worker is partitioned](#case-worker-partitioned) | Its reports are rejected after expiry; its handler may keep running | Fence denials tested for every reason |
+| [A worker is revoked](#case-worker-revoked) | New claims, renewals and reports are refused | Tested, including revocation racing an in-flight report |
+| [The control plane restarts](#case-control-plane-restart) | Unavailable while down; nothing uncommitted was acknowledged; recovery on start | A job survived a SIGTERM and restart in the M4 curl guide, and a delayed job survived `docker compose restart control-plane` in the audit drill |
+| [PostgreSQL is unavailable](#case-postgres-unavailable) | Readiness fails, writes answer 503, claims pause | A database-outage chaos test, and the M8 alert drill stopped PostgreSQL and saw admissions answer 503. Local only |
+| [A handler ignores cancellation](#case-ignores-cancellation) | The result is not accepted; the goroutine keeps running | Documented limit |
+| [A result is too large](#case-result-too-large) | Job fails permanently with `result_too_large` | Specified; tested at the SDK level |
 
 ## What has been tested
 

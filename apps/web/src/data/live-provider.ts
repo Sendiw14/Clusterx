@@ -1,3 +1,4 @@
+import type { WorkerQuery } from "@/features/workers/fleet";
 import { createClusterxClient, type components } from "@clusterx/sdk-ts";
 import type { ApiToken, ApiTokenCreate, ApiTokenCreated, AuditEvent, AuditQuery, ConsoleProvider, CredentialQuery, Handler, JobCreate, Metric, Series, WorkerCredential, WorkerCredentialCreated } from "./console-provider";
 import type { ApiFailure, Attempt, Config, Job, JobEvent, JobQuery, JobSummary, MetricsOverview, Page, Result, Worker, WorkerDetail } from "./provider";
@@ -99,10 +100,10 @@ export class LiveProvider implements ConsoleProvider {
   listAttempts(id: string): Promise<Result<{ items: Attempt[] }>> {
     return this.run(() => this.client.GET("/api/v1/jobs/{id}/attempts", { params: { path: { id } } }) as never);
   }
-  listJobEvents(id: string): Promise<Result<{ items: JobEvent[] }>> {
+  listJobEvents(id: string): Promise<Result<{ items: JobEvent[]; has_more?: boolean }>> {
     return this.run(() => this.client.GET("/api/v1/jobs/{id}/events", { params: { path: { id }, query: { limit: 200 } } }) as never);
   }
-  listWorkers(q: { cursor?: string; limit?: number }): Promise<Result<Page<Worker>>> {
+  listWorkers(q: WorkerQuery): Promise<Result<Page<Worker>>> {
     return this.run(() => this.client.GET("/api/v1/workers", { params: { query: q } }) as never);
   }
   getWorker(id: string): Promise<Result<WorkerDetail>> {

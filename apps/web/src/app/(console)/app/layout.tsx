@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import type { ReactNode } from "react";
+import "@/features/trace/trace.css";
+import "@/features/docs-figures/docs-figures.css";
+import "@/features/console/console.css";
 import { getSession, roleOf } from "@/lib/session";
 import { ConsoleProviders } from "../console-providers";
 
@@ -20,7 +23,7 @@ export default async function ConsoleLayout({ children }: { children: ReactNode 
     redirect(`/auth/end?${q}`);
   }
   return (
-    <div className="console-root bg-canvas text-ink">
+    <div className="console-root bg-paper text-ink">
       <ConsoleProviders
         role={roleOf(session)}
         login={session.kind === "active" ? session.user.login : undefined}

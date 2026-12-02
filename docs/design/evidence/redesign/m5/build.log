@@ -1,0 +1,63 @@
+
+> web@0.0.0 build ~/Documents/Clusterx/apps/web
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 16ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 264ms
+  Running TypeScript ...
+  Finished TypeScript in 923ms ...
+  Collecting page data using 9 workers ...
+  Generating static pages using 9 workers (0/19) ...
+  Generating static pages using 9 workers (4/19) 
+  Generating static pages using 9 workers (9/19) 
+  Generating static pages using 9 workers (14/19) 
+✓ Generating static pages using 9 workers (19/19) in 413ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /[...unmatched]
+├ ƒ /app
+├ ƒ /app/activity
+├ ƒ /app/jobs
+├ ƒ /app/jobs/[id]
+├ ƒ /app/jobs/new
+├ ƒ /app/observability
+├ ƒ /app/settings
+├ ƒ /app/settings/preferences
+├ ƒ /app/settings/tokens
+├ ƒ /app/workers
+├ ƒ /app/workers/[id]
+├ ○ /apple-icon.png
+├ ○ /architecture
+├ ƒ /auth/callback
+├ ƒ /auth/end
+├ ƒ /auth/github
+├ ƒ /bff/api/v1/[...path]
+├ ƒ /bff/logout
+├ ƒ /bff/session
+├ ƒ /bff/stream
+├ ○ /changelog
+├ ○ /demo
+├ ○ /docs
+├ ○ /docs/api
+├ ○ /docs/concepts
+├ ○ /docs/deployment
+├ ○ /docs/quickstart
+├ ○ /docs/reliability
+├ ○ /docs/search-index.json
+├ ○ /docs/security
+├ ○ /docs/workers
+├ ○ /icon.svg
+└ ƒ /login
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

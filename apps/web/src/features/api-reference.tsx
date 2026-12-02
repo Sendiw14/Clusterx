@@ -1,4 +1,5 @@
 import { CodeBlock, Notice } from "@clusterx/ui";
+import { ApiIndex } from "./api-index";
 import { EXECUTED_IN_CURL_GUIDE, type ApiModel, type FieldRow, type Operation } from "@/lib/docs/openapi";
 
 const cell = (s: string) => (s ? s : "");
@@ -41,6 +42,9 @@ function Op({ o }: { o: Operation }) {
         {o.served === false ? <li><span className="chip-s" data-s="no">Not served yet: answers 404 not_found_route</span></li> : null}
         {EXECUTED_IN_CURL_GUIDE.has(o.id) ? <li><span className="chip-s" data-s="ok">Executed in the M4 curl guide</span></li> : null}
       </ul>
+      {/* Contract beside its examples on wide screens; on phones the examples follow the contract. */}
+      <div className="op-grid">
+      <div className="op-contract">
       {o.params.length ? (
         <div className="card tbl-wrap doc-table" role="region" tabIndex={0} aria-label={`Parameters of ${o.id}`}>
           <table className="tbl">
@@ -57,9 +61,6 @@ function Op({ o }: { o: Operation }) {
         </div>
       ) : null}
       {o.requestType ? <><h5 className="op-sub">Request body: <code>{o.requestType}</code></h5><FieldTable rows={o.requestRows} caption={`Request body fields of ${o.id}`} /></> : null}
-      {o.requestExamples.slice(0, 2).map((e) => (
-        <div className="doc-code" key={`rq-${e.label}`}><CodeBlock code={e.json} language={`JSON, request, ${e.label}`} label={`Example request for ${o.id}: ${e.label}`} /></div>
-      ))}
       <h5 className="op-sub">Responses</h5>
       <div className="card tbl-wrap doc-table" role="region" tabIndex={0} aria-label={`Responses of ${o.id}`}>
         <table className="tbl">
@@ -76,9 +77,19 @@ function Op({ o }: { o: Operation }) {
           </tbody>
         </table>
       </div>
+      </div>
+      {o.requestExamples.length || o.responseExamples.length ? (
+      <div className="op-examples">
+      <h5 className="op-sub">Examples</h5>
+      {o.requestExamples.slice(0, 2).map((e) => (
+        <div className="doc-code" key={`rq-${e.label}`}><CodeBlock code={e.json} language={`JSON, request, ${e.label}`} label={`Example request for ${o.id}: ${e.label}`} /></div>
+      ))}
       {o.responseExamples.slice(0, 2).map((e) => (
         <div className="doc-code" key={`rs-${e.label}`}><CodeBlock code={e.json} language={`JSON, response ${e.status ?? ""}, ${e.label}`} label={`Example response for ${o.id}: ${e.label}`} /></div>
       ))}
+      </div>
+      ) : null}
+      </div>
     </section>
   );
 }
@@ -117,6 +128,7 @@ export function ApiReference({ api }: { api: ApiModel }) {
       </div>
 
       <h2 id="operations" className="doc-h">Operations<a className="anchor" href="#operations" aria-label="Link to section: Operations">#</a></h2>
+      <ApiIndex ops={api.operations.map((o) => ({ id: o.id, method: o.method, path: o.path, summary: o.summary, served: o.served }))} />
       {groups.map((g) => (
         <section key={g.name} aria-labelledby={`tag-${g.name}`}>
           <h3 id={`tag-${g.name}`} className="doc-h">{g.name[0]!.toUpperCase() + g.name.slice(1)}<a className="anchor" href={`#tag-${g.name}`} aria-label={`Link to section: ${g.name}`}>#</a></h3>

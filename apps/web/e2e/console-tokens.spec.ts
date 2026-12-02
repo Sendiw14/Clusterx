@@ -19,6 +19,10 @@ test.describe("API tokens and worker credentials (operator)", () => {
     const reveal = await createToken(page, name);
     const secret = (await reveal.getByTestId("secret-value").innerText()).trim();
     expect(secret).toMatch(/^cxt_/);
+    // While it is on screen, the secret is in no browser storage, cookie or URL.
+    const stored = await page.evaluate(() => JSON.stringify([{ ...localStorage }, { ...sessionStorage }, document.cookie, location.href]));
+    expect(stored).not.toContain(secret);
+    expect(JSON.stringify(await page.context().cookies())).not.toContain(secret);
     // The reveal blocks: Esc does not close it and Done stays disabled until the user confirms.
     await page.keyboard.press("Escape");
     await expect(reveal).toBeVisible();

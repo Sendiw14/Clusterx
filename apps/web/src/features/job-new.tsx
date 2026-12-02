@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Button, Card, Notice, Select, TextInput, Textarea, useOnline, useToast } from "@clusterx/ui";
 import { useConsoleProvider } from "@/data/context";
 import type { Handler } from "@/data/console-provider";
@@ -65,6 +65,32 @@ function validate(d: Draft, h: Handler | undefined, cfg: Config): { body?: Recor
   return { issues, body: { handler_name: h!.name, handler_version: v!.version, payload, priority, max_attempts, timeout_seconds, run_after } };
 }
 
+/**
+ * Bench (brief 6.12): exactly what Submit will send, built by the same `validate` that builds the request. The CSRF token
+ * and the session cookie travel too but are never shown; nothing here is a secret.
+ */
+function Preview({ body, issues, idemKey, bytes, max }: { body?: Record<string, unknown>; issues: number; idemKey: string; bytes: number; max: number }) {
+  const ref = useRef<HTMLDetailsElement>(null);
+  useEffect(() => { if (ref.current && window.matchMedia("(max-width: 1023px)").matches) ref.current.open = false; }, []);
+  const pctUsed = Math.min(100, (bytes / max) * 100);
+  return (
+    <details ref={ref} className="bench-preview" open>
+      <summary>Request preview</summary>
+      <p className="meta">Sent through the console&apos;s server to the control plane. Your session and CSRF token go with it and are not shown.</p>
+      <pre className="jsonblock" tabIndex={0} aria-label="Request line and headers" data-testid="preview-head">{`POST /api/v1/jobs
+Content-Type: application/json
+Idempotency-Key: ${idemKey}`}</pre>
+      {body ? <pre className="jsonblock" tabIndex={0} aria-label="Request body" data-testid="preview-body">{JSON.stringify(body, null, 2)}</pre>
+        : <p className="bench-wait" data-testid="preview-body">Not ready to send: {issues} problem{issues === 1 ? "" : "s"} to fix first.</p>}
+      <div className="bench-meter">
+        <span className="label">Payload size</span>
+        <span className="meter" aria-hidden="true"><i style={{ inlineSize: `${pctUsed}%` }} data-over={bytes > max || undefined} /></span>
+        <span className="meta">{bytes.toLocaleString("en")} of {max.toLocaleString("en")} bytes ({Math.round((bytes / max) * 100)} percent of the limit)</span>
+      </div>
+    </details>
+  );
+}
+
 function Form({ handlers, cfg }: { handlers: Handler[]; cfg: Config }) {
   const p = useConsoleProvider();
   const router = useRouter();
@@ -96,7 +122,7 @@ function Form({ handlers, cfg }: { handlers: Handler[]; cfg: Config }) {
   async function submit(e: FormEvent) {
     e.preventDefault();
     if (pending) return;
-    const v = validate(d, h, cfg);
+    const v = draft; // the same object the preview shows
     setLocal(v.issues);
     setFail(null);
     if (!v.body) return;
@@ -111,12 +137,15 @@ function Form({ handlers, cfg }: { handlers: Handler[]; cfg: Config }) {
     } else setFail(r.error);
   }
 
+  // The React compiler memoizes these; the preview and Submit read the same object.
+  const draft = validate(d, h, cfg);
+  const bytes = new TextEncoder().encode(d.payload).length;
   const server = fail ? fieldIssues(fail) : [];
   const errFor = (field: string) => [...local, ...server].find((i) => i.field === field)?.message;
   const summary = [...local, ...server];
 
   return (
-    <form onSubmit={(e) => void submit(e)} noValidate style={{ display: "grid", gap: "var(--space-4)", maxWidth: "46rem" }}>
+    <form onSubmit={(e) => void submit(e)} noValidate className="bench">
       {replay ? <Notice variant="info" lead="This job was already submitted." actions={<Link className="btn btn-sm" href={`/app/jobs/${replay.id}`}>Open job {replay.id.slice(-8)}</Link>}>The same idempotency key and request were seen before, so nothing new was created.</Notice> : null}
       {fail && !server.length ? <Notice variant="error" lead={fail.code === "idempotency_conflict" ? "Key conflict." : "The job was not submitted."} role="alert">{describeFailure(fail)}{fail.requestId ? <> Request id <span className="mono">{fail.requestId}</span>.</> : null}</Notice> : null}
       {summary.length ? (
@@ -166,6 +195,7 @@ function Form({ handlers, cfg }: { handlers: Handler[]; cfg: Config }) {
           <TextInput label="Idempotency key" help="Sent with the request. Submitting twice with the same key and the same content creates one job. It changes when you edit the form." value={key} onChange={(e) => { setKey(e.target.value); setFail(null); }} className="mono" autoComplete="off" spellCheck={false} />
         </div>
       </Card>
+      <Preview body={draft.body} issues={draft.issues.length} idemKey={key} bytes={bytes} max={cfg.limits.payload_max_bytes} />
       <div className="toolbar">
         <Button type="submit" variant="primary" pending={pending} unavailable={!online}>{pending ? "Submitting…" : "Submit job"}</Button>
         {!online ? <span className="meta">You are offline. Changes are disabled until you reconnect.</span> : null}
