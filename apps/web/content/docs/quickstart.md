@@ -178,7 +178,7 @@ Always quote the `request_id` from an error body when reporting a problem.
 The console signs people in with GitHub, and that needs an OAuth app that you register and that the owner has not set up (nothing in this repository fakes a login in production). There is therefore **no console in the clean-checkout path above**. The one way to see the console locally is the end-to-end test harness, which starts a throwaway stack with a **mock OAuth server** standing in for GitHub:
 
 - The real Go control plane and worker built from your checkout, two workers, and a private PostgreSQL 18 cluster on port 55440. Control plane on 18180 (gRPC 19190, metrics 19191), mock OAuth on 19300, web server on 3100. It does not touch the compose stack above.
-- Needs Node 26 with pnpm 9.15.9, Go 1.27.4, PostgreSQL 18 binaries (set `CLUSTERX_E2E_PG_BIN` if they are not at `/opt/homebrew/opt/postgresql@18/bin`) and Playwright's browsers (`pnpm --filter web exec playwright install chromium`).
+- Needs Node 26 with pnpm 9.15.9, Go 1.27.5, PostgreSQL 18 binaries (set `CLUSTERX_E2E_PG_BIN` if they are not at `/opt/homebrew/opt/postgresql@18/bin`) and Playwright's browsers (`pnpm --filter web exec playwright install chromium`).
 
 ```sh
 pnpm install
