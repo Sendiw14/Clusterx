@@ -7,7 +7,7 @@ an operator console and a documentation site.</p>
 <p align="center">
   <a href="https://github.com/Sendiw14/Clusterx/actions/workflows/ci.yml"><img alt="ci" src="https://github.com/Sendiw14/Clusterx/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://github.com/Sendiw14/Clusterx/actions/workflows/security.yml"><img alt="security" src="https://github.com/Sendiw14/Clusterx/actions/workflows/security.yml/badge.svg"></a>
-  <img alt="status: pre-1.0, not released" src="https://img.shields.io/badge/status-pre--1.0%20%C2%B7%20not%20released-orange">
+  <img alt="version: 1.0 release candidate" src="https://img.shields.io/badge/version-1.0%20release%20candidate-blue">
   <a href="LICENSE"><img alt="license: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue"></a>
 </p>
 
@@ -23,7 +23,7 @@ back. PostgreSQL is the single source of truth: every state change is one short 
 after it commits, and an attempt that lost its lease can no longer change the outcome. The operator console shows
 what the database says — queue age, workers, attempts, leases, events — and lets operators cancel, retry and drain.
 
-**Status: pre-1.0, not released.** It is built against the contract in [`docs/product/MASTER_PROMPT.md`](docs/product/MASTER_PROMPT.md).
+**Status: 1.0 release candidate.** What is left before the final 1.0: [release gates](docs/testing/release-gates.md). It is built against the contract in [`docs/product/MASTER_PROMPT.md`](docs/product/MASTER_PROMPT.md).
 What is implemented, tested and still open is tracked in [`docs/product/traceability.md`](docs/product/traceability.md)
 and [`docs/testing/release-gates.md`](docs/testing/release-gates.md).
 
