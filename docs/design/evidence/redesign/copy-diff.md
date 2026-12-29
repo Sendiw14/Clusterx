@@ -112,3 +112,15 @@ Status: started at M1. Each row: where, before (at `ce58972`), after, and why. M
 | Where | Before | After | Why |
 | --- | --- | --- | --- |
 | /app/jobs, past the tenth page | (none) | "More than 500 jobs match. Narrow the filters or the time window to find a job without paging." | Brief 6.21; D-92 |
+
+## Version 1.0 wording (2026-12-30)
+
+The owner asked for "1.0" in place of the not-released wording. This departs from brief 6.5 ("Keep the no-releases state") and from
+`MASTER_PROMPT.md` ("no fictitious versions"): no Git tag or GitHub release exists yet. The changelog page says so.
+
+| Where | Before | After |
+| --- | --- | --- |
+| Footer | "Release status: not yet released. No version has shipped." | "Version 1.0" |
+| /changelog notice | "No releases yet. CLUSTERX 1.0 has not shipped. ..." | "Version 1.0. Install it from source: there is no tagged or prebuilt download. What is still open is listed at the end of this page." |
+| /changelog heading | "Unreleased (pre-1.0)" | "Version 1.0" |
+| README | "Status: pre-1.0, not released." | "Version: 1.0." with a link to the open release gates |
