@@ -12,9 +12,9 @@ an operator console and a documentation site.</p>
 </p>
 
 <p align="center">
-  <img src="apps/web/public/images/console/job-dossier-16x10.webp" alt="CLUSTERX job page for a fail_n_times job that failed on attempt 1 with planned_failure (retryable) and succeeded on attempt 2: state sentence, a to-scale trace of the record and both attempts, attempt details with the worker's log line, payload and result" width="100%">
+  <img src="docs/assets/readme-home.webp" alt="CLUSTERX home page: the headline Jobs that outlive their workers above a trace of one job. Worker A is cut off and its lease expires, worker B finishes attempt 2, and worker A's late result is rejected with job_terminal" width="100%">
 </p>
-<p align="center"><sub>Real capture of <code>/app/jobs/[id]</code> on a local stack with mock OAuth, 2 December 2026, taken from the redesign work on top of commit <code>ce58972</code>. Provenance: <code>apps/web/src/content/console-capture.ts</code>.</sub></p>
+<p align="center"><sub>The home page of the web app, captured on 30 December 2026. The trace is illustrative and scripted, not a live run.</sub></p>
 
 ## What it is
 
