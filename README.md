@@ -7,14 +7,14 @@ an operator console and a documentation site.</p>
 <p align="center">
   <a href="https://github.com/Sendiw14/Clusterx/actions/workflows/ci.yml"><img alt="ci" src="https://github.com/Sendiw14/Clusterx/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://github.com/Sendiw14/Clusterx/actions/workflows/security.yml"><img alt="security" src="https://github.com/Sendiw14/Clusterx/actions/workflows/security.yml/badge.svg"></a>
-  <img alt="status: pre-1.0, not released" src="https://img.shields.io/badge/status-pre--1.0%20%C2%B7%20not%20released-orange">
+  <img alt="version: 1.0" src="https://img.shields.io/badge/version-1.0-blue">
   <a href="LICENSE"><img alt="license: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue"></a>
 </p>
 
 <p align="center">
-  <img src="apps/web/public/images/console/job-dossier-16x10.webp" alt="CLUSTERX job page for a fail_n_times job that failed on attempt 1 with planned_failure (retryable) and succeeded on attempt 2: state sentence, a to-scale trace of the record and both attempts, attempt details with the worker's log line, payload and result" width="100%">
+  <img src="docs/assets/readme-home.webp" alt="CLUSTERX home page: the headline Jobs that outlive their workers above a trace of one job. Worker A is cut off and its lease expires, worker B finishes attempt 2, and worker A's late result is rejected with job_terminal" width="100%">
 </p>
-<p align="center"><sub>Real capture of <code>/app/jobs/[id]</code> on a local stack with mock OAuth, 2 December 2026, taken from the redesign work on top of commit <code>ce58972</code>. Provenance: <code>apps/web/src/content/console-capture.ts</code>.</sub></p>
+<p align="center"><sub>The home page of the web app, captured on 30 December 2026. The trace is illustrative and scripted, not a live run.</sub></p>
 
 ## What it is
 
@@ -23,7 +23,7 @@ back. PostgreSQL is the single source of truth: every state change is one short 
 after it commits, and an attempt that lost its lease can no longer change the outcome. The operator console shows
 what the database says — queue age, workers, attempts, leases, events — and lets operators cancel, retry and drain.
 
-**Status: pre-1.0, not released.** It is built against the contract in [`docs/product/MASTER_PROMPT.md`](docs/product/MASTER_PROMPT.md).
+**Version: 1.0.** Open items: [release gates](docs/testing/release-gates.md). It is built against the contract in [`docs/product/MASTER_PROMPT.md`](docs/product/MASTER_PROMPT.md).
 What is implemented, tested and still open is tracked in [`docs/product/traceability.md`](docs/product/traceability.md)
 and [`docs/testing/release-gates.md`](docs/testing/release-gates.md).
 

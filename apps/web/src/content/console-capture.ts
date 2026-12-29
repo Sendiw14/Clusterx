@@ -1,5 +1,5 @@
 /**
- * Provenance of the console capture on the home page, row 6 (asset A-11, also the README screenshot A-12). The images are
+ * Provenance of the console capture on the home page, row 6 (asset A-11). The images are
  * art-directed crops of one real screenshot of `/app/jobs/[id]` from the local E2E stack: its own PostgreSQL 18 cluster,
  * the real control plane and real workers running the example handlers, signed in through the real OAuth flow against a
  * local mock. Regenerate with `CAPTURE_A11=1 CAPTURE_A11_OUT=<dir> pnpm exec playwright test --project=chromium

@@ -27,7 +27,7 @@ Review sheet: `docs/design/evidence/redesign/m2-mark-sheet.png` (16, 32, 180 px;
 | --- | --- | --- | --- | --- | --- |
 | A-06 | State figures: fence (403), open end (404), empty lane | `apps/web/src/features/state-figures.tsx` | Rendered at build | Project | Inline SVG |
 | A-11 | Console captures: job dossier, crops 16:10 (1600 x 1000), 4:3 (1200 x 900), 4:5 (1000 x 1250) in `apps/web/public/images/console/` | Real local E2E stack, `/app/jobs/[id]`, job `01a2374b-5a98-7792-a75d-26eb86169960`, captured 2026-12-02T15:06:58Z at 1440 x 900, scale 2, UTC; seed: one `fail_n_times` job, `n` 1, `max_attempts` 3. Record: `apps/web/src/content/console-capture.ts` | `CAPTURE_A11=1 CAPTURE_A11_OUT=<dir> pnpm exec playwright test --project=chromium e2e/capture-a11.spec.ts`, then `python3 scripts/crop-a11.py <dir>/job-dossier-raw.png public/images/console` (asserts 200 KB or less) | Project | 51.7, 40.1 and 53.4 KB WebP |
-| A-12 | README screenshot | The A-11 16:10 crop | As A-11 | Project | Same file |
+| A-12 | README screenshot | Home page first screen, 1280 x 800 at 2x, UTC, reduced motion, captured 2026-12-30 (before: the A-11 16:10 crop) | Production build of `8ac3c6a` in Chrome; the trace is illustrative | Project | `docs/assets/readme-home.webp` |
 
 ## M7
 

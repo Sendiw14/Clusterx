@@ -97,3 +97,4 @@ Images under `m1/` unless noted.
 | D-91 | Docs search in Safari | major | Retry after a failed index load closed the box before the click landed. Present before the redesign. | Fixed 2026-12-02 (test added) |
 | D-92 | Jobs list | minor | The "more than 500 jobs match" state of brief 6.21 was missing, and RD-16 was wrongly reported PASS. | Fixed 2026-12-02: shown past the tenth page (the API gives no total) |
 | D-93 | Parallel tests | minor (test) | The API-outcomes test could hit the shared mutation rate limit (429). | Fixed 2026-12-02: it waits out Retry-After; assertions unchanged |
+| D-94 | Demo tour test, Firefox on GitHub | minor (test) | The network-trap test timed out once (run 52586688073): after "Config" the "Jobs" screen never appeared. It clicked the next screen without waiting for the last change. Cause not proven. | 2026-12-30: the tour waits for each screen's heading, as the banner test does; assertions unchanged. Not yet run in a browser |
