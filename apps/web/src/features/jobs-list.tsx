@@ -213,6 +213,8 @@ export function JobsListView({ filters, onFilters, jobLink, headingLevel = 2 }: 
                   rows={page.items}
                   rowKey={(j) => j.id}
                 />
+                {/* The API gives no total: only past the tenth page of 50 is "more than 500" known to be true. */}
+                {stack.length >= 10 ? <div style={{ padding: "var(--space-3) var(--space-4)" }}><Notice variant="info" lead="More than 500 jobs match.">Narrow the filters or the time window to find a job without paging.</Notice></div> : null}
                 <Pagination
                   hasPrev={stack.length > 0}
                   hasNext={Boolean(page.next_cursor)}

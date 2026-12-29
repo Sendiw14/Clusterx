@@ -1,4 +1,5 @@
 "use client";
+import { clearJobDraft } from "@/features/job-draft";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
@@ -43,6 +44,7 @@ export function ConsoleProviders({ role, login, csrf, unavailable, children }: {
     try {
       const r = await fetch("/bff/logout", { method: "POST", credentials: "same-origin", headers: { "X-CSRF-Token": csrf ?? "" } });
       if (r.ok || r.status === 401) {
+        clearJobDraft(); // an explicit sign-out leaves no payload behind for whoever uses this tab next (expiry keeps it)
         rt.markEnded();
         // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- a full navigation drops all console state
         window.location.href = "/login?reason=signed_out";

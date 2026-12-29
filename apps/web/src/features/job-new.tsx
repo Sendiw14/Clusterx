@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { JOB_DRAFT_KEY } from "./job-draft";
 import { Button, Card, Notice, Select, TextInput, Textarea, useOnline, useToast } from "@clusterx/ui";
 import { useConsoleProvider } from "@/data/context";
 import type { Handler } from "@/data/console-provider";
@@ -11,21 +12,20 @@ import { Load } from "./common";
 import { describeFailure, fieldIssues, newKey } from "./failure";
 import { useResource } from "./use-resource";
 
-const DRAFT = "clusterx:new-job-draft";
 interface Draft { handler: string; version: string; payload: string; priority: string; attempts: string; timeout: string; runAfter: string }
 
 // OQ-01 (ADR-0006 section 6): per-tab sessionStorage, cleared on submit success and on logout (tab close). Never localStorage, never sent anywhere.
 function readDraft(): Partial<Draft> {
   try {
-    return JSON.parse(sessionStorage.getItem(DRAFT) ?? "{}") as Partial<Draft>;
+    return JSON.parse(sessionStorage.getItem(JOB_DRAFT_KEY) ?? "{}") as Partial<Draft>;
   } catch {
     return {};
   }
 }
 function writeDraft(d: Draft | null) {
   try {
-    if (d) sessionStorage.setItem(DRAFT, JSON.stringify(d));
-    else sessionStorage.removeItem(DRAFT);
+    if (d) sessionStorage.setItem(JOB_DRAFT_KEY, JSON.stringify(d));
+    else sessionStorage.removeItem(JOB_DRAFT_KEY);
   } catch {
     /* storage unavailable: the form still works, the draft is just not kept */
   }
