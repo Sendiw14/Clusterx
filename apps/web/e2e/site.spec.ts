@@ -143,11 +143,11 @@ test.describe("architecture and changelog", () => {
 
   test("changelog: only merged milestones, no invented version numbers or release dates", async ({ page }) => {
     await page.goto("/changelog", { waitUntil: "networkidle" });
-    await expect(page.getByRole("heading", { name: "Unreleased (pre-1.0)" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Version 1.0" })).toBeVisible();
     const heads = await page.locator("main h2, main h3").allTextContents();
-    for (const h of heads) expect(h.replace("pre-1.0", ""), h).not.toMatch(/\bv\d+\.\d+|\b\d+\.\d+\.\d+/);
+    for (const h of heads) expect(h, h).not.toMatch(/\bv\d+\.\d+|\b\d+\.\d+\.\d+/);
     const t = await page.locator("main").innerText();
-    expect(t).toMatch(/No releases yet/);
+    expect(t).toMatch(/no tagged or prebuilt download/);
     expect(t).not.toMatch(/released on|Released:/i);
     for (const m of ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9"]) expect(t).toContain(m);
     // AUDIT-M9 F-06: M8 is merged, and the page must say what was and was not run (CI never ran, reference host not run).

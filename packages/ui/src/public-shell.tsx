@@ -66,7 +66,7 @@ const DOC_PAGES = [
 ] as const;
 const GITHUB_URL = "https://github.com/Sendiw14/Clusterx";
 
-/** Footer: four link groups, release status (never a fabricated version) and the UTC rule. */
+/** Footer: four link groups, version and the UTC rule. */
 export function PublicFooter() {
   return (
     <footer className="pub-f">
@@ -104,7 +104,7 @@ export function PublicFooter() {
           </nav>
         </div>
         <div className="fine">
-          <span>Release status: not yet released. No version has shipped.</span>
+          <span>Version 1.0</span>
           <span>Times are shown in UTC unless a time zone is set.</span>
         </div>
       </div>

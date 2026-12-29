@@ -1,6 +1,6 @@
-## Unreleased (pre-1.0)
+## Version 1.0
 
-No version of CLUSTERX has been released. Nothing below is a release, a version number or a promise of a date. This is the list of milestones that have been merged into the main branch, taken from the repository history. Dates are UTC and are the commit dates.
+These are the milestones that make up version 1.0, as merged into the main branch and taken from the repository history. Dates are UTC and are the commit dates.
 
 > [!NOTE] The tag `contract-m1-draft.4` marks an internal contract snapshot. It is not a release.
 
@@ -77,7 +77,7 @@ All of it was run **locally only** (macOS with a Colima VM, arm64). No reference
 
 ## Migration notes
 
-None. There is no released version to migrate from, so there are no upgrade steps and no compatibility promise. Database migrations are forward-only and numbered; migrations 0001 to 0004 exist.
+None. Version 1.0 is the first version, so there are no upgrade steps. There is no compatibility promise. Database migrations are forward-only and numbered; migrations 0001 to 0004 exist.
 
 ## Not yet in this history
 

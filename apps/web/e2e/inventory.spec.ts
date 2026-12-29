@@ -6,7 +6,7 @@ import { bff, openConsole } from "./console";
  * interaction-inventory.md), each checked in the browser on the real stack.
  */
 test.describe("inventory: public", () => {
-  test("shared frame: in-app navigation moves focus to main; the footer keeps its four groups, release status, time zone and license", async ({ page }) => {
+  test("shared frame: in-app navigation moves focus to main; the footer keeps its four groups, version, time zone and license", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/", { waitUntil: "networkidle" });
     await page.locator("header").getByRole("link", { name: "Changelog" }).click();
@@ -15,7 +15,7 @@ test.describe("inventory: public", () => {
     const footer = page.getByRole("contentinfo");
     for (const g of ["Product", "Docs", "Project"]) await expect(footer.getByRole("navigation", { name: g === "Docs" ? "Documentation" : g })).toBeVisible();
     await expect(footer).toContainText("Self-hosted distributed job processing.");
-    await expect(footer).toContainText("not yet released. No version has shipped.");
+    await expect(footer).toContainText("Version 1.0");
     await expect(footer).toContainText("UTC");
     await expect(footer).toContainText("Apache-2.0");
   });
