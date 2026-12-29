@@ -8,7 +8,7 @@ import { runAxe } from "./helpers";
  */
 const clean = (r: { serious: number; critical: number; violations: unknown }) => expect(r.serious + r.critical, JSON.stringify(r.violations)).toBe(0);
 
-// One test per state, so one finding never hides another. Known: in Firefox six axe rules crash the tab on the job page (D-81, open).
+// One test per state, so one finding never hides another.
 test("console state: job not found", async ({ page }) => {
   await openConsole(page, "operator", "/app/jobs/0193a0f2-7c1e-7a10-8000-00000000beef");
   await expect(page.getByRole("heading", { name: "No job with that ID" })).toBeVisible();
@@ -21,7 +21,10 @@ test("console state: empty list", async ({ page }) => {
   clean(await runAxe(page, "jobs empty (filters)", 1280));
 });
 
-test("console state: recorded rejections on", async ({ page }) => {
+test("console state: recorded rejections on", async ({ page, browserName }) => {
+  // Owner-approved exception (2026-12-02): six axe rules crash Firefox's tab on the job page (D-81, open). Chromium and
+  // WebKit still run this scan; the other job-page and console scans still run in Firefox. Remove when the crash is gone.
+  test.skip(browserName === "firefox", "D-81: the axe scan crashes the Firefox tab");
   await openConsole(page, "operator", "/app");
   const job = await (await bff(page, "POST", "/jobs", { handler_name: "hash_sha256", handler_version: 1, payload: { data: "a11y" } }, { "Idempotency-Key": `a11y-${Date.now()}` })).json();
   await waitJobStatus(page, job.id, "succeeded");
