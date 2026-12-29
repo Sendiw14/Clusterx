@@ -13,9 +13,11 @@ async function tour(page: Page) {
     await page.getByRole("radio", { name: `View as ${view}` }).click();
     for (const name of ["Overview", "Jobs", "Workers", "Recovery replay", "Config"]) {
       await screen.getByRole("button", { name }).click();
+      await expect(page.locator("#demo-screen-h")).toHaveText(`Demo: ${name === "Config" ? "Configuration" : name}`); // the screen change is a transition: finish it before the next click
       await page.waitForLoadState("networkidle");
     }
     await screen.getByRole("button", { name: "Jobs" }).click();
+    await expect(page.locator("#demo-screen-h")).toHaveText("Demo: Jobs");
     await page.getByRole("button", { name: "demo-job-0002" }).first().click();
     await expect(page.getByRole("heading", { name: "Attempts" })).toBeVisible();
     await page.getByRole("button", { name: "Back to jobs" }).click();
