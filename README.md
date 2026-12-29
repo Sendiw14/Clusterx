@@ -126,13 +126,13 @@ OAuth server, **not yet against real GitHub**. To try the console locally withou
 | Verified (local dev host / Colima VM; CI on GitHub) | Not verified |
 |---|---|
 | Go race tests across all modules, including real `kill -9` and database-outage tests | Real GitHub OAuth sign-in, first-operator setup |
-| Redesigned web app, run locally against the real stack (mock OAuth): 290 end-to-end tests pass in Chromium and in WebKit; Firefox passes 289 and **fails 1** | An amd64 reference host with a real domain and TLS |
-| Automated accessibility scans (no findings in the scans that finished) and size budgets for the redesign | Manual screen-reader, keyboard-only and zoom checks; real phones; Lighthouse for the redesign |
+| Web app, run locally against the real stack (mock OAuth): 302 end-to-end tests pass in Chromium and in WebKit, 301 in Firefox (one accessibility scan is skipped there) | An amd64 reference host with a real domain and TLS |
+| Automated accessibility scans (no serious or critical findings) and size budgets for the web app | Manual screen-reader, keyboard-only and zoom checks; real phones; Lighthouse for the redesign |
 | Backup/restore and migration drills, alert drills, local production example with TLS | Field performance data; frozen SLO / RPO / RTO targets |
-| Vulnerability, secret and SBOM scans; GitHub `ci` and `security` workflows green on `ad645cd` (before the redesign) | GitHub CI on the redesign; Go vulnerability and OSV scans since the redesign |
+| Vulnerability, secret and SBOM scans; GitHub contract and Go jobs green on `aa2cd79` | A fully green GitHub `ci` run on the redesigned web app; a GitHub `security` run since the Go 1.27.5 update |
 
-The Firefox failure is an accessibility scan that crashes the browser tab on the job page; the cause is not proven. Full
-status of the redesign: [`verification.md`](docs/design/evidence/redesign/verification.md).
+Firefox skips one accessibility scan (job page with recorded rejections) because the scan crashes the browser tab; Chromium and
+WebKit run it. Current gate states: [`release-gates.md`](docs/testing/release-gates.md).
 One earlier `web` end-to-end run on GitHub failed once and was not reproduced; its cause is unknown.
 Benchmarks ([`docs/testing/benchmarks.md`](docs/testing/benchmarks.md)) come from a 4-vCPU Colima VM and are not a capacity claim.
 
@@ -158,7 +158,7 @@ docs/                product, architecture/ADRs, design, security, testing, oper
 | Contract | `pnpm contract:lint`, `pnpm sdk:check` |
 | Web | `pnpm --filter web lint typecheck test build`; live E2E: `CLUSTERX_E2E_PG_DIR=<dir> pnpm --filter web e2e` |
 
-Toolchain: Go 1.27.4, PostgreSQL 18.7, Node 26, pnpm 9.15.9 — exact versions in
+Toolchain: Go 1.27.5, PostgreSQL 18.7, Node 26, pnpm 9.15.9 — exact versions in
 [`docs/architecture/dependency-matrix.md`](docs/architecture/dependency-matrix.md). See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Documentation

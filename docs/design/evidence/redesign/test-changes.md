@@ -116,3 +116,14 @@ No test was deleted or weakened.
 | `redesign-capture.spec.ts`: Firefox images stop at 30,000 px | Firefox's limit |
 
 No test was deleted or weakened.
+
+## Toward 1.0 (2026-12-02)
+
+| Change | Why |
+| --- | --- |
+| Added `e2e/inventory.spec.ts` (10): every interaction-inventory item that was marked manual, plus the draft cleared on sign-out and the many-jobs notice | RD-02, D-90, D-91, D-92 |
+| Added `e2e/layout-rows.spec.ts` (2): each layout-table route shows its centrepiece at 1440 and 390 | RD-33 |
+| `console-jobs.spec.ts` API-outcomes test waits out a 429 and resends; assertions unchanged | D-93 |
+| `a11y-states.spec.ts` "recorded rejections on": **skipped in Firefox only** (`test.skip` with the reason) | **Owner approved 2026-12-02** ("Yes, skip in Firefox"). The axe scan crashes the Firefox tab (D-81). This is a real loss of Firefox coverage for that one state; Chromium and WebKit still run it |
+
+Apart from that approved skip, no test was deleted, skipped or weakened.
