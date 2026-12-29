@@ -84,7 +84,7 @@ Images under `m1/` unless noted.
 | D-77 | State board links (review #8) | minor | Links opened the 7-day default though counts cover longer. | Fixed M10: links open 31 days and the caption says older jobs may not be listed |
 | D-78 | Job trace partial record (review #9) | minor | `has_more` was ignored, so a long record looked complete. | Fixed M10: the caption says how many events are loaded |
 | D-79 | Replay copy (review #10) | minor | It stated a lease generation the fixture does not record. | Fixed M10 |
-| D-81 | Firefox, job page | major (test) | Six axe rules (`aria-allowed-attr`, `aria-conditional-attr`, `aria-prohibited-attr`, `label-content-name-mismatch`, `nested-interactive`, `target-size`) crash Firefox's tab on the job page. Without the scanner: no crash in 6 of 6 runs. Cause not proven. | Open: one test stays red in Firefox |
+| D-81 | Firefox, job page | major (test) | Six axe rules (`aria-allowed-attr`, `aria-conditional-attr`, `aria-prohibited-attr`, `label-content-name-mismatch`, `nested-interactive`, `target-size`) crash Firefox's tab on the job page. Without the scanner: no crash in 6 of 6 runs. Cause not proven. | Open as a browser issue. 2026-12-02: the owner approved skipping this one scan in Firefox only; Chromium and WebKit run it |
 | D-82 | New job | major | Wider than the window at 390 px (446) and 768 px (793). | Fixed M10 (test added) |
 | D-83 | Activity in Firefox | major | Long IDs made the page 417 px wide at 320 px. | Fixed M10 |
 | D-84 | /docs/api | major | The endpoint index was cut off at 320 and 360 px. | Fixed M10 (test added) |
@@ -92,3 +92,8 @@ Images under `m1/` unless noted.
 | D-86 | Demo badge | minor | "Demo data" spilled out of its pill in Firefox and WebKit. | Fixed M10 (test added) |
 | D-87 | Job link in Firefox | unknown | A click on a job link did nothing once in a full run. 60 of 60 later clicks worked. | Open: not reproduced |
 | D-88 | Home and README picture | major (data honesty) | The picture was taken before the "Show recorded rejections" option existed. | Fixed at G2: retaken |
+| D-89 | Firefox, observability (under Playwright) | minor (test) | Reading the time-range `<option>` elements together with choosing one crashes the tab. Choosing alone, by `selectOption` or keyboard, did not crash (15 of 15). | Open as a browser issue; the new test no longer reads them |
+| D-90 | New job, sign-out | major (privacy) | The saved job draft stayed in the tab after sign-out, against ADR-0006 section 6. Present before the redesign. | Fixed 2026-12-02 (test added) |
+| D-91 | Docs search in Safari | major | Retry after a failed index load closed the box before the click landed. Present before the redesign. | Fixed 2026-12-02 (test added) |
+| D-92 | Jobs list | minor | The "more than 500 jobs match" state of brief 6.21 was missing, and RD-16 was wrongly reported PASS. | Fixed 2026-12-02: shown past the tenth page (the API gives no total) |
+| D-93 | Parallel tests | minor (test) | The API-outcomes test could hit the shared mutation rate limit (429). | Fixed 2026-12-02: it waits out Retry-After; assertions unchanged |

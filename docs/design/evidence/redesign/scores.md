@@ -33,3 +33,7 @@ Items below 4: Demo small screens (3), and Memorability (left to the owner). So 
 1. **Why is a queued job not running?** 0 actions: the jobs list shows the unschedulable reason inline in the row ("No capable worker"); 1 action opens the job with the reason as a notice.
 2. **More than one attempt, at 1440 × 900, without scrolling?** Yes: the state sentence and the attempt lanes are in the first screen (A-11 capture). The page says "Attempt 1 failed", never that the handler ran twice.
 3. **Know what Cancel does before confirming?** Yes: the dialog states the consequence. For a running job: "Canceling asks the worker to stop; the job ends as canceled once the worker acknowledges or the lease expires. Work already done is not undone." `console-jobs.spec.ts` checks the dialog.
+
+## After G2 (2026-12-02)
+
+The demo notice now stacks on phones (191 px tall at 390 px wide, full text kept), so the screen buttons and the first panel fit on the first screen. My own re-score of Demo, small screens: 4. The owner has not re-scored it. Memorability is still unrecorded.

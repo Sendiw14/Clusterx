@@ -106,3 +106,9 @@ Status: started at M1. Each row: where, before (at `ce58972`), after, and why. M
 | Where | Before | After | Why |
 | --- | --- | --- | --- |
 | Home, "Inspect a real run" notes | "…attempt 1 ends in a cross, attempt 2 in a square." | "Recorded events and a lane for each attempt on one time axis. The cross is where attempt 1 failed." | The phone picture does not show the square |
+
+## Toward 1.0 (2026-12-02)
+
+| Where | Before | After | Why |
+| --- | --- | --- | --- |
+| /app/jobs, past the tenth page | (none) | "More than 500 jobs match. Narrow the filters or the time window to find a job without paging." | Brief 6.21; D-92 |

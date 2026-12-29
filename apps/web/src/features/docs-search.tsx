@@ -122,7 +122,7 @@ export function DocsSearch() {
             </ul>
           ) : (
             <p className="dsearch-msg" id={listId}>
-              {load === "loading" ? "Loading the search index..." : load === "error" ? <>Search index could not be loaded. <button type="button" className="link-btn" onClick={() => { setLoad("idle"); ensure(); }}>Retry</button></> : <>No results for &quot;{q}&quot;. Try a shorter word, such as <em>lease</em> or <em>retry</em>.</>}
+              {load === "loading" ? "Loading the search index..." : load === "error" ? <>Search index could not be loaded. <button type="button" className="link-btn" onMouseDown={(e) => e.preventDefault()} onClick={() => { setLoad("idle"); ensure(); }}>Retry</button></> : <>No results for &quot;{q}&quot;. Try a shorter word, such as <em>lease</em> or <em>retry</em>.</>}
             </p>
           )}
         </div>

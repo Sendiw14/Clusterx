@@ -25,11 +25,11 @@ The tree is commit `ce58972` plus the uncommitted redesign changes on branch `re
 | ID | Status | Evidence or reason |
 | --- | --- | --- |
 | RD-01 | PASS | Old fonts deleted (M2), token aliases removed (M9), stale theme regenerated; T3 images |
-| RD-02 | NOT RUN | No test is weakened and the full suite passes, but `interaction-inventory.md` was not reconciled item by item in M10 |
+| RD-02 | PASS (Chromium and WebKit; Firefox except D-81) | The items once marked manual are checked in `e2e/inventory.spec.ts`; the rest by existing tests. Route and global error screens: component test for the route error; the last-resort global error screen is not exercised. Three gaps found and fixed (D-90, D-91, D-92) |
 | RD-03 | PASS | `routes.spec.ts` gated routes return 404 |
 | RD-04 | PASS | Owner approved G2 on 2026-12-02 with `copy-diff.md` and the five main changes in `g2-review.md` |
 | RD-05 | PASS | Final run above |
-| RD-06 | FAIL | Chromium and WebKit: 0 failures. Firefox: 1 test fails every time (D-81). No test skipped or weakened (`test-changes.md`) |
+| RD-06 | FAIL (owner-approved exception) | All three engines pass, but one scan is skipped in Firefox with the owner's approval (D-81, `test-changes.md`), so "no test skipped" is not met |
 | RD-07 | PASS | Outside `apps/web`, `packages/ui` and `docs/design`, only temporarily owned files changed: `README.md` (A-12), `MASTER_PROMPT.md` lines 230 to 241 (R2 section 9), ADR-0007, root `package.json` and `pnpm-lock.yaml` (the owner-approved `cross-spawn` override) |
 | RD-08 | PASS | `git diff` of `proxy.ts`, `server.ts`, `app/bff`, `app/auth`, `lib/csp.ts`, `lib/session.ts` and `next.config.ts` is empty; CSP specs pass |
 | RD-09 | PASS | `runtime.spec.ts` (public), `console-m8.spec.ts` (console), demo network trap |
@@ -39,9 +39,9 @@ The tree is commit `ce58972` plus the uncommitted redesign changes on branch `re
 | RD-13 | PASS | `trace-from-job.test.ts` (only API facts, clock one hour off changes nothing); field-to-mark table in `trace-spec.md` section 2; partial record now stated |
 | RD-14 | PASS | `home.spec.ts` (first screen, opening, collisions, late report, no script, read-through, short windows). Motion frames: not recorded as video |
 | RD-15 | PASS (cut) | WebGL cut by the owner on 2026-12-02; SVG only |
-| RD-16 | PASS | `states-matrix.md`; console-states, demo, 404 and route-error tests; state sheet |
+| RD-16 | PASS | `states-matrix.md` and state tests. **Correction:** the many-jobs state was missing when this was first reported PASS (D-92) |
 | RD-17 | PASS | Viewer and operator full-stack tests (masking, 403, W4 wording) |
-| RD-18 | NOT RUN for one state in Firefox | 0 findings everywhere else in three engines; the job page with recorded rejections could not be scanned in Firefox (D-81); Chromium and WebKit scan it clean |
+| RD-18 | PASS except one Firefox state | 0 serious or critical in three engines; the job page with recorded rejections is scanned in Chromium and WebKit only (D-81) |
 | RD-19 | PASS (automated) | Keyboard tests (skip link, dialogs, graph arrows, slider, cursor, Copy link). The manual walkthrough log is NOT RUN |
 | RD-20 | PASS | `e2e/layout-widths.spec.ts` checks the listed public and console routes at seven widths in three engines; single job and worker pages are checked at 320 to 1440 elsewhere. **Correction:** this was reported PASS earlier and was wrong (D-82, D-83, D-84) |
 | RD-21 | PASS | Reduced-motion tests for S1, S2, view transitions, the replay and the app preference |
@@ -56,10 +56,10 @@ The tree is commit `ce58972` plus the uncommitted redesign changes on branch `re
 | RD-30 | PASS | All T3 sheets viewed; no open blocker or major defect; no console errors in route tests. Open minors: D-51, D-65 |
 | RD-31 | FAIL | G1 and G2 approved, but demo small screens scores 3 (needs 4), and no Memorability result was given |
 | RD-32 | PASS | `home.spec.ts` first screen at 1440x789, 1366x650, 1280x720 and 390x664 |
-| RD-33 | NOT RUN | T3 has a phone and wide image for every route, but `information-architecture.md` rows were not reconciled one by one in M10. Cut P1 signatures: WebGL, doc Step direction |
+| RD-33 | PASS with one deviation | `e2e/layout-rows.spec.ts`: each route shows its centrepiece at 1440 and 390; error rows by component tests. Deviation: `/demo` opens on Overview, so the recovery replay is one tab away. "No two non-docs routes share a composition" is a visual judgement, not tested. Cut P1 signatures: WebGL, doc Step direction |
 | RD-34 | PASS | `docs/design/assets/manifest.md` (A-01 to A-12); share images within 200 KB; crop script asserts size |
 | RD-35 | PASS | `trace-collision.test.ts`; SVG text at least 13 px at six widths (`public-pages.spec.ts`) |
-| RD-36 | PASS (web) / NOT RUN (backend) | `trace-model.test.ts` mirrors `classify()` in `lease.go`. Backend AC-03 tests were not run in M10 (the backend is unchanged) |
+| RD-36 | PASS | `trace-model.test.ts` mirrors `classify()`; backend tests with `-race`, including AC-03, passed on 2026-12-02 (`docs/testing/evidence/rc/go-test.log`) |
 | RD-37 | PASS | `home.spec.ts` "move the late report" (pointer, keyboard, no script) |
 | RD-38 | PASS | No script, no ResizeObserver, no view transition support, reduced motion: all keep content and function |
 | RD-39 | PASS | `fleet.test.ts`, `fleet-view.test.tsx`, `console-m6.spec.ts`, 100-worker timings; offline now marked stale (D-72) |
@@ -102,3 +102,7 @@ B1 to B4 remain open (`change-requests.md`) and hold back R2 section 8: B1 worke
 | Memorability (RD-31) | Show the home page to someone new and ask the two questions in `g2-review.md` |
 
 Note: the full-size images in every `shots/` folder are kept out of git (owner decision, 2026-12-02). They exist only on the machine that made them; the overview sheets (`contact-*.png`), logs and reports are kept. `docs/design/README.md` has the commands to remake them.
+
+## After G2 (2026-12-02, toward 1.0)
+
+The current gate states are in [`release-gates.md`](../../../testing/release-gates.md). Local run after the fixes D-90 to D-93 and the approved Firefox skip: unit 698 passed; Chromium 302 / 0, WebKit 302 / 0, Firefox 301 / 0 with one scan skipped (D-81).

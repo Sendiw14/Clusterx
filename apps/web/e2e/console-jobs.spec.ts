@@ -47,25 +47,33 @@ test.describe("submit and run (operator)", () => {
   test("API outcomes pass through the BFF unchanged: 201, 200 replay, 409 conflict, 422 fields, 413", async ({ page }) => {
     await openConsole(page, "operator");
     const k = key();
+    // Tests running in parallel share this user's mutation limit: wait out a 429 (Retry-After) and send the same request again.
+    const send = async (...args: Parameters<typeof bff>) => {
+      for (let tries = 0; ; tries++) {
+        const r = await bff(...args);
+        if (r.status() !== 429 || tries >= 20) return r;
+        await page.waitForTimeout(1000 * Number(r.headers()["retry-after"] ?? 1));
+      }
+    };
     const body = { handler_name: "hash_sha256", handler_version: 1, payload: { data: "replay" } };
-    const a = await bff(page, "POST", "/jobs", body, { "Idempotency-Key": k });
+    const a = await send(page, "POST", "/jobs", body, { "Idempotency-Key": k });
     expect(a.status()).toBe(201);
     expect(a.headers()["location"]).toMatch(/^\/api\/v1\/jobs\//);
-    const b = await bff(page, "POST", "/jobs", body, { "Idempotency-Key": k });
+    const b = await send(page, "POST", "/jobs", body, { "Idempotency-Key": k });
     expect(b.status()).toBe(200);
     expect(b.headers()["idempotent-replayed"]).toBe("true");
     expect((await b.json()).id).toBe((await a.json()).id);
-    const c = await bff(page, "POST", "/jobs", { ...body, payload: { data: "other" } }, { "Idempotency-Key": k });
+    const c = await send(page, "POST", "/jobs", { ...body, payload: { data: "other" } }, { "Idempotency-Key": k });
     expect(c.status()).toBe(409);
     expect((await c.json()).code).toBe("idempotency_conflict");
-    const d = await bff(page, "POST", "/jobs", { handler_name: "no.such", handler_version: 1, payload: {} });
+    const d = await send(page, "POST", "/jobs", { handler_name: "no.such", handler_version: 1, payload: {} });
     expect(d.status()).toBe(422);
     const dj = await d.json();
     expect(dj.code).toBe("validation_failed");
     expect(dj.details.fields[0].field).toBeTruthy();
     expect(dj.request_id).toBeTruthy();
     expect(d.headers()["x-request-id"]).toBe(dj.request_id);
-    const e = await bff(page, "POST", "/jobs", { ...body, payload: { data: "x".repeat(70_000) } });
+    const e = await send(page, "POST", "/jobs", { ...body, payload: { data: "x".repeat(70_000) } });
     expect(e.status()).toBe(413);
     expect((await e.json()).code).toBe("payload_too_large");
   });

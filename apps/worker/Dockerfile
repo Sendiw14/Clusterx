@@ -3,7 +3,7 @@
 # Static binary on distroless (nonroot UID 65532); runs with a read-only root filesystem.
 # Base images are pinned by tag and multi-arch index digest; update both together.
 
-FROM golang:1.27.4-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d AS build
+FROM golang:1.27.5-trixie@sha256:9e90ede802d84ae4c908cea5ebd9751386bd5c925d94e51c45b38844341e4e50 AS build
 ENV CGO_ENABLED=0 GOWORK=off GOFLAGS=-trimpath GOTOOLCHAIN=local
 WORKDIR /src
 COPY packages/proto/go.mod packages/proto/go.sum packages/proto/

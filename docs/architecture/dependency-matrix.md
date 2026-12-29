@@ -5,7 +5,7 @@ Rule (§3): adopt as a tested set; pin exact versions; re-verify advisories mont
 
 | Area | Pinned | Evidence | Notes |
 |---|---|---|---|
-| Go toolchain | 1.27.4 | all modules build/vet/`-race` green (main, go.work) | `go.work` + per-module `replace` for `packages/proto` (Go 1.27.4 rejects workspace-only resolution: `unknown revision 000000000000`) |
+| Go toolchain | 1.27.5 | all modules build/vet/`-race` green (main, go.work) | `go.work` + per-module `replace` for `packages/proto` (Go 1.27.4 rejects workspace-only resolution: `unknown revision 000000000000`) |
 | PostgreSQL | 18.7 (Homebrew local; image `postgres:18.7-bookworm@sha256:ece55f7868da684e400f82f1030a050718adbdd65c23aa500c486f6e2950dc0f`) | DDL + PoC + migration tests | PG 19 not adopted (§3) |
 | pgx/v5 | v5.13.0 | race tests | |
 | grpc-go | v1.85.0 | build + smoke | |
@@ -13,7 +13,7 @@ Rule (§3): adopt as a tested set; pin exact versions; re-verify advisories mont
 | protoc-gen-go-grpc | v1.6.2 | same | |
 | protoc | 29.3 (CI: release zip, sha256 `3e866620…0021a`) | same | |
 | prometheus/client_golang | v1.25.0 | `/metrics` smoke | |
-| Go build image | `golang:1.27.4-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d` | `docker build` arm64 | amd64 NOT RUN |
+| Go build image | `golang:1.27.5-trixie@sha256:9e90ede802d84ae4c908cea5ebd9751386bd5c925d94e51c45b38844341e4e50` | digest read from Docker Hub 2026-12-29 | `docker build` NOT RUN on this image (arm64 build passed on 1.27.4) |
 | Runtime image | `gcr.io/distroless/static-debian13:nonroot@sha256:aafe993665bf6200db38a02c11a9351e782a84b6a45e7f33b6695638c88e3931` | UID 65532, RO fs, caps dropped | |
 | Node.js | 26.13.1 (`.nvmrc` = 26) | pnpm install, tsc | |
 | pnpm | 9.15.9 (`packageManager`) | install | newer majors exist; upgrade with lockfile review |
